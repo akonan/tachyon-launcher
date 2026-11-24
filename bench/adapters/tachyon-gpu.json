@@ -1,0 +1,50 @@
+{
+  "id": "tachyon-gpu",
+  "package": "io.github.akonan.tachyon",
+  "notes": "Tachyon has no onboarding. Swipe up (or tap the bar) opens search with the keyboard; typing on Home also opens search. Auto-launch fires when >= 2 letters match exactly one app, otherwise Enter runs the selected row; the trailing Enter is harmless when auto-launch already fired (it lands in the target app) and is only counted as a step when it happened before the launch. Ships a Baseline Profile (legitimate advantage, recorded). Renders Home in a software window by default (home.renderer=window), so gfxinfo sees no frames: frame metrics are system-side only.",
+  "onboarding": [],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [
+      {
+        "op": "swipe",
+        "from": [
+          0.5,
+          0.8
+        ],
+        "to": [
+          0.5,
+          0.3
+        ],
+        "ms": 150
+      }
+    ],
+    "open_steps": 1,
+    "open_settle_ms": 1000,
+    "submit": [
+      {
+        "op": "key",
+        "code": "KEYCODE_ENTER"
+      }
+    ]
+  },
+  "app_list": {
+    "supported": false,
+    "na_reason": "no scrollable app drawer (same launcher as tachyon)"
+  },
+  "block_prep": [
+    {
+      "op": "shell",
+      "cmd": "echo '{\"version\": 1, \"home\": {\"renderer\": \"gpu\"}}' > /sdcard/Android/data/io.github.akonan.tachyon/files/config.json; am broadcast -n io.github.akonan.tachyon/.platform.CommandReceiver -a io.github.akonan.tachyon.RELOAD_CONFIG >/dev/null",
+      "wait_ms": 1500
+    }
+  ],
+  "block_prep_notes": "Control row: config.json {\"home\": {\"renderer\": \"gpu\"}} = hardware-accelerated window (RenderThread, EGL context), everything else identical to tachyon. Tachyon's own adapter deletes the file again. Since home-tail-e0h a force-stop followed the broadcast, because a runtime renderer switch (recreate) kept the old ViewRootImpl renderer. Removed 2026-11-15 (session renderer-*): the launcher now replaces its activity when the window kind changes (window <-> layer/gpu), so the broadcast alone switches the renderer; the harness verifies it per row (extra.renderer, from LauncherActivity.dump). Backup with the force-stop: results/backup-pre-renderer-fix/.",
+  "restore": [
+    {
+      "op": "shell",
+      "cmd": "rm -f /sdcard/Android/data/io.github.akonan.tachyon/files/config.json; am broadcast -n io.github.akonan.tachyon/.platform.CommandReceiver -a io.github.akonan.tachyon.RELOAD_CONFIG >/dev/null"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "stock",
+  "package": "com.google.android.apps.nexuslauncher",
+  "notes": "Pixel Launcher on the google_apis image. Swipe up opens All apps; typing goes into the app search. Enter opens a Google web search, NOT the top app, so the submit step taps the target's icon in the results (position calibrated once per session with uiautomator, outside the measured runs). The first search shows a 'Search web and more' card: dismissed once with 'Got it'. Network is off during runs, so no web suggestions load.",
+  "onboarding": [
+    {"op": "home", "wait_ms": 2000},
+    {"op": "swipe", "from": [0.5, 0.85], "to": [0.5, 0.3], "ms": 150, "wait_ms": 1200},
+    {"op": "type_query"},
+    {"op": "sleep", "ms": 1500},
+    {"op": "tap_text", "text": "Got it", "optional": true},
+    {"op": "key", "code": "KEYCODE_BACK", "wait_ms": 500},
+    {"op": "home", "wait_ms": 1000}
+  ],
+  "grant": [],
+  "calibration": [
+    {"op": "home", "wait_ms": 1500},
+    {"op": "swipe", "from": [0.5, 0.85], "to": [0.5, 0.3], "ms": 150, "wait_ms": 1200},
+    {"op": "type_query"},
+    {"op": "sleep", "ms": 1500},
+    {"op": "calibrate", "key": "search_result", "text": "{target_label}", "within": [0, 0, 1, 0.5]},
+    {"op": "key", "code": "KEYCODE_BACK", "wait_ms": 500},
+    {"op": "home", "wait_ms": 1000}
+  ],
+  "search": {
+    "supported": true,
+    "open": [{"op": "swipe", "from": [0.5, 0.85], "to": [0.5, 0.3], "ms": 150}],
+    "open_steps": 1,
+    "open_settle_ms": 1200,
+    "soft_open": [{"op": "swipe", "from": [0.5, 0.85], "to": [0.5, 0.3], "ms": 150, "wait_ms": 900}, {"op": "tap", "at": [0.35, 0.071]}],
+    "soft_open_steps": 2,
+    "soft_notes": "Soft-keyboard variant (q*-soft): swiping up opens All apps without the keyboard; the user taps the search field (centre-left, away from the mic). Steps = swipe + tap + keys + result tap. Verified on screen 2026-11-14.",
+    "submit": [{"op": "sleep", "ms": 300}, {"op": "tap_calibrated", "key": "search_result"}]
+  },
+  "app_list": {
+    "supported": true,
+    "open": [{"op": "swipe", "from": [0.5, 0.85], "to": [0.5, 0.3], "ms": 150, "wait_ms": 1000}]
+  }
+}

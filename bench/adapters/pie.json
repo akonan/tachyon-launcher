@@ -1,0 +1,58 @@
+{
+  "id": "pie",
+  "package": "de.markusfisch.android.pielauncher",
+  "notes": "First start opens a 'Welcome! Please check the following settings' page asking to disable battery optimisation: 'Skip' (REQUEST_IGNORE_BATTERY_OPTIMIZATIONS is NOT granted). Home is the wallpaper only; touch-and-drag shows the pie (a swipe from the bottom launches whatever pie icon the finger crosses, so swipes must not be used to open anything). A short tap opens the app drawer (icon grid, custom view) with the search field focused. Search is fuzzy (zeni also lists Xeno apps after the target); Enter launches the first result (marked with a return arrow). There is no auto-launch on a unique match.",
+  "onboarding": [
+    {
+      "op": "home",
+      "wait_ms": 2500
+    },
+    {
+      "op": "tap_text",
+      "text": "Skip",
+      "optional": true
+    },
+    {
+      "op": "back_until",
+      "max": 3
+    }
+  ],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [
+      {
+        "op": "tap",
+        "at": [
+          0.5,
+          0.546
+        ]
+      }
+    ],
+    "open_steps": 1,
+    "open_settle_ms": 1000,
+    "submit": [
+      {
+        "op": "key",
+        "code": "KEYCODE_ENTER"
+      }
+    ],
+    "caveats": "Needs an explicit submit (Enter): steps = 1 tap + 4 keys + Enter = 6."
+  },
+  "app_list": {
+    "supported": true,
+    "open": [
+      {
+        "op": "tap",
+        "at": [
+          0.5,
+          0.546
+        ],
+        "wait_ms": 900
+      }
+    ],
+    "notes": "Tap on Home opens the all-apps grid (5 columns, custom-drawn view, hardware-rendered so gfxinfo sees it). The search field keeps focus while scrolling; no soft keyboard is shown on this AVD (hardware keyboard).",
+    "pattern": "uuuu",
+    "caveats": "Scroll pattern overridden to 'uuuu' (the 4 up-flings common to every launcher): the drawer content is short (151 apps in a 5-column grid, ~3 screens), one down-fling returns to the top and the next closes the drawer, after which a further fling becomes a pie gesture and launches an app (seen: Messages). Frame stats come from 4 flings instead of 7, so Pie's scroll numbers are not strictly like-for-like."
+  }
+}

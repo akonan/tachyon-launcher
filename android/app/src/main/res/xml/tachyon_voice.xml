@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lets the user pick Tachyon as the device's digital assistant app (see platform/TachyonAssist.kt). -->
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sessionService="io.github.akonan.tachyon.platform.TachyonAssistSessionService"
+    android:recognitionService="io.github.akonan.tachyon.platform.TachyonRecognitionService"
+    android:supportsAssist="true" />

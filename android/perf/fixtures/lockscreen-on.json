@@ -1,0 +1,4 @@
+{
+  "// note": "Perf fixture: bundled defaults plus the lock-screen dashboard on (scripts/perf.sh pushes it as config.json for the benchmarks; PERF_LOCK=0 runs with the feature off).",
+  "lockscreen": { "enabled": true }
+}

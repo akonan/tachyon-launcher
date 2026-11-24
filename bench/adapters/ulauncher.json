@@ -1,0 +1,33 @@
+{
+  "id": "ulauncher",
+  "package": "de.jrpie.android.launcher",
+  "notes": "First start opens a 6-page TutorialActivity (welcome, concept, usage, all apps, setup of gesture bindings left at the defaults, finish). Moving past 'Setup' asks for POST_NOTIFICATIONS: denied. 'Start' finishes. Home shows date and time only. Swipe up opens the app list as a separate activity (AppListActivity) with the search field at the bottom already focused. A unique match launches automatically ('zen' is already unique here, so the 4th key lands in the target app). Accessibility service and device admin are not enabled.",
+  "onboarding": [
+    {"op": "home", "wait_ms": 2500},
+    {"op": "tap_text", "text": "Navigate next", "optional": true},
+    {"op": "tap_text", "text": "Navigate next", "optional": true},
+    {"op": "tap_text", "text": "Navigate next", "optional": true},
+    {"op": "tap_text", "text": "Navigate next", "optional": true},
+    {"op": "tap_text", "text": "Navigate next", "optional": true},
+    {"op": "sleep", "ms": 1200},
+    {"op": "tap_text", "text": "Don’t allow", "optional": true},
+    {"op": "sleep", "ms": 800},
+    {"op": "tap_text", "text": "Start", "optional": true},
+    {"op": "sleep", "ms": 1500},
+    {"op": "back_until", "max": 3}
+  ],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [{"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150}],
+    "open_steps": 1,
+    "open_settle_ms": 1000,
+    "submit": [],
+    "caveats": "Auto-launch on a unique match: 1 swipe + 3 keys = 4 steps for this query. The app list is its own activity, so opening search is an activity start."
+  },
+  "app_list": {
+    "supported": true,
+    "open": [{"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 900}],
+    "notes": "AppListActivity, RecyclerView, opens at the top. The focused search field does not shrink the list (no soft keyboard on this AVD)."
+  }
+}

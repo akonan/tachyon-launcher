@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Platform theme only (no AppCompat/Material): pure white, no animations, no wallpaper,
+         no splash icon, light bars. values-night/themes.xml is the dark twin (home.theme). -->
+    <style name="Theme.Tachyon" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:colorBackground">@android:color/white</item>
+        <item name="android:windowShowWallpaper">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowContentTransitions">false</item>
+        <item name="android:windowActivityTransitions">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <!-- Status bar hidden from the first layout (Olauncher default). Hiding it only from code
+             made the system run an insets animation right after the first frame: a second full
+             repaint (a second e-ink update) on every cold and warm start. home.showStatusBar=true
+             still shows it from LauncherActivity.applySystemBars(). -->
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowSplashScreenBackground">@android:color/white</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/transparent</item>
+        <item name="android:colorAccent">@android:color/black</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

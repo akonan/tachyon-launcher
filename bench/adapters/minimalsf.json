@@ -1,0 +1,24 @@
+{
+  "id": "minimalsf",
+  "package": "io.github.dhiraj_j_s.minimalsf",
+  "notes": "First start shows a 'welcome to MinimalSF' card: 'later' (settings not opened). Home shows clock, date, a search field that is ALREADY FOCUSED ('type to launch...'), a todo box and 'all apps' / 'settings' buttons. Typing on Home searches by label PREFIX and launches automatically as soon as one app matches: 'z' alone is unique in this app set (no other label starts with Z), so the target launches on the FIRST key and the remaining keys land in the target app. Notification listener, accessibility and usage access are not granted. Sees every installed launchable app without QUERY_ALL_PACKAGES (it uses a launcher-intent <queries> filter).",
+  "onboarding": [
+    {"op": "home", "wait_ms": 2500},
+    {"op": "tap_text", "text": "later", "optional": true},
+    {"op": "back_until", "max": 3}
+  ],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [],
+    "open_steps": 0,
+    "open_settle_ms": 1000,
+    "submit": [],
+    "caveats": "No open step (Home keeps the search field focused) and prefix match with auto-launch: 1 key = 1 step for this query. Favourable to MinimalSF because the target is the only Z label; a query whose first letter is shared needs more keys. search_to_app_ms is therefore close to search_decisive_input_to_frame_ms."
+  },
+  "app_list": {
+    "supported": true,
+    "open": [{"op": "tap", "at": [0.37, 0.944], "wait_ms": 900}],
+    "notes": "'all apps' button bottom-left; the list (RecyclerView) replaces the home body below the search field and opens at the top."
+  }
+}

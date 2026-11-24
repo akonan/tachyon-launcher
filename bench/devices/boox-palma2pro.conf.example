@@ -1,0 +1,13 @@
+# Copy to devices/boox-palma2pro.conf (gitignored; never commit it: it holds device serials).
+# The pre-flight refuses any serial not listed here, before sending a single adb command to it.
+
+# adb serials that may be benchmarked: the USB serial from `adb devices -l`, and/or a wireless
+# endpoint (ip:port changes after every Wireless debugging restart, so update it per session).
+BOOX_SERIALS=""
+# Optional but recommended for wireless transports: the phone's `getprop ro.serialno`; the
+# pre-flight then also checks it, so a stale ip:port pointing at another device is refused.
+BOOX_SERIALNO=""
+# Thresholds (defaults shown).
+MIN_BATTERY=50
+MAX_BATTERY_TEMP_C=40
+MIN_FREE_MB=1500

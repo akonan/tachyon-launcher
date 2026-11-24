@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Webhook actions: https everywhere; plain http only to Tailscale MagicDNS names (*.ts.net,
+     traffic already encrypted by WireGuard) and loopback. Keep in sync with
+     core CleartextPolicy (the config parser rejects other http:// hosts with a clear message). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">ts.net</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

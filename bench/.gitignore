@@ -1,0 +1,6 @@
+cache/
+stubs/build/
+logs/
+__pycache__/
+*.part
+devices/*.conf

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: User guide
+    url: https://akonan.github.io/tachyon-launcher/guide.html
+    about: Install, features and the config file
+  - name: Security problem
+    url: https://github.com/akonan/tachyon-launcher/security/advisories/new
+    about: Report it privately, not as an issue

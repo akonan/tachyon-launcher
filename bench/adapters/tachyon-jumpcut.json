@@ -1,0 +1,50 @@
+{
+  "id": "tachyon-jumpcut",
+  "package": "io.github.akonan.tachyon",
+  "notes": "Tachyon has no onboarding. Swipe up (or tap the bar) opens search with the keyboard; typing on Home also opens search. Auto-launch fires when >= 2 letters match exactly one app, otherwise Enter runs the selected row; the trailing Enter is harmless when auto-launch already fired (it lands in the target app) and is only counted as a step when it happened before the launch. Ships a Baseline Profile (legitimate advantage, recorded). Renders Home in a software window by default (home.renderer=window), so gfxinfo sees no frames: frame metrics are system-side only. tachyon-jumpcut: Tachyon is also the digital assistant app, see block_prep_notes.",
+  "onboarding": [],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [
+      {
+        "op": "swipe",
+        "from": [
+          0.5,
+          0.8
+        ],
+        "to": [
+          0.5,
+          0.3
+        ],
+        "ms": 150
+      }
+    ],
+    "open_steps": 1,
+    "open_settle_ms": 1000,
+    "submit": [
+      {
+        "op": "key",
+        "code": "KEYCODE_ENTER"
+      }
+    ]
+  },
+  "app_list": {
+    "supported": false,
+    "na_reason": "no scrollable app drawer: search with an empty query lists recent apps and lists page instead of fling-scrolling; the software-rendered window is also invisible to gfxinfo"
+  },
+  "block_prep": [
+    {
+      "op": "shell",
+      "cmd": "settings put secure voice_interaction_service io.github.akonan.tachyon/io.github.akonan.tachyon.platform.TachyonAssistService; settings put secure assistant io.github.akonan.tachyon/io.github.akonan.tachyon.platform.TachyonAssistService; rm -f /sdcard/Android/data/io.github.akonan.tachyon/files/config.json; am broadcast -n io.github.akonan.tachyon/.platform.CommandReceiver -a io.github.akonan.tachyon.RELOAD_CONFIG >/dev/null",
+      "wait_ms": 2500
+    }
+  ],
+  "block_prep_notes": "Same APK and config as tachyon, with Tachyon chosen as the device's digital assistant app (what a user does under Default apps). Only then does home.jumpCut act: at animation scale > 0 HOME has no system transition. The RELOAD_CONFIG broadcast makes the running launcher take it up (one self-replacement of the activity). tachyon's own block_prep puts the AVD's default assistant back.",
+  "restore": [
+    {
+      "op": "shell",
+      "cmd": "settings put secure voice_interaction_service com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService; settings put secure assistant com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService; rm -f /sdcard/Android/data/io.github.akonan.tachyon/files/config.json; am broadcast -n io.github.akonan.tachyon/.platform.CommandReceiver -a io.github.akonan.tachyon.RELOAD_CONFIG >/dev/null"
+    }
+  ]
+}

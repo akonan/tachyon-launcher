@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "// note": "Bundled defaults: a neutral first run. '> Edit config' creates config.json from these; any top-level section in that file replaces the one here. Secrets are referenced as {secret:NAME} and live only on the device. A fuller example is android/fixtures/assets/default-config.json in the source.",
+
+  "home": {
+    "showDate": true,
+    "showClock": true,
+    "showBattery": true,
+    "showStatusBar": false,
+    "alignment": "left",
+    "bold": true,
+    "dateFormat": "EEE d MMMM",
+    "clock24h": true,
+    "hint": "Swipe up or tap the bar to search",
+    "renderer": "window",
+    "homeOpensSearch": true,
+    "jumpCut": true,
+    "pins": []
+  },
+
+  "search": {
+    "autoShowKeyboard": true,
+    "maxResults": 8,
+    "showRecents": true,
+    "recentCount": 6,
+    "includeShortcuts": true,
+    "hidden": ["io.github.akonan.tachyon"],
+    "jumps": { ">": "commands", "mode": "modes", "dash": "dashboard" },
+    "frecencyHalfLifeDays": 7,
+    "calculator": true,
+    "autoLaunch": true,
+    "autoLaunchMinChars": 2,
+    "learn": true,
+    "freezeArgumentList": true,
+    "fallbacks": ["action:web-search"]
+  },
+
+  "eink": {
+    "damage": "full",
+    "coalesceMs": 0,
+    "launchTapGuardMs": 500,
+    "panel": "auto"
+  },
+
+  "gestures": {
+    "swipeLeft": "none",
+    "swipeRight": "none",
+    "swipeUp": "builtin:openSearch",
+    "swipeDown": "builtin:expandNotifications",
+    "doubleTap": "none",
+    "longPress": "builtin:openCommands"
+  },
+
+  "keys": {
+    "volumeUp": "builtin:selectPrevious",
+    "volumeDown": "builtin:selectNext",
+    "smartKey": "builtin:runSelected",
+    "smartKeyLong": "builtin:openActions"
+  },
+
+  "defaultMode": "daily",
+  "modes": [
+    {
+      "id": "daily",
+      "name": "Daily"
+    }
+  ],
+
+  "actions": [
+    {
+      "id": "calculator",
+      "title": "Calculate",
+      "subtitle": "calc 2*(3+4), or just type the expression",
+      "keyword": "calc",
+      "action": { "type": "calculate", "expression": "{query}" }
+    },
+    {
+      "id": "web-search",
+      "title": "Web search",
+      "subtitle": "g <query>",
+      "keyword": "g",
+      "action": { "type": "openUrl", "url": "https://www.google.com/search?q={query:url}" }
+    },
+    {
+      "id": "copy-clipboard-search",
+      "title": "Search clipboard",
+      "aliases": ["clip"],
+      "action": { "type": "openUrl", "url": "https://www.google.com/search?q={clipboard:url}" }
+    }
+  ],
+
+  "commands": [],
+
+  "builtinCommands": true,
+  "settings": true,
+
+  "dashboard": {
+    "countdown": { "label": "days to go" },
+    "stats": [],
+    "remember": "Your reminder goes here. Change it in the config file.",
+    "art": "waves"
+  }
+}

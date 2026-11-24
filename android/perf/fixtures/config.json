@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "// note": "Perf fixture: a realistic user override (no secrets). Used by ConfigOverrideStartupBenchmark.",
+  "home": {
+    "dateFormat": "EEEE d MMMM",
+    "hint": "Swipe up to search",
+    "pins": [
+      { "label": "YouTube", "package": "com.google.android.youtube" },
+      { "label": "T3 Code", "package": "com.t3tools.t3code" },
+      { "label": "1Password", "package": "com.agilebits.onepassword" },
+      { "label": "Moshi" },
+      { "label": "Obsidian", "package": "md.obsidian" },
+      { "label": "Tailscale", "package": "com.tailscale.ipn" },
+      { "label": "Wispr Flow", "package": "com.wispr.flowapp" }
+    ]
+  },
+  "search": {
+    "maxResults": 8,
+    "hidden": ["io.github.akonan.tachyon", "com.android.stk"],
+    "frecencyHalfLifeDays": 10
+  },
+  "gestures": {
+    "swipeLeft": { "type": "launchApp", "package": "com.t3tools.t3code", "label": "T3 Code" },
+    "swipeRight": { "type": "launchApp", "package": "com.google.android.youtube", "label": "YouTube" },
+    "swipeUp": "builtin:openSearch",
+    "swipeDown": "builtin:expandNotifications",
+    "longPress": "builtin:openCommands"
+  },
+  "defaultMode": "daily",
+  "modes": [
+    { "id": "daily", "name": "Daily" },
+    {
+      "id": "evening", "name": "Evening reading",
+      "summary": { "Refresh": "HD", "Front light": "Warm 30%", "Wi-Fi": "Off", "Notifications": "Silent" },
+      "settings": { "refresh": "hd", "frontLight": "30", "wifi": "off", "notifications": "silent" },
+      "pins": [ { "label": "KOReader" }, { "label": "Kindle" }, { "label": "Obsidian", "package": "md.obsidian" } ]
+    },
+    {
+      "id": "coding", "name": "Daytime coding",
+      "summary": { "Refresh": "Fast", "Front light": "Off", "Wi-Fi": "On", "Notifications": "On" },
+      "settings": { "refresh": "fast", "frontLight": "0", "wifi": "on", "notifications": "on" },
+      "pins": [ { "label": "T3 Code", "package": "com.t3tools.t3code" }, { "label": "Termux", "package": "com.termux" }, { "label": "Obsidian", "package": "md.obsidian" } ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "agent", "title": "Ask agent", "subtitle": "agent <prompt>", "keyword": "agent",
+      "action": {
+        "type": "http", "method": "POST", "url": "{secret:agent_url}",
+        "headers": { "Authorization": "Bearer {secret:agent_token}" },
+        "contentType": "application/json",
+        "body": "{\"prompt\": \"{query:json}\", \"source\": \"tachyon\"}",
+        "successMessage": "Sent to agent", "timeoutMs": 15000
+      }
+    },
+    { "id": "todo", "title": "Add todo", "keyword": "todo", "action": { "type": "openUrl", "url": "ticktick://add?title={query:url}" } },
+    { "id": "wiki", "title": "Wikipedia", "keyword": "w", "aliases": ["wikipedia"], "action": { "type": "openUrl", "url": "https://en.wikipedia.org/w/index.php?search={query:url}" } },
+    { "id": "daily-note", "title": "Daily note", "aliases": ["today", "journal"], "action": { "type": "openUrl", "url": "obsidian://daily" } }
+  ],
+  "commands": [
+    { "id": "reading-setup", "title": "Reading setup", "action": [ "mode:evening", "settings:display" ] }
+  ],
+  "dashboard": {
+    "countdown": { "label": "days to the new year", "date": "2027-01-01" },
+    "remember": "Ship the launcher",
+    "art": "rings"
+  },
+  "lockscreen": { "enabled": true }
+}

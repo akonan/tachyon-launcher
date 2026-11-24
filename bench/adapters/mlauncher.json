@@ -1,0 +1,47 @@
+{
+  "id": "mlauncher",
+  "package": "app.mlauncher",
+  "notes": "First start opens a 4-page OnboardingActivity: Welcome (Next), Usage Access (Next stays DISABLED until usage access is granted, so the app cannot be set up without it: granted with 'appops set app.mlauncher GET_USAGE_STATS allow'), Location (skipped, not granted), Accessibility (not granted, 'Start'). Home shows clock, date, 4 empty 'Select App' slots and hint texts; left as is. Swipe up opens the app list (RecyclerView, right-aligned names) with a search field at the top that is NOT focused (no keyboard), so typing needs a tap on the field first. Enter does NOT launch the app: it opens a web search (Chrome). With the defaults there is no auto-launch on a unique match, so the result row is tapped (position calibrated once per session with uiautomator, outside the measured runs, after the same 300 ms pause the stock adapter uses).",
+  "onboarding": [
+    {"op": "shell", "cmd": "appops set app.mlauncher GET_USAGE_STATS allow"},
+    {"op": "home", "wait_ms": 2500},
+    {"op": "tap_text", "text": "Next", "optional": true},
+    {"op": "sleep", "ms": 1200},
+    {"op": "tap_text", "text": "Next", "optional": true},
+    {"op": "sleep", "ms": 1200},
+    {"op": "tap_text", "text": "Next", "optional": true},
+    {"op": "sleep", "ms": 1200},
+    {"op": "tap_text", "text": "Start", "optional": true},
+    {"op": "sleep", "ms": 1500},
+    {"op": "back_until", "max": 3},
+    {"op": "home", "wait_ms": 1000}
+  ],
+  "grant": [],
+  "grant_notes": "GET_USAGE_STATS app-op (required by the onboarding to continue). Location, accessibility, notification listener and default-launcher role were not granted.",
+  "calibration": [
+    {"op": "home", "wait_ms": 1500},
+    {"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 1000},
+    {"op": "tap", "at": [0.53, 0.066], "wait_ms": 800},
+    {"op": "type_query"},
+    {"op": "sleep", "ms": 1500},
+    {"op": "calibrate", "key": "search_result", "text": "{target_label}"},
+    {"op": "key", "code": "KEYCODE_BACK", "wait_ms": 500},
+    {"op": "home", "wait_ms": 1000}
+  ],
+  "search": {
+    "supported": true,
+    "open": [
+      {"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 900},
+      {"op": "tap", "at": [0.53, 0.066]}
+    ],
+    "open_steps": 2,
+    "open_settle_ms": 800,
+    "submit": [{"op": "sleep", "ms": 300}, {"op": "tap_calibrated", "key": "search_result"}],
+    "caveats": "Swipe + tap on the search field before typing, and a tap on the result after it (Enter opens a web search): steps = 2 + 4 keys + 1 tap = 7. A fixed 300 ms pause before the result tap (same as stock) is inside search_to_app_ms; compare search_decisive_input_to_frame_ms."
+  },
+  "app_list": {
+    "supported": true,
+    "open": [{"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 900}],
+    "notes": "Same drawer as search; opens at the top, field not focused."
+  }
+}

@@ -1,0 +1,38 @@
+name: Bug report
+description: Something does not work as the guide says
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tachyon version
+      description: "The release you installed, or Settings > Apps > Tachyon."
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: "Boox Palma 2 Pro, Android 15"
+    validations:
+      required: true
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Screen type
+      options: [E-ink, LCD or OLED]
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant part of config.json
+      description: Remove tokens and private URLs first. Secrets set with `secret set` are not in this file.
+      render: json

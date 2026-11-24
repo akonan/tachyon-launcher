@@ -1,0 +1,50 @@
+{
+  "id": "tachyon-perflog",
+  "package": "io.github.akonan.tachyon",
+  "notes": "Tachyon has no onboarding. Swipe up (or tap the bar) opens search with the keyboard; typing on Home also opens search. Auto-launch fires when >= 2 letters match exactly one app, otherwise Enter runs the selected row; the trailing Enter is harmless when auto-launch already fired (it lands in the target app) and is only counted as a step when it happened before the launch. Ships a Baseline Profile (legitimate advantage, recorded). Renders Home in a software window by default (home.renderer=window), so gfxinfo sees no frames: frame metrics are system-side only.",
+  "onboarding": [],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [
+      {
+        "op": "swipe",
+        "from": [
+          0.5,
+          0.8
+        ],
+        "to": [
+          0.5,
+          0.3
+        ],
+        "ms": 150
+      }
+    ],
+    "open_steps": 1,
+    "open_settle_ms": 1000,
+    "submit": [
+      {
+        "op": "key",
+        "code": "KEYCODE_ENTER"
+      }
+    ]
+  },
+  "app_list": {
+    "supported": false,
+    "na_reason": "no scrollable app drawer: search with an empty query lists recent apps and lists page instead of fling-scrolling; the software-rendered window is also invisible to gfxinfo"
+  },
+  "block_prep": [
+    {
+      "op": "shell",
+      "cmd": "settings put secure voice_interaction_service com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService; settings put secure assistant com.google.android.googlequicksearchbox/com.google.android.voiceinteraction.GsaVoiceInteractionService; rm -f /sdcard/Android/data/io.github.akonan.tachyon/files/config.json; am broadcast -n io.github.akonan.tachyon/.platform.CommandReceiver -a io.github.akonan.tachyon.RELOAD_CONFIG >/dev/null",
+      "wait_ms": 1500
+    }
+  ],
+  "block_prep_notes": "Default config (no config.json): renderer = software window. Run before every block, setup and memory sample, because tachyon-gpu shares the package and writes a config.json. Since home-tail-e0h a force-stop followed the broadcast, because a runtime renderer switch (recreate) kept the old ViewRootImpl renderer. Removed 2026-11-15 (session renderer-*): the launcher now replaces its activity when the window kind changes (window <-> layer/gpu), so the broadcast alone switches the renderer; the harness verifies it per row (extra.renderer, from LauncherActivity.dump). Backup with the force-stop: results/backup-pre-renderer-fix/. Since 2026-11-16 the block_prep also puts the AVD's default digital assistant back (tachyon-jumpcut makes Tachyon the assistant; the default tachyon rows must not have that).",
+  "restore": [
+    {
+      "op": "shell",
+      "cmd": "rm -f /sdcard/Android/data/io.github.akonan.tachyon/files/config.json; am broadcast -n io.github.akonan.tachyon/.platform.CommandReceiver -a io.github.akonan.tachyon.RELOAD_CONFIG >/dev/null"
+    }
+  ]
+}

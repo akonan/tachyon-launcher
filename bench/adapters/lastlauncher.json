@@ -1,0 +1,41 @@
+{
+  "id": "lastlauncher",
+  "package": "nl.bw20.last_launcher",
+  "notes": "No onboarding or permission prompt. Jetpack Compose UI. Home is empty (hint: swipe up for apps, long press for settings). Swipe up opens the app list in the same activity with the search field at the top already focused. A unique match launches automatically ('zen' is unique here, so the 4th key lands in the target app). Accessibility service not enabled. Built with Flutter (lib/x86_64/libflutter.so in the APK); uiautomator sees the Flutter semantics tree.",
+  "onboarding": [
+    {
+      "op": "home",
+      "wait_ms": 2500
+    },
+    {
+      "op": "back_until",
+      "max": 3
+    }
+  ],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [
+      {
+        "op": "swipe",
+        "from": [
+          0.5,
+          0.8
+        ],
+        "to": [
+          0.5,
+          0.3
+        ],
+        "ms": 150
+      }
+    ],
+    "open_steps": 1,
+    "open_settle_ms": 1000,
+    "submit": [],
+    "caveats": "Auto-launch on a unique match: 1 swipe + 3 keys = 4 steps for this query."
+  },
+  "app_list": {
+    "supported": false,
+    "na_reason": "Flutter app: the UI is drawn into a SurfaceView by the Flutter engine, so dumpsys gfxinfo sees only the host window (0-2 frames during the flings). The app list itself exists and scrolls (swipe up on Home), but its frame timing is not measurable with the same gfxinfo method used for every launcher."
+  }
+}

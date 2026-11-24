@@ -1,0 +1,35 @@
+{
+  "id": "lawnchair",
+  "package": "app.lawnchair",
+  "notes": "Lawnchair 15 beta 3 (targetSdk 35) installs and runs on API 36 as a normal (non-privileged) app. It is NOT the recents provider (Quickstep stays bound to the Pixel Launcher/SystemUI), so its gesture-nav integration is absent; HOME works. No onboarding or permission prompt; Smartspace shows 'Tap to set up' (left as is), default Google folder and dock. Swipe up opens All apps (Launcher3 GridView); typing goes straight into the all-apps search. Enter does NOT launch the app, so the result icon is tapped (position calibrated once per session with uiautomator, outside the measured runs, after the same 300 ms pause the stock adapter uses). All apps closes and the query clears on HOME. Network is off during runs (no web suggestions).",
+  "onboarding": [
+    {"op": "home", "wait_ms": 3000},
+    {"op": "back_until", "max": 3}
+  ],
+  "grant": [],
+  "calibration": [
+    {"op": "home", "wait_ms": 1500},
+    {"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 1200},
+    {"op": "type_query"},
+    {"op": "sleep", "ms": 1500},
+    {"op": "calibrate", "key": "search_result", "text": "{target_label}", "within": [0, 0, 1, 0.5]},
+    {"op": "key", "code": "KEYCODE_BACK", "wait_ms": 500},
+    {"op": "home", "wait_ms": 1000}
+  ],
+  "search": {
+    "supported": true,
+    "open": [{"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150}],
+    "open_steps": 1,
+    "open_settle_ms": 1200,
+    "soft_open": [{"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 900}, {"op": "tap", "at": [0.4, 0.072]}],
+    "soft_open_steps": 2,
+    "soft_notes": "Soft-keyboard variant: the drawer opens without the keyboard; the user taps the search field at the top. Verified on screen 2026-11-14.",
+    "submit": [{"op": "sleep", "ms": 300}, {"op": "tap_calibrated", "key": "search_result"}],
+    "caveats": "Like stock Launcher3: swipe + 4 keys + tap on the result = 6 steps. A fixed 300 ms pause before the result tap is inside search_to_app_ms; compare search_decisive_input_to_frame_ms."
+  },
+  "app_list": {
+    "supported": true,
+    "open": [{"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 1000}],
+    "notes": "All apps grid opens at the top."
+  }
+}

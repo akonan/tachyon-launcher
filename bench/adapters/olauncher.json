@@ -1,0 +1,25 @@
+{
+  "id": "olauncher",
+  "package": "app.olauncher",
+  "notes": "First start after becoming HOME opens the system 'Default apps' page once: BACK returns to Olauncher. Home shows 4 empty 'App' slots and a hint; left as is (no pins configured, same for every run). Swipe up opens the app list with the search field focused and the soft keyboard shown; a unique match launches by itself. Daily wallpaper is off by default and the emulator network is off during runs.",
+  "onboarding": [
+    {"op": "home", "wait_ms": 2500},
+    {"op": "back_until", "max": 3}
+  ],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [{"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150}],
+    "open_steps": 1,
+    "open_settle_ms": 1000,
+    "submit": []
+  },
+  "app_list": {
+    "supported": true,
+    "open": [
+      {"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 900},
+      {"op": "key", "code": "KEYCODE_BACK", "wait_ms": 700}
+    ],
+    "notes": "BACK hides the soft keyboard so the whole list is scrollable."
+  }
+}

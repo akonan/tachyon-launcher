@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "// note": "Example setup and test fixture, not what the app ships. Unit tests, instrumented tests, the benchmark build type and the Baseline Profile build use this file in place of app/src/main/assets/default-config.json, so they keep a Home with pins, gestures, modes and an HTTP action. It also shows what a full config.json can look like.",
+
+  "home": {
+    "showDate": true,
+    "showClock": true,
+    "showBattery": true,
+    "showStatusBar": false,
+    "alignment": "left",
+    "bold": true,
+    "dateFormat": "EEE d MMMM",
+    "clock24h": true,
+    "hint": "Swipe up or tap the bar to search",
+    "renderer": "window",
+    "homeOpensSearch": true,
+    "jumpCut": true,
+    "pins": [
+      { "label": "YouTube", "package": "com.google.android.youtube" },
+      { "label": "T3 Code", "package": "com.t3tools.t3code" },
+      { "label": "1Password", "package": "com.agilebits.onepassword" },
+      { "label": "Moshi" },
+      { "label": "Obsidian", "package": "md.obsidian" },
+      { "label": "Tailscale", "package": "com.tailscale.ipn" },
+      { "label": "Wispr Flow", "package": "com.wispr.flowapp" }
+    ]
+  },
+
+  "search": {
+    "autoShowKeyboard": true,
+    "maxResults": 8,
+    "showRecents": true,
+    "recentCount": 6,
+    "includeShortcuts": true,
+    "hidden": ["io.github.akonan.tachyon"],
+    "jumps": { ">": "commands", "mode": "modes", "dash": "dashboard" },
+    "frecencyHalfLifeDays": 7,
+    "calculator": true,
+    "autoLaunch": true,
+    "autoLaunchMinChars": 2,
+    "learn": true,
+    "freezeArgumentList": true,
+    "fallbacks": ["action:agent", "action:web-search"]
+  },
+
+  "eink": {
+    "damage": "full",
+    "coalesceMs": 0,
+    "launchTapGuardMs": 500,
+    "panel": "auto"
+  },
+
+  "gestures": {
+    "swipeLeft": { "type": "launchApp", "package": "com.t3tools.t3code", "label": "T3 Code" },
+    "swipeRight": { "type": "launchApp", "package": "com.google.android.youtube", "label": "YouTube" },
+    "swipeUp": "builtin:openSearch",
+    "swipeDown": "builtin:expandNotifications",
+    "doubleTap": "none",
+    "longPress": "builtin:openCommands"
+  },
+
+  "keys": {
+    "volumeUp": "builtin:selectPrevious",
+    "volumeDown": "builtin:selectNext",
+    "smartKey": "builtin:runSelected",
+    "smartKeyLong": "builtin:openActions"
+  },
+
+  "defaultMode": "daily",
+  "modes": [
+    {
+      "id": "daily",
+      "name": "Daily"
+    },
+    {
+      "id": "evening",
+      "name": "Evening reading",
+      "summary": { "Refresh": "HD", "Front light": "Warm 30%", "Wi-Fi": "Off", "Notifications": "Silent" },
+      "settings": { "refresh": "hd", "frontLight": "30", "wifi": "off", "notifications": "silent" },
+      "pins": [ { "label": "KOReader" }, { "label": "Kindle" } ]
+    },
+    {
+      "id": "coding",
+      "name": "Daytime coding",
+      "summary": { "Refresh": "Fast", "Front light": "Off", "Wi-Fi": "On", "Notifications": "On" },
+      "settings": { "refresh": "fast", "frontLight": "0", "wifi": "on", "notifications": "on" },
+      "pins": [ { "label": "T3 Code", "package": "com.t3tools.t3code" }, { "label": "Termux", "package": "com.termux" }, { "label": "Obsidian", "package": "md.obsidian" } ]
+    }
+  ],
+
+  "actions": [
+    {
+      "id": "calculator",
+      "title": "Calculate",
+      "subtitle": "calc 2*(3+4), or just type the expression",
+      "keyword": "calc",
+      "action": { "type": "calculate", "expression": "{query}" }
+    },
+    {
+      "id": "agent",
+      "title": "Ask agent",
+      "subtitle": "agent <prompt> sends the prompt to your cloud agent",
+      "keyword": "agent",
+      "action": {
+        "type": "http",
+        "method": "POST",
+        "url": "{secret:agent_url}",
+        "headers": { "Authorization": "Bearer {secret:agent_token}" },
+        "contentType": "application/json",
+        "body": "{\"prompt\": \"{query:json}\", \"source\": \"tachyon\"}",
+        "successMessage": "Sent to agent",
+        "timeoutMs": 15000
+      }
+    },
+    {
+      "id": "web-search",
+      "title": "Web search",
+      "subtitle": "g <query>",
+      "keyword": "g",
+      "action": { "type": "openUrl", "url": "https://www.google.com/search?q={query:url}" }
+    },
+    {
+      "id": "youtube-search",
+      "title": "YouTube search",
+      "subtitle": "yt <query>",
+      "keyword": "yt",
+      "action": { "type": "openUrl", "url": "https://www.youtube.com/results?search_query={query:url}", "package": "com.google.android.youtube" }
+    },
+    {
+      "id": "obsidian-new",
+      "title": "Obsidian new note",
+      "subtitle": "ob <text> creates a note with that text",
+      "keyword": "ob",
+      "action": { "type": "openUrl", "url": "obsidian://new?content={query:url}" }
+    },
+    {
+      "id": "copy-clipboard-search",
+      "title": "Search clipboard",
+      "aliases": ["clip"],
+      "action": { "type": "openUrl", "url": "https://www.google.com/search?q={clipboard:url}" }
+    }
+  ],
+
+  "commands": [
+    {
+      "id": "reading-setup",
+      "title": "Reading setup",
+      "subtitle": "Switch to Evening reading and open display settings",
+      "action": [ "mode:evening", "settings:display" ]
+    }
+  ],
+
+  "builtinCommands": true,
+  "settings": true,
+
+  "dashboard": {
+    "countdown": { "label": "days to the new year", "date": "2027-01-01" },
+    "stats": [
+      { "label": "Todos done", "today": 7, "week": 31 },
+      { "label": "Commits", "today": 23, "week": 96 },
+      { "label": "Pages read", "today": 41, "week": 212 }
+    ],
+    "remember": "[Your mantra or most important to-do]",
+    "art": "waves"
+  }
+}

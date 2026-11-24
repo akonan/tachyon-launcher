@@ -1,0 +1,590 @@
+{
+  "_comment": [
+    "Budgets for scripts/perf.sh (emulator, device) and scripts/bench-core.sh (host).",
+    "Keys: <Class>.<test>.<metric>.<median|minimum|maximum> for Macrobenchmark (TraceSectionMetric",
+    "label + FirstMs/AverageMs/MaxMs/SumMs/Count), adb.*/apk.*/tests.* for shell-measured values.",
+    "framesCount (tachyon.frame: launcher-window traversals that drew; IME/system windows not counted) and frames.* (FramesPerInteractionTest, max over reps) budget e-ink updates per interaction;",
+    "damage.*.pct: launcher-view damage as % of the full view (eink.damage regions).",
+    "viewDrawsCount (tachyon.draw + tachyon.firstDraw; minute-tick redraws are traced as tachyon.drawTick and",
+    "not counted) is budgeted on the MAXIMUM over iterations: one extra e-ink update in any iteration fails.",
+    "Exceptions (traced, see docs/performance.md): COLD start and HOME-from-app may get one system-driven",
+    "redraw when the window takes status-bar insets control (windowInsetsControlChanged) after the first frame.",
+    "Each budget is {max} and/or {min}. Emulator = palma-api36 on the dev workstation (software GPU):",
+    "regression guards set ~1.5-2x above measured medians, not device truth. Device = Palma targets",
+    "from docs/speed-research.md section 2 (run with PERF_TARGET=device ANDROID_SERIAL=...).",
+    "host.jmh: microseconds per op on the host JVM, keyed Class.method[param=value] (~3x measured) with",
+    "Class.method fallbacks; host.jmhAllocBytes: bytes per op (a missing allocation row fails).",
+    "<Class>.<test>.droppedIterations = repeatIterations minus the smallest per-metric run count (an iteration that produced no measurement); budgeted max 0 on the HOME one-frame guards, listed for every benchmark in the report.",
+    "Lock screen (lockscreen.enabled on via perf/fixtures/lockscreen-on.json on the emulator): lockRequestCount, lockPublishCount and lockRenderCount max 0 in startups, HOME return and typing, measured with a publish really pending (the image removed; the HOME and typing benchmarks really sleep, wake and dismiss the keyguard, and check dumpsys lockPending); lockEarlyInitCount max 0 (LockScreen never class-initialised before the first frame); tachyon.lockArmFirstMs (main-thread part of arming the cadence) max 0.3; frames.lockPublish.* max 0 (a publish never repaints the launcher); LockScreenBenchmark render/encode medians at ~1.5-2x the first measured medians, lockRequest (main thread, via the adb trigger) max 0.3.",
+    "Bread and butter (docs/performance.md): the three emulator HOME-path guards adb.homeAmStartHot.median, homePressFromApp.homeLaunchingFirstMs and homeResumeFirstMs sit at about 1.5x of the measured medians (15.0, 17.6, 16.2 ms on 2026-11-16) instead of the usual 2-4x. The comparison with other launchers is scripts/check-home-path.py on a launcher-bench summary."
+  ],
+  "emulator": {
+    "StartupBenchmark.startup[COLD_BaselineProfile].timeToDisplayFirstMs.median": {
+      "max": 250
+    },
+    "StartupBenchmark.startup[COLD_Full].timeToDisplayFirstMs.median": {
+      "max": 250
+    },
+    "StartupBenchmark.startup[COLD_None].timeToDisplayFirstMs.median": {
+      "max": 320
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].timeToDisplayFirstMs.median": {
+      "max": 100
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].timeToDisplayFirstMs.median": {
+      "max": 60
+    },
+    "StartupBenchmark.startup[HOT_None].timeToDisplayFirstMs.median": {
+      "max": 80
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].tachyon.onCreateFirstMs.median": {
+      "max": 35
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].tachyon.initFirstMs.median": {
+      "max": 30
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].tachyon.configLoadFirstMs.median": {
+      "max": 8
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].tachyon.snapshotLoadFirstMs.median": {
+      "max": 3
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].viewDrawsCount.median": {
+      "max": 2
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].viewDrawsCount.maximum": {
+      "max": 1
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].viewDrawsCount.maximum": {
+      "max": 1
+    },
+    "InteractionBenchmark.homePressFromApp.homeLaunchingFirstMs.median": {
+      "max": 27
+    },
+    "InteractionBenchmark.homePressFromApp.homeResumeFirstMs.median": {
+      "max": 25
+    },
+    "InteractionBenchmark.homePressFromApp.viewDrawsCount.median": {
+      "max": 1
+    },
+    "InteractionBenchmark.homePressFromApp.viewDrawsCount.maximum": {
+      "max": 2
+    },
+    "InteractionBenchmark.homePressFromSearch.tachyon.homeResetFirstMs.median": {
+      "max": 4
+    },
+    "InteractionBenchmark.homePressFromSearch.viewDrawsCount.maximum": {
+      "max": 1
+    },
+    "InteractionBenchmark.homePressAfterAutoLaunch.viewDrawsCount.median": {
+      "max": 1
+    },
+    "InteractionBenchmark.homePressAfterAutoLaunch.viewDrawsCount.maximum": {
+      "max": 2
+    },
+    "InteractionBenchmark.homePressFromSheet.viewDrawsCount.maximum": {
+      "max": 1
+    },
+    "InteractionBenchmark.homePressFromSheet.framesCount.maximum": {
+      "max": 1
+    },
+    "InteractionBenchmark.swipeUpToSearch.tachyon.stateChangeFirstMs.median": {
+      "max": 5
+    },
+    "InteractionBenchmark.swipeUpToSearch.viewDrawsCount.maximum": {
+      "max": 1
+    },
+    "InteractionBenchmark.typeObs.searchAvgAverageMs.median": {
+      "max": 1.5
+    },
+    "InteractionBenchmark.typeObs.searchMaxMaxMs.median": {
+      "max": 3
+    },
+    "InteractionBenchmark.typeObs.searchCount.minimum": {
+      "min": 3
+    },
+    "InteractionBenchmark.typeObs.keyToDrawAvgAverageMs.median": {
+      "max": 20
+    },
+    "InteractionBenchmark.typeObs.keyToDrawMaxMaxMs.median": {
+      "max": 34
+    },
+    "InteractionBenchmark.typeObs.doFrameAvgAverageMs.median": {
+      "max": 10
+    },
+    "InteractionBenchmark.typeObs.viewDrawsCount.maximum": {
+      "max": 3
+    },
+    "InteractionBenchmark.searchToLaunch.tachyon.activateFirstMs.median": {
+      "max": 8
+    },
+    "InteractionBenchmark.searchToLaunch.targetLaunchingFirstMs.median": {
+      "max": 150
+    },
+    "InteractionBenchmark.swipeToLaunch.tachyon.activateFirstMs.median": {
+      "max": 8
+    },
+    "InteractionBenchmark.swipeToLaunch.targetLaunchingFirstMs.median": {
+      "max": 300
+    },
+    "InteractionBenchmark.tapPinToLaunch.tachyon.activateFirstMs.median": {
+      "max": 8
+    },
+    "InteractionBenchmark.tapPinToLaunch.targetLaunchingFirstMs.median": {
+      "max": 300
+    },
+    "InteractionBenchmark.tapBarToSearch.tachyon.stateChangeFirstMs.median": {
+      "max": 5
+    },
+    "InteractionBenchmark.tapBarToSearch.viewDrawsCount.maximum": {
+      "max": 1
+    },
+    "InteractionBenchmark.tapRowToLaunch.tachyon.activateFirstMs.median": {
+      "max": 8
+    },
+    "InteractionBenchmark.tapRowToLaunch.targetLaunchingFirstMs.median": {
+      "max": 150
+    },
+    "ConfigOverrideStartupBenchmark.coldStartWithOverride.timeToDisplayFirstMs.median": {
+      "max": 260
+    },
+    "ConfigOverrideStartupBenchmark.coldStartWithOverride.tachyon.configLoadFirstMs.median": {
+      "max": 12
+    },
+    "ConfigOverrideStartupBenchmark.coldStartWithOverride.viewDrawsCount.maximum": {
+      "max": 2
+    },
+    "RenderModeBenchmark.coldStart[window].launchingFirstMs.median": {
+      "max": 250
+    },
+    "InteractionBenchmark.swipeUpToSearch.framesCount.maximum": {
+      "max": 2
+    },
+    "InteractionBenchmark.tapBarToSearch.framesCount.maximum": {
+      "max": 2
+    },
+    "InteractionBenchmark.homeOnHomeToSearch.framesCount.maximum": {
+      "max": 2
+    },
+    "InteractionBenchmark.homeOnHomeToSearch.tachyon.stateChangeFirstMs.median": {
+      "max": 5
+    },
+    "InteractionBenchmark.swipeUpToSearch.tachyon.imeShownFirstMs.median": {
+      "max": 92
+    },
+    "InteractionBenchmark.tapBarToSearch.tachyon.imeShownFirstMs.median": {
+      "max": 88
+    },
+    "InteractionBenchmark.homeOnHomeToSearch.tachyon.imeShownFirstMs.median": {
+      "max": 85
+    },
+    "InteractionBenchmark.typeObs.framesCount.maximum": {
+      "max": 3
+    },
+    "InteractionBenchmark.volumeKeySelect.framesCount.maximum": {
+      "max": 1
+    },
+    "InteractionBenchmark.argumentTyping.framesCount.maximum": {
+      "max": 3
+    },
+    "InteractionBenchmark.argumentTyping.keyToDrawAvgAverageMs.median": {
+      "max": 20
+    },
+    "InteractionBenchmark.searchToLaunch.framesCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.tapRowToLaunch.framesCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.tapPinToLaunch.framesCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.swipeToLaunch.framesCount.maximum": {
+      "max": 0
+    },
+    "frames.openSearch.regions.max": {
+      "max": 2
+    },
+    "frames.keystroke.regions.max": {
+      "max": 1
+    },
+    "frames.argumentKeystroke.regions.max": {
+      "max": 1
+    },
+    "frames.volumeSelect.regions.max": {
+      "max": 1
+    },
+    "frames.homeFromSearch.regions.max": {
+      "max": 1
+    },
+    "frames.launch.regions.max": {
+      "max": 0
+    },
+    "frames.openSearch.full.max": {
+      "max": 2
+    },
+    "frames.keystroke.full.max": {
+      "max": 1
+    },
+    "frames.argumentKeystroke.full.max": {
+      "max": 1
+    },
+    "frames.volumeSelect.full.max": {
+      "max": 1
+    },
+    "frames.homeFromSearch.full.max": {
+      "max": 1
+    },
+    "frames.launch.full.max": {
+      "max": 0
+    },
+    "damage.keystroke.regions.pct": {
+      "max": 60
+    },
+    "damage.volumeSelect.regions.pct": {
+      "max": 25
+    },
+    "damage.argumentKeystroke.regions.pct": {
+      "max": 30
+    },
+    "adb.homeAmStartHot.median": {
+      "max": 25
+    },
+    "adb.javaHeapKb": {
+      "max": 12288
+    },
+    "apk.releaseBytes": {
+      "max": 1572864
+    },
+    "apk.hasBaselineProfile": {
+      "min": 1
+    },
+    "tests.jvm.failed": {
+      "max": 0
+    },
+    "tests.jvm.total": {
+      "min": 200
+    },
+    "tests.instrumented.failed": {
+      "max": 0
+    },
+    "tests.instrumented.total": {
+      "min": 58
+    },
+    "InteractionBenchmark.homePressAfterAutoLaunch.framesCount.maximum": {
+      "max": 2
+    },
+    "InteractionBenchmark.homePressAfterAutoLaunch.imeShownCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressFromSheet.imeShownCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressFromApp.framesCount.maximum": {
+      "max": 2
+    },
+    "InteractionBenchmark.homePressFromApp.droppedIterations": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressFromSearch.droppedIterations": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressFromSheet.droppedIterations": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressAfterAutoLaunch.droppedIterations": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].lockRenderCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].lockRenderCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].lockRenderCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressFromApp.lockRenderCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.typeObs.lockRenderCount.maximum": {
+      "max": 0
+    },
+    "frames.lockPublish.full.max": {
+      "max": 0
+    },
+    "frames.lockPublish.regions.max": {
+      "max": 0
+    },
+    "LockScreenBenchmark.publish.tachyon.lockRenderFirstMs.median": {
+      "max": 16
+    },
+    "LockScreenBenchmark.publish.tachyon.lockEncodeFirstMs.median": {
+      "max": 50
+    },
+    "LockScreenBenchmark.publish.tachyon.lockRequestFirstMs.median": {
+      "max": 0.3
+    },
+    "LockScreenBenchmark.publish.lockRenderCount.minimum": {
+      "min": 1
+    },
+    "LockScreenBenchmark.publish.viewDrawsCount.maximum": {
+      "max": 0
+    },
+    "LockScreenBenchmark.skipUnchanged.lockRenderCount.maximum": {
+      "max": 0
+    },
+    "LockScreenBenchmark.skipUnchanged.viewDrawsCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].lockRequestCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].lockPublishCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].lockEarlyInitCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].lockRequestCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].lockPublishCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].lockEarlyInitCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].lockRequestCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].lockPublishCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].lockEarlyInitCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressFromApp.lockRequestCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressFromApp.lockPublishCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.typeObs.lockRequestCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.typeObs.lockPublishCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].tachyon.lockArmFirstMs.median": {
+      "max": 0.3
+    }
+  },
+  "device": {
+    "StartupBenchmark.startup[COLD_BaselineProfile].timeToDisplayFirstMs.median": {
+      "max": 400
+    },
+    "StartupBenchmark.startup[COLD_Full].timeToDisplayFirstMs.median": {
+      "max": 400
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].timeToDisplayFirstMs.median": {
+      "max": 200
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].timeToDisplayFirstMs.median": {
+      "max": 80
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].tachyon.configLoadFirstMs.median": {
+      "max": 10
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].tachyon.snapshotLoadFirstMs.median": {
+      "max": 5
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].viewDrawsCount.median": {
+      "max": 2
+    },
+    "InteractionBenchmark.homePressFromApp.homeLaunchingFirstMs.median": {
+      "max": 80
+    },
+    "InteractionBenchmark.homePressFromApp.viewDrawsCount.median": {
+      "max": 1
+    },
+    "InteractionBenchmark.homePressFromApp.viewDrawsCount.maximum": {
+      "max": 2
+    },
+    "InteractionBenchmark.homePressFromSearch.tachyon.homeResetFirstMs.median": {
+      "max": 8
+    },
+    "InteractionBenchmark.homePressFromSearch.viewDrawsCount.maximum": {
+      "max": 1
+    },
+    "InteractionBenchmark.typeObs.searchAvgAverageMs.median": {
+      "max": 2
+    },
+    "InteractionBenchmark.typeObs.keyToDrawAvgAverageMs.median": {
+      "max": 20
+    },
+    "InteractionBenchmark.typeObs.viewDrawsCount.maximum": {
+      "max": 3
+    },
+    "InteractionBenchmark.searchToLaunch.tachyon.activateFirstMs.median": {
+      "max": 8
+    },
+    "InteractionBenchmark.swipeToLaunch.tachyon.activateFirstMs.median": {
+      "max": 8
+    },
+    "InteractionBenchmark.typeObs.framesCount.maximum": {
+      "max": 3
+    },
+    "InteractionBenchmark.volumeKeySelect.framesCount.maximum": {
+      "max": 1
+    },
+    "InteractionBenchmark.argumentTyping.framesCount.maximum": {
+      "max": 3
+    },
+    "InteractionBenchmark.searchToLaunch.framesCount.maximum": {
+      "max": 0
+    },
+    "adb.homeAmStartHot.median": {
+      "max": 100
+    },
+    "adb.javaHeapKb": {
+      "max": 15360
+    },
+    "apk.releaseBytes": {
+      "max": 1572864
+    },
+    "apk.hasBaselineProfile": {
+      "min": 1
+    },
+    "tests.jvm.failed": {
+      "max": 0
+    },
+    "InteractionBenchmark.tapPinToLaunch.tachyon.activateFirstMs.median": {
+      "max": 8
+    },
+    "InteractionBenchmark.tapRowToLaunch.tachyon.activateFirstMs.median": {
+      "max": 8
+    },
+    "ConfigOverrideStartupBenchmark.coldStartWithOverride.tachyon.configLoadFirstMs.median": {
+      "max": 15
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].lockRenderCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].lockRenderCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].lockRenderCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressFromApp.lockRenderCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.typeObs.lockRenderCount.maximum": {
+      "max": 0
+    },
+    "LockScreenBenchmark.publish.tachyon.lockRenderFirstMs.median": {
+      "max": 60
+    },
+    "LockScreenBenchmark.publish.tachyon.lockEncodeFirstMs.median": {
+      "max": 250
+    },
+    "LockScreenBenchmark.publish.tachyon.lockRequestFirstMs.median": {
+      "max": 0.3
+    },
+    "LockScreenBenchmark.skipUnchanged.lockRenderCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].lockRequestCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].lockPublishCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].lockEarlyInitCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].lockRequestCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].lockPublishCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[WARM_BaselineProfile].lockEarlyInitCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].lockRequestCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].lockPublishCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[HOT_BaselineProfile].lockEarlyInitCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressFromApp.lockRequestCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.homePressFromApp.lockPublishCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.typeObs.lockRequestCount.maximum": {
+      "max": 0
+    },
+    "InteractionBenchmark.typeObs.lockPublishCount.maximum": {
+      "max": 0
+    },
+    "StartupBenchmark.startup[COLD_BaselineProfile].tachyon.lockArmFirstMs.median": {
+      "max": 0.3
+    }
+  },
+  "host": {
+    "jmh": {
+      "CalculatorBench.detectAndEvaluate[expr=2*(3+4)]": 0.25,
+      "CalculatorBench.detectAndEvaluate[expr=obsidian]": 0.05,
+      "CalculatorBench.detectAndEvaluate[expr=sqrt(16)+2^10/3-sin(pi/4)*ln(e^2)]": 1.2,
+      "CalculatorBench.evaluateAndFormat[expr=2*(3+4)]": 0.4,
+      "CalculatorBench.evaluateAndFormat[expr=obsidian]": 0.2,
+      "CalculatorBench.evaluateAndFormat[expr=sqrt(16)+2^10/3-sin(pi/4)*ln(e^2)]": 1.8,
+      "ConfigBench.jsonParseDefaultConfig[]": 25,
+      "ConfigBench.loadDefaultConfig[]": 60,
+      "ConfigBench.loadWithOverride[]": 115,
+      "EngineBench.engineSearch[]": 1.0,
+      "EngineBench.engineSearch[query=2*(3+4)]": 1.0,
+      "EngineBench.engineSearch[query=> refr]": 0.45,
+      "EngineBench.engineSearch[query=g cats]": 1.6,
+      "EngineBench.engineSearch[query=ob]": 27,
+      "IndexBuildBench.buildCatalogAndIndex[]": 4000,
+      "IndexBuildBench.buildIndex[]": 1500,
+      "QueryBench.keystrokeFullScan[query=note]": 23,
+      "QueryBench.keystrokeFullScan[query=o]": 46,
+      "QueryBench.keystrokeFullScan[query=ob]": 30,
+      "QueryBench.keystrokeFullScan[query=obsidian new]": 4,
+      "QueryBench.keystrokeFullScan[query=settings wifi]": 8.5,
+      "QueryBench.keystrokeFullScan[query=yt]": 12,
+      "QueryBench.keystrokeFullScan[query=zzz]": 4,
+      "QueryBench.keystrokeFullScan[query=zzqxw]": 4,
+      "TypingBench.typingFullScanPerKeystroke[]": 14,
+      "TypingBench.typingIncrementalPerKeystroke[]": 5.5,
+      "IndexBuildBench.buildIndex": 4000,
+      "IndexBuildBench.buildCatalogAndIndex": 5000,
+      "QueryBench.keystrokeFullScan": 100,
+      "TypingBench.typingIncrementalPerKeystroke": 20,
+      "TypingBench.typingFullScanPerKeystroke": 50,
+      "EngineBench.engineSearch": 100,
+      "LearnedBench.engineSearchLearned[query=ob]": 27,
+      "LearnedBench.engineSearchLearned[query=o]": 46,
+      "LearnedBench.engineSearchLearned[query=yt]": 12,
+      "LearnedBench.engineSearchLearned": 100,
+      "ConfigBench.jsonParseDefaultConfig": 100,
+      "ConfigBench.loadDefaultConfig": 200,
+      "ConfigBench.loadWithOverride": 400,
+      "CalculatorBench.detectAndEvaluate": 5,
+      "CalculatorBench.evaluateAndFormat": 10
+    },
+    "jmhAllocBytes": {
+      "TypingBench.typingIncrementalPerKeystroke": 512,
+      "QueryBench.keystrokeFullScan": 512
+    }
+  }
+}

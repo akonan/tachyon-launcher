@@ -1,0 +1,62 @@
+{
+  "id": "kiss",
+  "package": "fr.neamar.kiss",
+  "notes": "First start asks for READ_CONTACTS: denied (not needed to launch apps). Home shows the intro cards, 3 favourites (Phone, Contacts, Chrome), and later the launch history above the search bar; left as is. The search field sits at the bottom of Home: one tap focuses it, typing filters, Enter launches the top result (the result nearest the bar; KISS has no auto-launch on a unique match). With the network off, the 'Search Google for ...' row is still shown above the app result but Enter launches the app. The app list (bottom-left button) opens scrolled to its END (A at the bottom, list grows upwards), so the fling pattern is mirrored ('reverse').",
+  "onboarding": [
+    {
+      "op": "home",
+      "wait_ms": 2500
+    },
+    {
+      "op": "tap_text",
+      "text": "Don’t allow",
+      "optional": true
+    },
+    {
+      "op": "back_until",
+      "max": 3
+    },
+    {
+      "op": "shell",
+      "cmd": "pm revoke fr.neamar.kiss android.permission.READ_CONTACTS 2>/dev/null; pm set-permission-flags fr.neamar.kiss android.permission.READ_CONTACTS user-fixed; pm revoke fr.neamar.kiss android.permission.READ_PHONE_STATE 2>/dev/null; pm set-permission-flags fr.neamar.kiss android.permission.READ_PHONE_STATE user-fixed; pm revoke fr.neamar.kiss android.permission.CALL_PHONE 2>/dev/null; pm set-permission-flags fr.neamar.kiss android.permission.CALL_PHONE user-fixed"
+    }
+  ],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [
+      {
+        "op": "tap",
+        "at": [
+          0.5,
+          0.938
+        ]
+      }
+    ],
+    "open_steps": 1,
+    "open_settle_ms": 1000,
+    "submit": [
+      {
+        "op": "key",
+        "code": "KEYCODE_ENTER"
+      }
+    ],
+    "caveats": "Needs an explicit submit (Enter): steps = 1 tap + 4 keys + Enter = 6. Enter picks the top-ranked result, which is the target for this query on this app set."
+  },
+  "app_list": {
+    "supported": true,
+    "reverse": true,
+    "open": [
+      {
+        "op": "tap",
+        "at": [
+          0.074,
+          0.938
+        ],
+        "wait_ms": 900
+      }
+    ],
+    "notes": "Button 'Display app list' left of the search bar. The list is a ListView anchored at the bottom."
+  },
+  "onboarding_notes": "READ_CONTACTS, READ_PHONE_STATE and CALL_PHONE are denied and marked user-fixed (what 'Don't allow' twice does), so KISS's cold start no longer opens the system permission dialog (in full-1, 9 of 60 cold starts came back LaunchState UNKNOWN because of it; contacts alone was not enough)."
+}

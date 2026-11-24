@@ -1,0 +1,2705 @@
+{
+  "generated": "2026-11-13",
+  "schema": 1,
+  "emulator": {
+    "avd": "palma-api36",
+    "image": "system-images/android-36/google_apis/x86_64 rev 7",
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys",
+    "ramMB": 3072,
+    "gpu": "swiftshader_indirect",
+    "playStore": false
+  },
+  "fdroidIndex": {
+    "url": "https://f-droid.org/repo/index-v2.json",
+    "archiveUrl": "https://f-droid.org/archive/index-v2.json",
+    "repoGpgKey": "37D2C98789D8311948394E3E41E7044E1DBA2E89"
+  },
+  "verification": "APKs downloaded to cache/apks/<pkg>/ and parsed only (aapt2 dump, apksigner verify --print-certs, build-tools 36.0.0); nothing executed on host. All F-Droid APK sha256 and signer digests match index-v2.",
+  "launchers": [
+    {
+      "id": "tachyon",
+      "name": "Tachyon",
+      "pkg": "io.github.akonan.tachyon",
+      "category": "ours / minimalist text + search",
+      "include": true,
+      "source": "local build",
+      "apkUrl": "file://../android/dist/tachyon-release.apk",
+      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "minSdk 35 so API 36 only class of devices; ships a baseline profile, so force the same compiler filter (speed) for all launchers or record profile state. Rebuilds change sha256 — record per run.",
+      "version": "0.2.0",
+      "versionCode": 2,
+      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/dist/tachyon-release.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, io.github.akonan.tachyon/.LauncherActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "0.1.0",
+        "versionCode": 1
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "f78aacc830a9a0b5df30d9b75b60759967a638bd3a10e55ee38ded7ab07fdbee",
+        "apkBytes": 549242,
+        "sha256MatchesPublished": null,
+        "signerSha256": [
+          "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": null,
+        "minSdk": 35,
+        "targetSdk": 36
+      },
+      "benchStatus": {
+        "status": "partial",
+        "reason": "scroll n/a: no fling app list; software-rendered Home window invisible to gfxinfo",
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 0,
+            "invalid": 0,
+            "failed": 0,
+            "na": 6
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "tachyon-pre",
+      "name": "Tachyon, pre-S3 build (control)",
+      "pkg": "io.github.akonan.tachyon",
+      "category": "control row: tachyon before S3 (same package, older APK)",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/build/h1s3/tachyon-release.pre.apk",
+      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "The dist APK from before S3 (sha256 f78aacc8, the build full-1/full-2 measured). Same package as tachyon: the harness re-runs the full setup (install, warm-up, compile) whenever it switches between the two APKs (ensure_apk). Added for the H2 slow-mode check.",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "apkSha256": "f78aacc830a9a0b5df30d9b75b60759967a638bd3a10e55ee38ded7ab07fdbee",
+      "apkSize": 549242,
+      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/build/h1s3/tachyon-release.pre.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-pre.json",
+      "deviceVersion": {
+        "versionName": "0.1.0",
+        "versionCode": 1
+      },
+      "controlOf": "tachyon"
+    },
+    {
+      "id": "tachyon-gpu",
+      "name": "Tachyon, GPU renderer (control)",
+      "pkg": "io.github.akonan.tachyon",
+      "category": "control row: same APK as tachyon, home.renderer=gpu",
+      "include": true,
+      "source": "local build",
+      "apkUrl": "file://../android/dist/tachyon-release.apk",
+      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "Same APK, package and compile state as tachyon; its adapter writes config.json {\"home\":{\"renderer\":\"gpu\"}} before every block (tachyon deletes it). Added after review: Tachyon's default software window skips RenderThread/EGL, which is unusually cheap next to swiftshader_indirect; this row shows how much of the start/memory gap is the rendering path.",
+      "version": "0.2.0",
+      "versionCode": 2,
+      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/dist/tachyon-release.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-gpu.json",
+      "deviceVersion": {
+        "versionName": "0.1.0",
+        "versionCode": 1
+      },
+      "controlOf": "tachyon"
+    },
+    {
+      "id": "tachyon-layer",
+      "name": "Tachyon, layer renderer (control)",
+      "pkg": "io.github.akonan.tachyon",
+      "category": "control row: same APK as tachyon, home.renderer=layer",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/dist/tachyon-release.apk",
+      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "Same APK, package and compile state as tachyon; its adapter writes config.json {\"home\":{\"renderer\":\"layer\"}} before every block (tachyon deletes it). Added for the home-tail experiment plan (E0/E1): the second existing hardware renderer next to tachyon-gpu. include=false so `--launchers all` is unchanged; name it explicitly.",
+      "version": "0.2.0",
+      "versionCode": 2,
+      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/dist/tachyon-release.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-layer.json",
+      "deviceVersion": {
+        "versionName": "0.1.0",
+        "versionCode": 1
+      },
+      "controlOf": "tachyon"
+    },
+    {
+      "id": "stock",
+      "name": "Pixel Launcher (emulator stock)",
+      "pkg": "com.google.android.apps.nexuslauncher",
+      "homeActivity": "com.google.android.apps.nexuslauncher.NexusLauncherActivity",
+      "category": "stock reference (full launcher)",
+      "include": true,
+      "source": "system image: system-images/android-36/google_apis/x86_64 rev 7 (build BE2A.250530.026.F3, google/sdk_gphone64_x86_64), /system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk",
+      "apkUrl": null,
+      "version": "from image (read via dumpsys package on boot)",
+      "signerKind": "platform/Google (system app, not downloaded)",
+      "maintained": "ships with image",
+      "hasSearch": true,
+      "minSdk": null,
+      "targetSdk": null,
+      "background": "Quickstep TouchInteractionService (recents/gestures), Smartspace, QSB, widgets host; privileged system app, always resident.",
+      "notes": "AVD palma-api36 config.ini: tag google_apis (Google APIs, not Play), x86_64, hw.ramSize 3072, hw.gpu.mode swiftshader_indirect. Identified from system.img contents (NexusLauncherRelease, NexusLauncherActivity) without booting; confirm on boot with `cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME`. Cannot be uninstalled; benchmark switches HOME with set-home-activity. Not compilable to same state as user apps reliably (system app may be prebuilt-odex/speed-profile) — record compilation state.",
+      "adapter": "adapters/stock.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, com.google.android.apps.nexuslauncher/.NexusLauncherActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "16",
+        "versionCode": 907
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "6a117bbd46a46aec39f88cd2158c1a031a03cc86a9dcbea698a42201983026a7",
+        "apkBytes": 14197272,
+        "sha256MatchesPublished": null,
+        "signerSha256": [
+          "4b4d9abde8f3d6987558c76e261e6fe9d3c7cc299ebef22d56df6321dbae3562"
+        ],
+        "signerMatchesPublished": null,
+        "fdroidIndexAuthenticated": null,
+        "minSdk": 36,
+        "targetSdk": 36
+      },
+      "benchStatus": {
+        "status": "partial",
+        "reason": "cold start always comes back WARM (SystemUI Quickstep rebinds the process); kept as invalid",
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 0,
+            "invalid": 12,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 1,
+            "invalid": 0,
+            "failed": 0,
+            "na": 1
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "olauncher",
+      "name": "Olauncher",
+      "pkg": "app.olauncher",
+      "category": "minimalist text (direct competitor)",
+      "include": true,
+      "source": "F-Droid",
+      "apkUrl": "https://f-droid.org/repo/app.olauncher_114.apk",
+      "signerKind": "F-Droid-signed (per-app F-Droid key, no upstream signer in fdroiddata)",
+      "maintained": "active (F-Droid update 2026-10-31)",
+      "hasSearch": true,
+      "upstreamAlt": "GitHub tanujnotes/Olauncher releases (v6.9.17, different signer; do not mix)",
+      "background": "WorkManager (SystemJobService/AlarmService, boot+time receivers, constraint proxies) for daily wallpaper download (INTERNET, SET_WALLPAPER, off by default per app settings); accessibility service (lock screen, opt-in); device admin; PACKAGE_USAGE_STATS.",
+      "notes": "Same build already used by tachyon/launcher/scripts/baseline-olauncher.sh (OL_VC=114, cert 53e236bb..). Also declares a disabled-by-default helper FakeHomeActivity with HOME category; target .MainActivity explicitly. Disable daily wallpaper to avoid network jobs during runs.",
+      "version": "v6.10.27",
+      "versionCode": 114,
+      "apkSha256": "27d02910287065256f2e4df8cbf28fc7cbfa6c865294d5773158b633f250bdb8",
+      "apkSize": 2481163,
+      "signerSha256": "53e236bb1aa87a634e71e9695bc2c5ef837d71df885ce805788fffb56dcbbabe",
+      "signatureSchemes": [
+        "v2",
+        "v3"
+      ],
+      "minSdk": 24,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "app.olauncher.MainActivity",
+        "app.olauncher.helper.FakeHomeActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_HIDDEN_PROFILES",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.INTERNET",
+        "android.permission.PACKAGE_USAGE_STATS",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.SET_WALLPAPER",
+        "android.permission.WAKE_LOCK",
+        "app.olauncher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "app.olauncher.helper.MyAccessibilityService",
+        "androidx.work.impl.background.systemalarm.SystemAlarmService",
+        "androidx.work.impl.background.systemjob.SystemJobService",
+        "androidx.work.impl.foreground.SystemForegroundService",
+        "androidx.room.MultiInstanceInvalidationService"
+      ],
+      "receivers": [
+        "app.olauncher.listener.DeviceAdmin",
+        "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+        "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+        "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+        "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+        "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+        "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+        "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+        "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/app.olauncher/app.olauncher_114.apk",
+      "homeActivity": "app.olauncher.MainActivity",
+      "expectedSignerSha256": "53e236bb1aa87a634e71e9695bc2c5ef837d71df885ce805788fffb56dcbbabe",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "adapter": "adapters/olauncher.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, app.olauncher/.MainActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "v6.10.27",
+        "versionCode": 114
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "27d02910287065256f2e4df8cbf28fc7cbfa6c865294d5773158b633f250bdb8",
+        "apkBytes": 2481163,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "53e236bb1aa87a634e71e9695bc2c5ef837d71df885ce805788fffb56dcbbabe"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": {
+          "entry_jar_signer_ok": true,
+          "index_sha256_ok": true
+        },
+        "minSdk": 24,
+        "targetSdk": 36
+      },
+      "benchStatus": {
+        "status": "ok",
+        "reason": null,
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "kiss",
+      "name": "KISS Launcher",
+      "pkg": "fr.neamar.kiss",
+      "category": "search-first",
+      "include": true,
+      "source": "F-Droid",
+      "apkUrl": "https://f-droid.org/repo/fr.neamar.kiss_224.apk",
+      "signerKind": "F-Droid-signed (per-app F-Droid key, no upstream signer in fdroiddata)",
+      "maintained": "active (3.26.0, 2026-07-03)",
+      "hasSearch": true,
+      "background": "Starts in-process AppProvider/ContactsProvider/ShortcutsProvider services at launch (index loading); CallScreeningService and IncomingCallHandler (PHONE_STATE receiver) for call history; optional notification listener and accessibility (lock). No INTERNET.",
+      "notes": "HOME = fr.neamar.kiss.MainActivity (DummyActivity also has HOME category, used for default-launcher reset; target MainActivity explicitly). Grant nothing extra (no contacts) for comparable runs.",
+      "version": "3.26.0",
+      "versionCode": 224,
+      "apkSha256": "da6ab0b1219ad3b5ee573698523fb15d60a918083e0843f94a03c1b12e1098c9",
+      "apkSize": 2205788,
+      "signerSha256": "ec038e5b12c9fb8df23b5ecc1f71dd251bc503b30cec8d58a00cfae2c31abf1b",
+      "signatureSchemes": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "minSdk": 21,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "fr.neamar.kiss.MainActivity",
+        "fr.neamar.kiss.DummyActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_HIDDEN_PROFILES",
+        "android.permission.CALL_PHONE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "com.android.alarm.permission.SET_ALARM",
+        "fr.neamar.kiss.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "services": [
+        "fr.neamar.kiss.broadcast.IncomingCallScreeningService",
+        "fr.neamar.kiss.dataprovider.AppProvider",
+        "fr.neamar.kiss.dataprovider.ContactsProvider",
+        "fr.neamar.kiss.dataprovider.ShortcutsProvider",
+        "fr.neamar.kiss.notification.NotificationListener",
+        "fr.neamar.kiss.utils.LockAccessibilityService"
+      ],
+      "receivers": [
+        "fr.neamar.kiss.broadcast.LocaleChangedReceiver",
+        "fr.neamar.kiss.broadcast.IncomingCallHandler",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/fr.neamar.kiss/fr.neamar.kiss_224.apk",
+      "homeActivity": "fr.neamar.kiss.MainActivity",
+      "expectedSignerSha256": "ec038e5b12c9fb8df23b5ecc1f71dd251bc503b30cec8d58a00cfae2c31abf1b",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "adapter": "adapters/kiss.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, fr.neamar.kiss/.MainActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "3.26.0",
+        "versionCode": 224
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "da6ab0b1219ad3b5ee573698523fb15d60a918083e0843f94a03c1b12e1098c9",
+        "apkBytes": 2205788,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "ec038e5b12c9fb8df23b5ecc1f71dd251bc503b30cec8d58a00cfae2c31abf1b"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": {
+          "entry_jar_signer_ok": true,
+          "index_sha256_ok": true
+        },
+        "minSdk": 21,
+        "targetSdk": 36
+      },
+      "benchStatus": {
+        "status": "ok",
+        "reason": null,
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "pie",
+      "name": "Pie Launcher",
+      "pkg": "de.markusfisch.android.pielauncher",
+      "category": "gesture/minimal (non-list)",
+      "include": true,
+      "source": "F-Droid",
+      "apkUrl": "https://f-droid.org/repo/de.markusfisch.android.pielauncher_75.apk",
+      "signerKind": "F-Droid-signed (per-app F-Droid key, no upstream signer in fdroiddata)",
+      "maintained": "active (1.28.0, 2026-07-18)",
+      "hasSearch": true,
+      "background": "No services, receivers, INTERNET or jobs. Smallest APK (337 KB).",
+      "notes": "Has app-drawer search by typing. minSdk 9 but targetSdk 36. Asks for battery-optimization exemption (REQUEST_IGNORE_BATTERY_OPTIMIZATIONS) — do not grant, or grant uniformly and record.",
+      "version": "1.28.0",
+      "versionCode": 75,
+      "apkSha256": "3acf1417b4cfa73b253782f75b77d3753de4c2b5186154dfc1bff3e59b3ec440",
+      "apkSize": 337194,
+      "signerSha256": "2385e49ff072d90dcef9db2890b330533ce472efeb7901994e0d222d5200978b",
+      "signatureSchemes": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "minSdk": 9,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "de.markusfisch.android.pielauncher.activity.HomeActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_HIDDEN_PROFILES",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+      ],
+      "services": [],
+      "receivers": [],
+      "cachedApk": "cache/apks/de.markusfisch.android.pielauncher/de.markusfisch.android.pielauncher_75.apk",
+      "homeActivity": "de.markusfisch.android.pielauncher.activity.HomeActivity",
+      "expectedSignerSha256": "2385e49ff072d90dcef9db2890b330533ce472efeb7901994e0d222d5200978b",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "adapter": "adapters/pie.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, de.markusfisch.android.pielauncher/.activity.HomeActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "1.28.0",
+        "versionCode": 75
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "3acf1417b4cfa73b253782f75b77d3753de4c2b5186154dfc1bff3e59b3ec440",
+        "apkBytes": 337194,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "2385e49ff072d90dcef9db2890b330533ce472efeb7901994e0d222d5200978b"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": {
+          "entry_jar_signer_ok": true,
+          "index_sha256_ok": true
+        },
+        "minSdk": 9,
+        "targetSdk": 36
+      },
+      "benchStatus": {
+        "status": "partial",
+        "reason": "scroll uses the overridden pattern 'uuuu' (drawer closes on a down-fling at the top): not like-for-like",
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "discreet",
+      "name": "Discreet Launcher",
+      "pkg": "com.vincent_falzon.discreetlauncher",
+      "category": "minimalist (archived)",
+      "include": true,
+      "source": "F-Droid",
+      "apkUrl": "https://f-droid.org/repo/com.vincent_falzon.discreetlauncher_72.apk",
+      "signerKind": "F-Droid-signed (per-app F-Droid key, no upstream signer in fdroiddata)",
+      "maintained": "archived: GitHub falzonv/discreet-launcher archived (last push 2026-07-31); v7.8.4 (vc 72) is the last F-Droid build, still in main repo; v7.8.1 (vc 69) in F-Droid archive",
+      "hasSearch": true,
+      "background": "No services, receivers, jobs or INTERNET; POST_NOTIFICATIONS only.",
+      "notes": "targetSdk 34 — installs on API 36 (no low-target block); runs under API 34 compat behaviors (e.g. edge-to-edge not enforced), note in write-up.",
+      "version": "v7.8.4",
+      "versionCode": 72,
+      "apkSha256": "d5aacf3d66f6b12b051e76b574be5d7658670f9a95d9372f08de3c4f14f09538",
+      "apkSize": 1439083,
+      "signerSha256": "02ea695b7edda6ecb7c6ca111eaad7030843e0aaf7d040a214e232e7c3e27b2f",
+      "signatureSchemes": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "minSdk": 21,
+      "targetSdk": 34,
+      "homeActivityCandidates": [
+        "com.vincent_falzon.discreetlauncher.ActivityMain"
+      ],
+      "permissions": [
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "com.vincent_falzon.discreetlauncher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "services": [],
+      "receivers": [],
+      "cachedApk": "cache/apks/com.vincent_falzon.discreetlauncher/com.vincent_falzon.discreetlauncher_72.apk",
+      "homeActivity": "com.vincent_falzon.discreetlauncher.ActivityMain",
+      "expectedSignerSha256": "02ea695b7edda6ecb7c6ca111eaad7030843e0aaf7d040a214e232e7c3e27b2f",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "adapter": "adapters/discreet.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, com.vincent_falzon.discreetlauncher/.ActivityMain): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "v7.8.4",
+        "versionCode": 72
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "d5aacf3d66f6b12b051e76b574be5d7658670f9a95d9372f08de3c4f14f09538",
+        "apkBytes": 1439083,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "02ea695b7edda6ecb7c6ca111eaad7030843e0aaf7d040a214e232e7c3e27b2f"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": {
+          "entry_jar_signer_ok": true,
+          "index_sha256_ok": true
+        },
+        "minSdk": 21,
+        "targetSdk": 34
+      },
+      "benchStatus": {
+        "status": "ok",
+        "reason": null,
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "mlauncher",
+      "name": "mLauncher (Multi Launcher)",
+      "pkg": "app.mlauncher",
+      "category": "minimalist text (direct competitor; Olauncher CF descendant)",
+      "include": true,
+      "source": "F-Droid (reproducible; identical to GitHub CodeWorksCreativeHub/mLauncher release 1.12.2.0 asset MultiLauncher-1.12.2.0-Signed.apk, same sha256)",
+      "apkUrl": "https://f-droid.org/repo/app.mlauncher_1120200.apk",
+      "signerKind": "upstream developer key; fdroiddata AllowedAPKSigningKeys matches",
+      "maintained": "active (1.12.2, 2026-10-04; nightlies daily)",
+      "hasSearch": true,
+      "background": "WorkManager (job service, boot RescheduleReceiver, foreground service) for word-of-the-day/home widgets; notification listener; accessibility; device admin; INTERNET, location (weather), PACKAGE_USAGE_STATS, biometrics.",
+      "notes": "HOME activity is com.github.codeworkscreativehub.mlauncher.MainActivity (class namespace differs from package). minSdk 28. Heaviest of the text launchers (7 MB).",
+      "version": "1.12.2 Build 0",
+      "versionCode": 1120200,
+      "apkSha256": "437740f419b6565e88f3947ad5c62bfe25d2396341b1517507d45ef11d8e8356",
+      "apkSize": 7103946,
+      "signerSha256": "431361eebc9d055ed708125def85423c70f05c10f04cc6c25e2e1018700eafd7",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 28,
+      "targetSdk": 37,
+      "homeActivityCandidates": [
+        "com.github.codeworkscreativehub.mlauncher.MainActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_HIDDEN_PROFILES",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.BIND_APPWIDGET",
+        "android.permission.BIND_REMOTEVIEWS",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.INTERNET",
+        "android.permission.PACKAGE_USAGE_STATS",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.READ_CONTACTS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REORDER_TASKS",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.SET_WALLPAPER",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK",
+        "app.mlauncher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "com.github.codeworkscreativehub.mlauncher.services.ActionService",
+        "com.github.codeworkscreativehub.mlauncher.listener.NotificationManager",
+        "androidx.work.impl.background.systemjob.SystemJobService",
+        "androidx.work.impl.foreground.SystemForegroundService",
+        "androidx.room.MultiInstanceInvalidationService"
+      ],
+      "receivers": [
+        "com.github.codeworkscreativehub.mlauncher.helper.receivers.DeviceAdmin",
+        "com.github.codeworkscreativehub.mlauncher.ui.widgets.wordoftheday.WordOfTheDayWidget",
+        "com.github.codeworkscreativehub.mlauncher.ui.widgets.wordoftheday.WordOfTheDayUpdateReceiver",
+        "com.github.codeworkscreativehub.mlauncher.ui.widgets.fab.FabWidget",
+        "com.github.codeworkscreativehub.mlauncher.ui.widgets.fab.FabClickReceiver",
+        "com.github.codeworkscreativehub.mlauncher.ui.widgets.home.HomeAppsWidgetProvider",
+        "com.github.codeworkscreativehub.mlauncher.ui.widgets.home.HomeAppUpdateReceiver",
+        "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+        "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+        "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/app.mlauncher/app.mlauncher_1120200.apk",
+      "homeActivity": "com.github.codeworkscreativehub.mlauncher.MainActivity",
+      "expectedSignerSha256": "431361eebc9d055ed708125def85423c70f05c10f04cc6c25e2e1018700eafd7",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "githubSha256Matches": true,
+      "adapter": "adapters/mlauncher.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, app.mlauncher/com.github.codeworkscreativehub.mlauncher.MainActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "1.12.2 Build 0",
+        "versionCode": 1120200
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "437740f419b6565e88f3947ad5c62bfe25d2396341b1517507d45ef11d8e8356",
+        "apkBytes": 7103946,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "431361eebc9d055ed708125def85423c70f05c10f04cc6c25e2e1018700eafd7"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": {
+          "entry_jar_signer_ok": true,
+          "index_sha256_ok": true
+        },
+        "minSdk": 28,
+        "targetSdk": 37
+      },
+      "benchStatus": {
+        "status": "ok",
+        "reason": null,
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "ulauncher",
+      "name": "µLauncher",
+      "pkg": "de.jrpie.android.launcher",
+      "category": "minimalist / gesture",
+      "include": true,
+      "source": "F-Droid (reproducible; upstream binary https://github.com/jrpie/Launcher/releases)",
+      "apkUrl": "https://f-droid.org/repo/de.jrpie.android.launcher_58.apk",
+      "signerKind": "upstream developer key; fdroiddata AllowedAPKSigningKeys matches",
+      "maintained": "active (0.2.13, 2026-11-11)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in, lock/actions), device admin; no INTERNET, no jobs.",
+      "notes": "HOME = de.jrpie.android.launcher.ui.HomeActivity. Fork of finnmglas Launcher.",
+      "version": "0.2.13",
+      "versionCode": 58,
+      "apkSha256": "89079186536ac93b6f80bdade245a539dd50eff8d2137b3785f9d7a6fddf4473",
+      "apkSize": 4128789,
+      "signerSha256": "0b5ee04000b2abf0b2c3f82cda9d9a3f615f3643bb917ff4e516270ab5dcaf12",
+      "signatureSchemes": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "minSdk": 21,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "de.jrpie.android.launcher.ui.HomeActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_HIDDEN_PROFILES",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "de.jrpie.android.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "services": [
+        "de.jrpie.android.launcher.actions.lock.LauncherAccessibilityService"
+      ],
+      "receivers": [
+        "de.jrpie.android.launcher.actions.lock.LauncherDeviceAdmin",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/de.jrpie.android.launcher/de.jrpie.android.launcher_58.apk",
+      "homeActivity": "de.jrpie.android.launcher.ui.HomeActivity",
+      "expectedSignerSha256": "0b5ee04000b2abf0b2c3f82cda9d9a3f615f3643bb917ff4e516270ab5dcaf12",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "adapter": "adapters/ulauncher.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, de.jrpie.android.launcher/.ui.HomeActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "0.2.13",
+        "versionCode": 58
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "89079186536ac93b6f80bdade245a539dd50eff8d2137b3785f9d7a6fddf4473",
+        "apkBytes": 4128789,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "0b5ee04000b2abf0b2c3f82cda9d9a3f615f3643bb917ff4e516270ab5dcaf12"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": {
+          "entry_jar_signer_ok": true,
+          "index_sha256_ok": true
+        },
+        "minSdk": 21,
+        "targetSdk": 36
+      },
+      "benchStatus": {
+        "status": "ok",
+        "reason": null,
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "lastlauncher",
+      "name": "Last Launcher",
+      "pkg": "nl.bw20.last_launcher",
+      "category": "minimalist text (speed-focused claim)",
+      "include": true,
+      "source": "F-Droid",
+      "apkUrl": "https://f-droid.org/repo/nl.bw20.last_launcher_213.apk",
+      "signerKind": "F-Droid-signed (per-app F-Droid key, no upstream signer in fdroiddata)",
+      "maintained": "active (1.5.0, 2026-11-09; codeberg BW20/last-launcher)",
+      "hasSearch": true,
+      "background": "Accessibility service (lock, opt-in); READ/WRITE_TASKS (tasks provider integration); no INTERNET, no jobs.",
+      "notes": "Advertises \"focused on speed\"; 21 MB APK despite text-only UI (worth reporting).",
+      "version": "1.5.0",
+      "versionCode": 213,
+      "apkSha256": "5bcadb23383c09896d2e3e2db272491329ce57a7d323ea1877cc3f8a7b4e7cf1",
+      "apkSize": 21353299,
+      "signerSha256": "d6f1c02370b843f4a6d38e49974684d7fe26aa770d63df34656844fe123dac7a",
+      "signatureSchemes": [
+        "v2",
+        "v3"
+      ],
+      "minSdk": 24,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "nl.bw20.last_launcher.MainActivity"
+      ],
+      "permissions": [
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "nl.bw20.last_launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "org.dmfs.permission.READ_TASKS",
+        "org.dmfs.permission.WRITE_TASKS",
+        "org.tasks.permission.READ_TASKS",
+        "org.tasks.permission.WRITE_TASKS"
+      ],
+      "services": [
+        "nl.bw20.last_launcher.LockAccessibilityService"
+      ],
+      "receivers": [
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/nl.bw20.last_launcher/nl.bw20.last_launcher_213.apk",
+      "homeActivity": "nl.bw20.last_launcher.MainActivity",
+      "expectedSignerSha256": "d6f1c02370b843f4a6d38e49974684d7fe26aa770d63df34656844fe123dac7a",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "adapter": "adapters/lastlauncher.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, nl.bw20.last_launcher/.MainActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "1.5.0",
+        "versionCode": 213
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "5bcadb23383c09896d2e3e2db272491329ce57a7d323ea1877cc3f8a7b4e7cf1",
+        "apkBytes": 21353299,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "d6f1c02370b843f4a6d38e49974684d7fe26aa770d63df34656844fe123dac7a"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": {
+          "entry_jar_signer_ok": true,
+          "index_sha256_ok": true
+        },
+        "minSdk": 24,
+        "targetSdk": 36
+      },
+      "benchStatus": {
+        "status": "partial",
+        "reason": "scroll n/a: Flutter renders into a SurfaceView that gfxinfo cannot see",
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 0,
+            "invalid": 0,
+            "failed": 0,
+            "na": 6
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "minimalsf",
+      "name": "MinimalSF",
+      "pkg": "io.github.dhiraj_j_s.minimalsf",
+      "category": "minimalist text + search (speed-focused claim)",
+      "include": true,
+      "source": "F-Droid (reproducible; upstream https://github.com/DHIRAJ-J-S/MinimalSF_Launcher/releases)",
+      "apkUrl": "https://f-droid.org/repo/io.github.dhiraj_j_s.minimalsf_8.apk",
+      "signerKind": "upstream developer key; fdroiddata AllowedAPKSigningKeys matches",
+      "maintained": "new/active (1.3.2, 2026-11-11; only 2 versions)",
+      "hasSearch": true,
+      "background": "Notification listener (music), accessibility (lock); PACKAGE_USAGE_STATS; no INTERNET.",
+      "notes": "HOME = com.minimal.launcher.LauncherActivity (namespace differs from package). Young project; \"built for speed: type one letter\" — direct claim to test. Does not declare QUERY_ALL_PACKAGES (check that it sees all apps on API 36).",
+      "version": "1.3.2",
+      "versionCode": 8,
+      "apkSha256": "a42a812424d6364b5d94c446e842c3bc7178105487f660c618bee83db72605c9",
+      "apkSize": 812977,
+      "signerSha256": "7a0811bbdde638db9419629c1310966781ad509b7c5dac79c9f517ab04d36a90",
+      "signatureSchemes": [
+        "v2",
+        "v3"
+      ],
+      "minSdk": 26,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "com.minimal.launcher.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.CALL_PHONE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.PACKAGE_USAGE_STATS",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "com.android.alarm.permission.SET_ALARM",
+        "io.github.dhiraj_j_s.minimalsf.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "io.github.dhiraj_j_s.minimalsf.permission.EXTENDED"
+      ],
+      "services": [
+        "com.minimal.launcher.MusicNotificationListener",
+        "com.minimal.launcher.LockAccessibilityService"
+      ],
+      "receivers": [],
+      "cachedApk": "cache/apks/io.github.dhiraj_j_s.minimalsf/io.github.dhiraj_j_s.minimalsf_8.apk",
+      "homeActivity": "com.minimal.launcher.LauncherActivity",
+      "expectedSignerSha256": "7a0811bbdde638db9419629c1310966781ad509b7c5dac79c9f517ab04d36a90",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "adapter": "adapters/minimalsf.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, io.github.dhiraj_j_s.minimalsf/com.minimal.launcher.LauncherActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "1.3.2",
+        "versionCode": 8
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "a42a812424d6364b5d94c446e842c3bc7178105487f660c618bee83db72605c9",
+        "apkBytes": 812977,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "7a0811bbdde638db9419629c1310966781ad509b7c5dac79c9f517ab04d36a90"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": {
+          "entry_jar_signer_ok": true,
+          "index_sha256_ok": true
+        },
+        "minSdk": 26,
+        "targetSdk": 36
+      },
+      "benchStatus": {
+        "status": "ok",
+        "reason": null,
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "kvaesitso",
+      "name": "Kvaesitso",
+      "pkg": "de.mm20.launcher2.release",
+      "category": "search-first (heavy, Compose)",
+      "include": true,
+      "source": "F-Droid",
+      "apkUrl": "https://f-droid.org/repo/de.mm20.launcher2.release_2026091500.apk",
+      "signerKind": "F-Droid-signed (per-app F-Droid key, no upstream signer in fdroiddata)",
+      "maintained": "active (1.41.0-fdroid, 2026-09-17)",
+      "hasSearch": true,
+      "background": "WorkManager jobs (boot reschedule), notification listener, accessibility, weather/calendar/contacts/files/web search providers; INTERNET; F-Droid anti-feature NonFreeNet (optional online search/weather).",
+      "notes": "HOME = de.mm20.launcher2.ui.launcher.LauncherActivity. 14 MB Compose app; first-run onboarding must be completed in setup. Keep online providers off for runs.",
+      "version": "1.41.0-fdroid",
+      "versionCode": 2026091500,
+      "apkSha256": "a83264c6fb437aad083c61206a4e79dba555300dbd4578fa17c0c43f55798739",
+      "apkSize": 14003675,
+      "signerSha256": "85192966b7cfc30a2708845066267dbd312e42555631fb719ba50bfd923179c3",
+      "signatureSchemes": [
+        "v2",
+        "v3"
+      ],
+      "minSdk": 26,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "de.mm20.launcher2.ui.launcher.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_HIDDEN_PROFILES",
+        "android.permission.ACCESS_MEDIA_LOCATION",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CALL_PHONE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.GET_ACCOUNTS",
+        "android.permission.INTERACT_ACROSS_PROFILES",
+        "android.permission.INTERNET",
+        "android.permission.MANAGE_EXTERNAL_STORAGE",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.READ_CALENDAR",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "android.permission.SET_ALARM",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK",
+        "android.permission.WRITE_CALENDAR",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "com.android.alarm.permission.SET_ALARM",
+        "com.kieronquinn.app.smartspacer.permission.ACCESS_SMARTSPACER",
+        "de.mm20.launcher2.release.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "org.tasks.permission.READ_TASKS"
+      ],
+      "services": [
+        "de.mm20.launcher2.notifications.NotificationService",
+        "de.mm20.launcher2.globalactions.LauncherAccessibilityService",
+        "androidx.work.impl.background.systemjob.SystemJobService",
+        "androidx.work.impl.foreground.SystemForegroundService",
+        "androidx.room.MultiInstanceInvalidationService"
+      ],
+      "receivers": [
+        "de.mm20.launcher2.weather.breezy.BreezyWeatherReceiver",
+        "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+        "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+        "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/de.mm20.launcher2.release/de.mm20.launcher2.release_2026091500.apk",
+      "homeActivity": "de.mm20.launcher2.ui.launcher.LauncherActivity",
+      "expectedSignerSha256": "85192966b7cfc30a2708845066267dbd312e42555631fb719ba50bfd923179c3",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "adapter": "adapters/kvaesitso.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, de.mm20.launcher2.release/de.mm20.launcher2.ui.launcher.LauncherActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "1.41.0-fdroid",
+        "versionCode": 2026091500
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "a83264c6fb437aad083c61206a4e79dba555300dbd4578fa17c0c43f55798739",
+        "apkBytes": 14003675,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "85192966b7cfc30a2708845066267dbd312e42555631fb719ba50bfd923179c3"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": {
+          "entry_jar_signer_ok": true,
+          "index_sha256_ok": true
+        },
+        "minSdk": 26,
+        "targetSdk": 36
+      },
+      "benchStatus": {
+        "status": "partial",
+        "reason": "scroll uses the overridden pattern 'uuuu' (search page closes on a down-fling at the top): not like-for-like",
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "fossify",
+      "name": "Fossify Launcher",
+      "pkg": "org.fossify.home",
+      "category": "icon-grid (mid-weight, Launcher3-like)",
+      "include": true,
+      "source": "F-Droid (reproducible; upstream https://github.com/FossifyOrg/Launcher/releases)",
+      "apkUrl": "https://f-droid.org/repo/org.fossify.home_16.apk",
+      "signerKind": "upstream developer key; fdroiddata AllowedAPKSigningKeys matches",
+      "maintained": "active but beta (1.10.0, 2026-02-18)",
+      "hasSearch": true,
+      "background": "Widget host (BIND_APPWIDGET), device admin (lock), Room; no INTERNET, no jobs.",
+      "notes": "HOME = org.fossify.home.activities.MainActivity. Listed as \"Fossify Launcher Beta\" on F-Droid.",
+      "version": "1.10.0",
+      "versionCode": 16,
+      "apkSha256": "a603d3d510482feafd73d52a93a1ea9baefd2ca0aae329a14cbf0e21f43638e3",
+      "apkSize": 5222266,
+      "signerSha256": "affdb124d3f4720c2f98dbca9eacba0514fba4306e20a2786c861c3c0d6ff292",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 26,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "org.fossify.home.activities.MainActivity"
+      ],
+      "permissions": [
+        "android.permission.BIND_APPWIDGET",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "org.fossify.android.permission.WRITE_GLOBAL_SETTINGS"
+      ],
+      "services": [
+        "androidx.room.MultiInstanceInvalidationService"
+      ],
+      "receivers": [
+        "org.fossify.home.receivers.LockDeviceAdminReceiver",
+        "org.fossify.commons.receivers.FossifyBroadcastReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/org.fossify.home/org.fossify.home_16.apk",
+      "homeActivity": "org.fossify.home.activities.MainActivity",
+      "expectedSignerSha256": "affdb124d3f4720c2f98dbca9eacba0514fba4306e20a2786c861c3c0d6ff292",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "adapter": "adapters/fossify.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, org.fossify.home/.activities.MainActivity): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "1.10.0",
+        "versionCode": 16
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "a603d3d510482feafd73d52a93a1ea9baefd2ca0aae329a14cbf0e21f43638e3",
+        "apkBytes": 5222266,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "affdb124d3f4720c2f98dbca9eacba0514fba4306e20a2786c861c3c0d6ff292"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": {
+          "entry_jar_signer_ok": true,
+          "index_sha256_ok": true
+        },
+        "minSdk": 26,
+        "targetSdk": 36
+      },
+      "benchStatus": {
+        "status": "ok",
+        "reason": null,
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 24,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "lawnchair",
+      "name": "Lawnchair",
+      "pkg": "app.lawnchair",
+      "category": "full launcher (Launcher3/Quickstep fork) — heavy reference",
+      "include": true,
+      "source": "GitHub release LawnchairLauncher/lawnchair v15.0.0-beta3.0 (2026-04-18; latest non-nightly; not on F-Droid)",
+      "apkUrl": "https://github.com/LawnchairLauncher/lawnchair/releases/download/v15.0.0-beta3.0/Lawnchair.15.0.0.Beta.3.0.apk",
+      "signerKind": "upstream key; no published SHA-256 fingerprint; GitHub asset digest sha256:d4200d09...86059 matches download",
+      "maintained": "active (daily nightlies; stable 15 still beta)",
+      "hasSearch": true,
+      "background": "Accessibility, notification listener, foreground UploaderService (bug reports), Smartspace widget, boot receiver; INTERNET; requests many signature/privileged perms that a user install will not get (TouchInteractionService needs STATUS_BAR_SERVICE — no Quickstep recents integration as a normal app).",
+      "notes": "HOME = app.lawnchair.LawnchairLauncher. targetSdk 35, built for Android 15 — verify it starts on API 36 in the pilot; if it crashes, drop it and keep Fossify + stock as full-launcher references. Nightly (16-dev) is a Debug build: do not use.",
+      "version": "15.Beta 3",
+      "versionCode": 1500020300,
+      "apkSha256": "d4200d0985169fd79ba1bd225d653f2a2fe7b50aa07cb0d05ca64c7623f86059",
+      "apkSize": 17314003,
+      "signerSha256": "747c3645b357258b2e23e851e53c96747fe0add007e5ba2cd97e8c85572e4dc5",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 26,
+      "targetSdk": 35,
+      "homeActivityCandidates": [
+        "app.lawnchair.LawnchairLauncher"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_HIDDEN_PROFILES",
+        "android.permission.ACCESS_HIDDEN_PROFILES_FULL",
+        "android.permission.ACCESS_RESTRICTED_SETTINGS",
+        "android.permission.ACCESS_SHORTCUTS",
+        "android.permission.ALLOW_SLIPPERY_TOUCHES",
+        "android.permission.BIND_APPWIDGET",
+        "android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS",
+        "android.permission.CALL_PHONE",
+        "android.permission.CAPTURE_BLACKOUT_CONTENT",
+        "android.permission.CONTROL_REMOTE_APP_TRANSITION_ANIMATIONS",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.FORCE_STOP_PACKAGES",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+        "android.permission.INTERACT_ACROSS_USERS",
+        "android.permission.INTERACT_ACROSS_USERS_FULL",
+        "android.permission.INTERNAL_SYSTEM_WINDOW",
+        "android.permission.INTERNET",
+        "android.permission.MANAGE_ACCESSIBILITY",
+        "android.permission.MANAGE_ACTIVITY_TASKS",
+        "android.permission.MANAGE_EXTERNAL_STORAGE",
+        "android.permission.MANAGE_USERS",
+        "android.permission.MONITOR_INPUT",
+        "android.permission.PACKAGE_USAGE_STATS",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_DEVICE_CONFIG",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_FRAME_BUFFER",
+        "android.permission.READ_HISTORY_BOOKMARKS",
+        "android.permission.READ_MEDIA_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REMOVE_TASKS",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.ROTATE_SURFACE_FLINGER",
+        "android.permission.SET_ORIENTATION",
+        "android.permission.SET_WALLPAPER",
+        "android.permission.SET_WALLPAPER_HINTS",
+        "android.permission.START_TASKS_FROM_RECENTS",
+        "android.permission.STATUS_BAR",
+        "android.permission.STATUS_BAR_SERVICE",
+        "android.permission.STOP_APP_SWITCHES",
+        "android.permission.SUSPEND_APPS",
+        "android.permission.SYSTEM_APPLICATION_OVERLAY",
+        "android.permission.VIBRATE",
+        "android.permission.WAKEUP_SURFACE_FLINGER",
+        "android.permission.WRITE_HISTORY_BOOKMARKS",
+        "android.permission.WRITE_SECURE_SETTINGS",
+        "app.lawnchair.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "app.lawnchair.permission.READ_SETTINGS",
+        "app.lawnchair.permission.WRITE_SETTINGS",
+        "com.google.android.apps.nexuslauncher.permission.QSB",
+        "com.kieronquinn.app.smartspacer.permission.ACCESS_SMARTSPACER"
+      ],
+      "services": [
+        "app.lawnchair.LawnchairAccessibilityService",
+        "app.lawnchair.bugreport.UploaderService",
+        "com.android.quickstep.TouchInteractionService",
+        "com.android.launcher3.notification.NotificationListener",
+        "androidx.room.MultiInstanceInvalidationService"
+      ],
+      "receivers": [
+        "app.lawnchair.gestures.handlers.SleepMethodDeviceAdmin$SleepDeviceAdmin",
+        "app.lawnchair.bugreport.BugReportReceiver",
+        "app.lawnchair.smartspace.SmartspaceAppWidgetProvider",
+        "com.android.launcher3.SessionCommitReceiver",
+        "com.android.launcher3.AppWidgetsRestoredReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/app.lawnchair/Lawnchair.15.0.0.Beta.3.0.apk",
+      "homeActivity": "app.lawnchair.LawnchairLauncher",
+      "expectedSignerSha256": null,
+      "signerMatchesPublished": null,
+      "indexSha256Matches": true,
+      "api36Compatible": true,
+      "adapter": "adapters/lawnchair.json",
+      "homeActivityVerified": "2026-11-13 on palma-api36 (API 36, app.lawnchair/.LawnchairLauncher): listed by cmd package query-activities -c HOME, set with set-home-activity, confirmed with resolve-activity; launches to that activity",
+      "deviceVersion": {
+        "versionName": "15.Beta 3",
+        "versionCode": 1500020300
+      },
+      "provenanceRecheck": {
+        "date": "2026-11-13",
+        "apkSha256": "d4200d0985169fd79ba1bd225d653f2a2fe7b50aa07cb0d05ca64c7623f86059",
+        "apkBytes": 17314003,
+        "sha256MatchesPublished": true,
+        "signerSha256": [
+          "747c3645b357258b2e23e851e53c96747fe0add007e5ba2cd97e8c85572e4dc5"
+        ],
+        "signerMatchesPublished": true,
+        "fdroidIndexAuthenticated": null,
+        "minSdk": 26,
+        "targetSdk": 35,
+        "githubApiAssetDigest": "sha256:d4200d0985169fd79ba1bd225d653f2a2fe7b50aa07cb0d05ca64c7623f86059 (api.github.com releases/tags/v15.0.0-beta3.0, matches)"
+      },
+      "benchStatus": {
+        "status": "ok",
+        "reason": null,
+        "smokeSession": "onboard-smoke-1",
+        "metricsWithOkRows": [
+          "cold",
+          "footprint",
+          "home",
+          "hot",
+          "memory",
+          "scroll",
+          "search",
+          "warm"
+        ],
+        "rowCounts": {
+          "cold": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "warm": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "hot": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "home": {
+            "ok": 12,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "search": {
+            "ok": 20,
+            "invalid": 0,
+            "failed": 1,
+            "na": 0
+          },
+          "scroll": {
+            "ok": 30,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "footprint": {
+            "ok": 3,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          },
+          "memory": {
+            "ok": 6,
+            "invalid": 0,
+            "failed": 0,
+            "na": 0
+          }
+        },
+        "compilerFilterAfterSetup": {
+          "filter": "speed-profile",
+          "reason": "cmdline"
+        }
+      }
+    },
+    {
+      "id": "yam",
+      "name": "YAM Launcher",
+      "pkg": "eu.ottop.yamlauncher",
+      "category": "minimalist text",
+      "include": false,
+      "source": "F-Droid (reproducible; upstream codeberg thomasboom/YAM-Launcher)",
+      "apkUrl": "https://f-droid.org/repo/eu.ottop.yamlauncher_17.apk",
+      "signerKind": "upstream developer key; fdroiddata AllowedAPKSigningKeys matches",
+      "maintained": "active (2.3, 2026-10-25)",
+      "hasSearch": true,
+      "background": "Accessibility (lock), notification listener; INTERNET + coarse location (weather).",
+      "notes": "Good alternate minimalist entry if the list needs expanding; HOME eu.ottop.yamlauncher.MainActivity. Verified and cached.",
+      "version": "2.3",
+      "versionCode": 17,
+      "apkSha256": "c239e8c9b51bd34c2b86ba06e5c695e6f71b0ac0c4e9e63716dbf5132e29af8e",
+      "apkSize": 2895501,
+      "signerSha256": "be988b6bb056e6cdf0bb41d8d8fcdceb966fc404b76504d469dbfcf1e6c867a3",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 24,
+      "targetSdk": 37,
+      "homeActivityCandidates": [
+        "eu.ottop.yamlauncher.MainActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.READ_CONTACTS",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "com.android.alarm.permission.SET_ALARM",
+        "eu.ottop.yamlauncher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "services": [
+        "eu.ottop.yamlauncher.tasks.ScreenLockService",
+        "eu.ottop.yamlauncher.tasks.NotificationListener"
+      ],
+      "receivers": [
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/eu.ottop.yamlauncher/eu.ottop.yamlauncher_17.apk",
+      "homeActivity": "eu.ottop.yamlauncher.MainActivity",
+      "expectedSignerSha256": "be988b6bb056e6cdf0bb41d8d8fcdceb966fc404b76504d469dbfcf1e6c867a3",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true
+    },
+    {
+      "id": "bluelineconsole",
+      "name": "Blue Line Console",
+      "pkg": "net.nhiroki.bluelineconsole",
+      "category": "keyboard/command search-first (T-UI substitute)",
+      "include": false,
+      "source": "F-Droid",
+      "apkUrl": "https://f-droid.org/repo/net.nhiroki.bluelineconsole_45.apk",
+      "signerKind": "F-Droid-signed (per-app F-Droid key, no upstream signer in fdroiddata)",
+      "maintained": "active (1.2.26, 2026-11-04)",
+      "hasSearch": true,
+      "background": "BOOT_COMPLETED receiver, widget provider, INTERNET (optional web search), POST_NOTIFICATIONS.",
+      "notes": "Alternate search-first entry (closest maintained thing to T-UI). HOME net.nhiroki.bluelineconsole.applicationMain.HomeActivity. Verified and cached.",
+      "version": "1.2.26",
+      "versionCode": 45,
+      "apkSha256": "502e1f9c26c3da265121ca5e8b6b46ac4a636f7c53628faa4d53d67c2b978a88",
+      "apkSize": 1164674,
+      "signerSha256": "949cb72d7ee164fac8c23de021b5ac7b6b6a8029f89d2eced1ffe2f918ad6c87",
+      "signatureSchemes": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "minSdk": 23,
+      "targetSdk": 37,
+      "homeActivityCandidates": [
+        "net.nhiroki.bluelineconsole.applicationMain.HomeActivity"
+      ],
+      "permissions": [
+        "android.permission.BIND_APPWIDGET",
+        "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.READ_CONTACTS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "net.nhiroki.bluelineconsole.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "services": [],
+      "receivers": [
+        "net.nhiroki.bluelineconsole.widget.LauncherWidgetProvider",
+        "net.nhiroki.bluelineconsole.applicationMain.BootReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/net.nhiroki.bluelineconsole/net.nhiroki.bluelineconsole_45.apk",
+      "homeActivity": "net.nhiroki.bluelineconsole.applicationMain.HomeActivity",
+      "expectedSignerSha256": "949cb72d7ee164fac8c23de021b5ac7b6b6a8029f89d2eced1ffe2f918ad6c87",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true
+    },
+    {
+      "id": "olaunchercf",
+      "name": "Olauncher Clutter Free",
+      "pkg": "app.olaunchercf",
+      "category": "minimalist text",
+      "include": false,
+      "source": "F-Droid archive",
+      "apkUrl": "https://f-droid.org/archive/app.olaunchercf_34.apk",
+      "signerKind": "F-Droid index signer d438fd30...",
+      "maintained": "dead: GitHub OlauncherCF/OlauncherCF archived 2024-08; last F-Droid build v1.6.5 (2023-04), only in archive repo",
+      "hasSearch": true,
+      "background": "WorkManager (same as Olauncher), accessibility, device admin.",
+      "notes": "Excluded: archived and superseded by its descendant mLauncher (included). Package is app.olaunchercf (not app.olauncher.clutterfree). Verified and cached in case it is wanted.",
+      "version": "v1.6.5",
+      "versionCode": 34,
+      "apkSha256": "bdf6a610b51ea4b7f8761d9e41b7d72e6447fb2abf730ad3e9e3f9bff2b4b38b",
+      "apkSize": 2901004,
+      "signerSha256": "d438fd30b6dd1358c6d33ac1fac60141fb6deaff1763a091ded3b764ce232c60",
+      "signatureSchemes": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "minSdk": 23,
+      "targetSdk": 33,
+      "homeActivityCandidates": [
+        "app.olaunchercf.MainActivity",
+        "app.olaunchercf.helper.FakeHomeActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REORDER_TASKS",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WAKE_LOCK",
+        "app.olaunchercf.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "app.olaunchercf.helper.ActionService",
+        "androidx.work.impl.background.systemalarm.SystemAlarmService",
+        "androidx.work.impl.background.systemjob.SystemJobService",
+        "androidx.work.impl.foreground.SystemForegroundService",
+        "androidx.room.MultiInstanceInvalidationService"
+      ],
+      "receivers": [
+        "app.olaunchercf.listener.DeviceAdmin",
+        "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+        "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+        "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+        "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+        "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+        "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+        "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+        "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/app.olaunchercf/app.olaunchercf_34.apk",
+      "homeActivity": "app.olaunchercf.MainActivity",
+      "expectedSignerSha256": "d438fd30b6dd1358c6d33ac1fac60141fb6deaff1763a091ded3b764ce232c60",
+      "signerMatchesPublished": true,
+      "indexSha256Matches": true,
+      "api36Compatible": true
+    },
+    {
+      "id": "neo",
+      "name": "Neo Launcher",
+      "pkg": "com.saggitt.omega",
+      "category": "full launcher (Launcher3 fork)",
+      "include": false,
+      "source": "GitHub release NeoApplications/Neo-Launcher 0.9.3 (2023-12-18); not on F-Droid",
+      "apkUrl": "https://github.com/NeoApplications/Neo-Launcher/releases/download/0.9.3/NeoLauncher-release.apk",
+      "signerKind": "upstream key, no published fingerprint, no GitHub digest",
+      "maintained": "repo active (pushed 2026-11) but no release since 2023-12",
+      "hasSearch": true,
+      "background": "Quickstep TouchInteractionService, accessibility, notification listener, Smartspace/weather receivers, INTERNET, location.",
+      "notes": "Excluded: last release ~3 years old, targetSdk 32, overlaps Lawnchair as the heavy Launcher3-fork reference. HOME com.saggitt.omega.OmegaLauncher.",
+      "version": "0.9.3",
+      "versionCode": 934,
+      "apkSha256": "2c59d107c47602f0d829de12de8b3d57c2d55cc30f5f7594f713228aae179b44",
+      "apkSize": 23344074,
+      "signerSha256": "6052e0cf17f3eb1a1aeb2c61f4874b1995baff0c159b0bd12c09ffdb2dcf004b",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 26,
+      "targetSdk": 32,
+      "homeActivityCandidates": [
+        "com.saggitt.omega.OmegaLauncher",
+        "com.saggitt.omega.FakeLauncher"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.ALLOW_SLIPPERY_TOUCHES",
+        "android.permission.BIND_APPWIDGET",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS",
+        "android.permission.CALL_PHONE",
+        "android.permission.CONTROL_REMOTE_APP_TRANSITION_ANIMATIONS",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.GET_TOP_ACTIVITY_INFO",
+        "android.permission.INTERNET",
+        "android.permission.MANAGE_ACCESSIBILITY",
+        "android.permission.MANAGE_ACTIVITY_TASKS",
+        "android.permission.MANAGE_DEVICE_ADMINS",
+        "android.permission.MANAGE_EXTERNAL_STORAGE",
+        "android.permission.MONITOR_INPUT",
+        "android.permission.PACKAGE_USAGE_STATS",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.READ_CALENDAR",
+        "android.permission.READ_CONTACTS",
+        "android.permission.READ_DEVICE_CONFIG",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_FRAME_BUFFER",
+        "android.permission.READ_SYNC_SETTINGS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REMOVE_TASKS",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.ROTATE_SURFACE_FLINGER",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.SET_ORIENTATION",
+        "android.permission.SET_WALLPAPER",
+        "android.permission.SET_WALLPAPER_HINTS",
+        "android.permission.START_TASKS_FROM_RECENTS",
+        "android.permission.STATUS_BAR",
+        "android.permission.STOP_APP_SWITCHES",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.SYSTEM_APPLICATION_OVERLAY",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.WRITE_SETTINGS",
+        "android.permission.WRITE_SYNC_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM",
+        "com.google.android.apps.nexuslauncher.permission.QSB",
+        "com.saggitt.omega.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        "com.saggitt.omega.permission.READ_SETTINGS",
+        "com.saggitt.omega.permission.WRITE_SETTINGS"
+      ],
+      "services": [
+        "com.android.quickstep.TouchInteractionService",
+        "com.saggitt.omega.OmegaAccessibilityService",
+        "com.android.launcher3.uioverrides.WallpaperManagerCompat$ColorExtractionService",
+        "com.android.launcher3.notification.NotificationListener",
+        "androidx.room.MultiInstanceInvalidationService"
+      ],
+      "receivers": [
+        "com.saggitt.omega.gestures.handlers.SleepMethodDeviceAdmin$SleepDeviceAdmin",
+        "com.saggitt.omega.widget.ClockWidgetProvider",
+        "com.saggitt.omega.widget.WeatherClickListenerReceiver",
+        "com.google.android.apps.nexuslauncher.qsb.OPAStatusReceiver",
+        "com.google.systemui.smartspace.SmartSpaceBroadcastReceiver",
+        "com.android.launcher3.SessionCommitReceiver",
+        "com.android.launcher3.AppWidgetsRestoredReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "cache/apks/neo-launcher/NeoLauncher-release-0.9.3.apk",
+      "homeActivity": "com.saggitt.omega.OmegaLauncher",
+      "api36Compatible": true
+    },
+    {
+      "id": "tui",
+      "name": "T-UI",
+      "pkg": "ohi.andre.consolelauncher",
+      "category": "terminal/search-first",
+      "include": false,
+      "source": "F-Droid archive / GitHub fandreuz/TUI-ConsoleLauncher v6.15 (2019-02-21)",
+      "apkUrl": "https://f-droid.org/archive/ohi.andre.consolelauncher_205.apk",
+      "signerKind": "F-Droid index signer b07693ba...",
+      "maintained": "unmaintained: last binary 2019, removed from F-Droid main repo",
+      "hasSearch": true,
+      "background": "Many permissions incl. SMS/camera; targetSdk 27.",
+      "notes": "Excluded: no maintained binary; targetSdk 27 legacy build would run in old-compat mode on API 36 and is not representative. Not downloaded."
+    },
+    {
+      "id": "niagara",
+      "name": "Niagara Launcher",
+      "pkg": "bitpit.launcher",
+      "category": "minimalist list",
+      "include": false,
+      "source": "Google Play only",
+      "apkUrl": null,
+      "maintained": "active (proprietary)",
+      "hasSearch": true,
+      "notes": "Excluded: Play-Store-only, closed source; cannot be obtained legitimately without Play (emulator image is google_apis without Play Store). APK mirrors are forbidden."
+    },
+    {
+      "id": "nova",
+      "name": "Nova Launcher",
+      "pkg": "com.teslacoilsw.launcher",
+      "category": "full launcher",
+      "include": false,
+      "source": "Google Play only",
+      "apkUrl": null,
+      "maintained": "proprietary",
+      "hasSearch": true,
+      "notes": "Excluded: Play-Store-only, closed source; no official sideload source."
+    },
+    {
+      "id": "before",
+      "name": "Before Launcher",
+      "pkg": "com.beforesoft.launcher",
+      "category": "minimalist",
+      "include": false,
+      "source": "Google Play only",
+      "apkUrl": null,
+      "maintained": "proprietary",
+      "hasSearch": true,
+      "notes": "Excluded: Play-Store-only, closed source. Package name unverified (Play listing only)."
+    },
+    {
+      "id": "tachyon-jumpcut",
+      "name": "Tachyon, chosen as digital assistant (HOME without transition)",
+      "pkg": "io.github.akonan.tachyon",
+      "category": "variant row: same APK and config as tachyon, Tachyon is also the device's digital assistant app",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/dist/tachyon-release.apk",
+      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "Same APK, package and compile state as tachyon; its adapter makes Tachyon the digital assistant (a user setting) before every block, which lets home.jumpCut remove the system HOME transition at animation scale > 0. Not part of --launchers all.",
+      "version": "0.2.0",
+      "versionCode": 2,
+      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/dist/tachyon-release.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-jumpcut.json",
+      "deviceVersion": {
+        "versionName": "0.1.0",
+        "versionCode": 1
+      },
+      "controlOf": "tachyon"
+    },
+    {
+      "id": "tachyon-w1off",
+      "name": "Tachyon warm-start floor probe, switch off",
+      "pkg": "io.github.akonan.tachyon",
+      "category": "probe row (2026-11-17, never shipped): measurement build tachyon-w1probe.apk, start-up init reuse off (control)",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/build/goal/tachyon-w1probe.apk",
+      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "Same APK and compile state for both probe rows; the adapter creates or removes files/w1probe before every block. Not part of --launchers all.",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "apkSha256": "54207b07b3237ab9fb180144e2f7991c275e29787087bbe322cd987f1cceea95",
+      "apkSize": 389758,
+      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/build/goal/tachyon-w1probe.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-w1off.json",
+      "deviceVersion": {
+        "versionName": "0.1.0",
+        "versionCode": 1
+      }
+    },
+    {
+      "id": "tachyon-w1on",
+      "name": "Tachyon warm-start floor probe, switch on",
+      "pkg": "io.github.akonan.tachyon",
+      "category": "probe row (2026-11-17, never shipped): measurement build tachyon-w1probe.apk, start-up init reuse on",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/build/goal/tachyon-w1probe.apk",
+      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "Same APK and compile state for both probe rows; the adapter creates or removes files/w1probe before every block. Not part of --launchers all.",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "apkSha256": "54207b07b3237ab9fb180144e2f7991c275e29787087bbe322cd987f1cceea95",
+      "apkSize": 389758,
+      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/build/goal/tachyon-w1probe.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-w1on.json",
+      "deviceVersion": {
+        "versionName": "0.1.0",
+        "versionCode": 1
+      }
+    },
+    {
+      "id": "tachyon-k1off",
+      "name": "Tachyon keyboard-metadata A/B build, switch off",
+      "pkg": "io.github.akonan.tachyon",
+      "category": "A/B row (2026-11-17, never shipped): tachyon-k1probe.apk, EditorInfo.setInitialSurroundingText off (control)",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/build/goal/tachyon-k1probe.apk",
+      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "Same APK and compile state for both rows; the adapter creates or removes files/k1 before every block. Not part of --launchers all.",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "apkSha256": "a25a41e3dcc61475b1d8dfc06e658721b1fd36afdf56742b6cc4432670437f5d",
+      "apkSize": 389778,
+      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/build/goal/tachyon-k1probe.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-k1off.json",
+      "deviceVersion": {
+        "versionName": "0.1.0",
+        "versionCode": 1
+      }
+    },
+    {
+      "id": "tachyon-k1on",
+      "name": "Tachyon keyboard-metadata A/B build, switch on",
+      "pkg": "io.github.akonan.tachyon",
+      "category": "A/B row (2026-11-17, never shipped): tachyon-k1probe.apk, EditorInfo.setInitialSurroundingText on",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/build/goal/tachyon-k1probe.apk",
+      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "Same APK and compile state for both rows; the adapter creates or removes files/k1 before every block. Not part of --launchers all.",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "apkSha256": "a25a41e3dcc61475b1d8dfc06e658721b1fd36afdf56742b6cc4432670437f5d",
+      "apkSize": 389778,
+      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/build/goal/tachyon-k1probe.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-k1on.json",
+      "deviceVersion": {
+        "versionName": "0.1.0",
+        "versionCode": 1
+      }
+    },
+    {
+      "id": "tachyon-perflog",
+      "name": "Tachyon with persistent perf log (A/B candidate)",
+      "pkg": "io.github.akonan.tachyon",
+      "category": "A/B row (2026-11-17): persistent perf log + finger-down keyboard timing; control is tachyon (dist)",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/build/perflog/perflog.apk",
+      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "Same APK and compile state for both rows; the adapter creates or removes files/k1 before every block. Not part of --launchers all.",
+      "version": "0.1.0",
+      "versionCode": 1,
+      "apkSha256": "dede5e3426d190e617f71b6b9a9c16e75ef3913e429db641c6dcbcc52dc195fb",
+      "apkSize": 393186,
+      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/build/perflog/perflog.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-perflog.json",
+      "deviceVersion": {
+        "versionName": "0.1.0",
+        "versionCode": 1
+      }
+    }
+  ]
+}

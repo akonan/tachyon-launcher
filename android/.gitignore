@@ -1,0 +1,23 @@
+# Build outputs and IDE state
+.gradle/
+.kotlin/
+build/
+*/build/
+local.properties
+.idea/
+*.iml
+captures/
+.cxx/
+*.apk
+*.aab
+*.hprof
+# Benchmark/perf reports produced by scripts
+reports/
+# Never commit secrets or signing material
+*.jks
+*.keystore
+secrets.json
+.env
+.env.*
+# Prebuilt APK for sideloading (scripts/README)
+dist/

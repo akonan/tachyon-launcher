@@ -1,0 +1,132 @@
+{
+  "id": "kvaesitso",
+  "package": "de.mm20.launcher2.release",
+  "notes": "No onboarding screen in 1.41.0 on this image. Home shows a 'Search' bar at the top and a big clock. Typing on Home opens search directly. The first search shows four 'permission is required' cards (Calendar, Contacts, Location, Storage): each is answered with 'Turn off' (provider disabled, permission not granted). No weather provider is selected by default, and the network is off during runs, so no online provider (web, Wikipedia, weather, currency) contributes. Enter launches the best match. Kvaesitso KEEPS the last query when the user comes back from an app, so a BACK is needed to clear it before typing (counted as one user step); a second BACK only normalises state (no-op on Home). Swipe up on Home opens the widget panel, swipe down opens the search page with the full app grid (5 columns) at the top. Search state survives HOME from another app, hence the BACKs in front of every open sequence.",
+  "onboarding": [
+    {
+      "op": "home",
+      "wait_ms": 2500
+    },
+    {
+      "op": "back_until",
+      "max": 3
+    },
+    {
+      "op": "type_query"
+    },
+    {
+      "op": "sleep",
+      "ms": 2000
+    },
+    {
+      "op": "tap_text",
+      "text": "Turn off",
+      "optional": true
+    },
+    {
+      "op": "tap_text",
+      "text": "Turn off",
+      "optional": true
+    },
+    {
+      "op": "tap_text",
+      "text": "Turn off",
+      "optional": true
+    },
+    {
+      "op": "tap_text",
+      "text": "Turn off",
+      "optional": true
+    },
+    {
+      "op": "key",
+      "code": "KEYCODE_BACK",
+      "wait_ms": 600
+    },
+    {
+      "op": "key",
+      "code": "KEYCODE_BACK",
+      "wait_ms": 600
+    },
+    {
+      "op": "home",
+      "wait_ms": 1000
+    }
+  ],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [
+      {
+        "op": "key",
+        "code": "KEYCODE_BACK",
+        "wait_ms": 600
+      },
+      {
+        "op": "key",
+        "code": "KEYCODE_BACK",
+        "wait_ms": 600
+      },
+      {
+        "op": "key",
+        "code": "KEYCODE_X",
+        "wait_ms": 600
+      },
+      {
+        "op": "shell",
+        "cmd": "input keycombination KEYCODE_CTRL_LEFT KEYCODE_A",
+        "wait_ms": 200
+      },
+      {
+        "op": "key",
+        "code": "KEYCODE_DEL",
+        "wait_ms": 600
+      }
+    ],
+    "open_steps": 1,
+    "open_settle_ms": 800,
+    "soft_open": [{"op": "key", "code": "KEYCODE_BACK", "wait_ms": 600}, {"op": "key", "code": "KEYCODE_BACK", "wait_ms": 600}, {"op": "tap", "at": [0.4, 0.064], "wait_ms": 600}, {"op": "shell", "cmd": "input keycombination KEYCODE_CTRL_LEFT KEYCODE_A", "wait_ms": 200}, {"op": "key", "code": "KEYCODE_DEL", "wait_ms": 300}],
+    "soft_open_steps": 1,
+    "soft_open_timed": 3,
+    "soft_notes": "Soft-keyboard variant: BACK, BACK (state normalisation, not counted), tap the Search bar at the top of Home (the counted and timed step), then select all + DEL to clear a query that survived (not counted; it reaches the field after the keyboard is up). Verified on screen 2026-11-14.",
+    "submit": [
+      {
+        "op": "key",
+        "code": "KEYCODE_ENTER"
+      }
+    ],
+    "caveats": "Type-on-Home search, but the previous query must be cleared (BACK) and Enter is needed: steps = 1 + 4 keys + Enter = 6.",
+    "open_notes": "Query reset made robust after full-1/full-1-search: at 1x the two BACK presses did not always clear the previous query (15/20 failures: 'zenizeni' + Enter = Google web search). Now: BACK, BACK, type a throwaway letter (opens the search field), select all + DEL. Verified 5/5 at 1x on 2026-11-13. Counted as 1 user step (a user taps the field's clear button)."
+  },
+  "app_list": {
+    "supported": true,
+    "open": [
+      {
+        "op": "key",
+        "code": "KEYCODE_BACK",
+        "wait_ms": 600
+      },
+      {
+        "op": "key",
+        "code": "KEYCODE_BACK",
+        "wait_ms": 600
+      },
+      {
+        "op": "swipe",
+        "from": [
+          0.5,
+          0.3
+        ],
+        "to": [
+          0.5,
+          0.6
+        ],
+        "ms": 250,
+        "wait_ms": 1000
+      }
+    ],
+    "notes": "The app list is the empty-query search page (favourites/frequent row, then the full app grid), opened with a downward swipe from Home after two BACKs that normalise state (search, query or widget panel left open by a previous step).",
+    "pattern": "uuuu",
+    "caveats": "Scroll pattern overridden to 'uuuu': any down-fling that reaches the top of the search page closes it (seen on the first down-fling after 4 up-flings), so the default 'uuuuddd' would measure the close animation and then Home gestures. Frame stats come from 4 flings instead of 7: not strictly like-for-like."
+  }
+}

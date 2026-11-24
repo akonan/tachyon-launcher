@@ -1,0 +1,29 @@
+{
+  "id": "discreet",
+  "package": "com.vincent_falzon.discreetlauncher",
+  "notes": "No onboarding or permission prompt on first start. Home is the wallpaper only (hint: swipe down for the menu). Swipe up opens the app drawer (GridView, 5 columns of labelled icons). Search is not reachable from Home directly: it is the first drawer entry ('Search'), which opens a popup grid with a search bar at the bottom, focused. Typing filters; Enter launches the first match. No auto-launch on a unique match. targetSdk 34: runs under API 34 compatibility behaviour on API 36.",
+  "onboarding": [
+    {"op": "home", "wait_ms": 2500},
+    {"op": "back_until", "max": 3}
+  ],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [
+      {"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 900},
+      {"op": "tap", "at": [0.108, 0.079]}
+    ],
+    "open_steps": 2,
+    "open_settle_ms": 1000,
+    "soft_open": [{"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 900}, {"op": "tap", "at": [0.108, 0.079], "wait_ms": 900}, {"op": "tap", "at": [0.5, 0.955]}],
+    "soft_open_steps": 3,
+    "soft_notes": "Soft-keyboard variant: after 'Search' the keyboard appears and hides again (two IME show/hide transitions in the trace, mInputShown=false after 1.5 s), so the user taps the 'Search for apps' bar at the bottom. Steps = 3 + keys + IME search key. Verified on screen 2026-11-14.",
+    "submit": [{"op": "key", "code": "KEYCODE_ENTER"}],
+    "caveats": "Two inputs before typing (swipe up, tap the 'Search' drawer entry) plus Enter: steps = 2 + 4 keys + 1 = 7. The open steps happen before the first key, so they are not inside search_to_app_ms; they are counted in search_user_steps."
+  },
+  "app_list": {
+    "supported": true,
+    "open": [{"op": "swipe", "from": [0.5, 0.8], "to": [0.5, 0.3], "ms": 150, "wait_ms": 900}],
+    "notes": "Drawer GridView opens at the top."
+  }
+}

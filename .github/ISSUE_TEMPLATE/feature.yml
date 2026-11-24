@@ -1,0 +1,22 @@
+name: Feature request
+description: An action, a setting or a behaviour you would like
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: The task, not the solution. For example "open a specific Slack channel in two keys".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+      description: Optional. A config example helps.
+  - type: checkboxes
+    id: speed
+    attributes:
+      label: Speed
+      options:
+        - label: I understand that Tachyon does not add features that slow start-up, HOME or typing

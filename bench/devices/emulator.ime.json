@@ -1,0 +1,116 @@
+{
+ "// note": "Soft-keyboard layout for the search variant 'soft' (lib/metrics.py). Gboard (LatinIME, preloaded on the palma-api36 google_apis image) at 824x1648, density 300, QWERTY English, letters page. Key centres in px, read from a screenshot of Tachyon's search with the keyboard shown (2026-11-14). 'action' is the IME action key (bottom right). The harness checks screen size and the IME's bottom inset before using it.",
+ "component": "com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME",
+ "screen": "824x1648",
+ "insets_bottom": 586,
+ "keys": {
+  "q": [
+   41,
+   1203
+  ],
+  "w": [
+   123,
+   1203
+  ],
+  "e": [
+   205,
+   1203
+  ],
+  "r": [
+   288,
+   1203
+  ],
+  "t": [
+   370,
+   1203
+  ],
+  "y": [
+   452,
+   1203
+  ],
+  "u": [
+   534,
+   1203
+  ],
+  "i": [
+   616,
+   1203
+  ],
+  "o": [
+   699,
+   1203
+  ],
+  "p": [
+   781,
+   1203
+  ],
+  "a": [
+   86,
+   1313
+  ],
+  "s": [
+   168,
+   1313
+  ],
+  "d": [
+   249,
+   1313
+  ],
+  "f": [
+   330,
+   1313
+  ],
+  "g": [
+   412,
+   1313
+  ],
+  "h": [
+   494,
+   1313
+  ],
+  "j": [
+   575,
+   1313
+  ],
+  "k": [
+   656,
+   1313
+  ],
+  "l": [
+   738,
+   1313
+  ],
+  "z": [
+   166,
+   1423
+  ],
+  "x": [
+   248,
+   1423
+  ],
+  "c": [
+   329,
+   1423
+  ],
+  "v": [
+   410,
+   1423
+  ],
+  "b": [
+   492,
+   1423
+  ],
+  "n": [
+   574,
+   1423
+  ],
+  "m": [
+   655,
+   1423
+  ],
+  "action": [
+   758,
+   1535
+  ]
+ }
+}

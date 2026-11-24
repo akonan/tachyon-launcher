@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Webhook actions (HttpURLConnection). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Wi-Fi on/off in the Home status line. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- App actions: Uninstall opens the system confirmation dialog. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Commands > Timer (AlarmClock.ACTION_SET_TIMER without UI). -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <!-- Front light: only effective after the user allows "Modify system settings". -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <!-- Modes: Notifications silent/on, only after the user grants Do Not Disturb access. -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- Best-effort notification shade without the accessibility service. -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+
+    <!-- Package visibility: every launchable activity (what LauncherApps lists). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:hasFragileUserData="false"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.Tachyon">
+
+        <!-- Release builds stay non-debuggable but profileable by the shell (Macrobenchmark, simpleperf). -->
+        <profileable android:shell="true" />
+
+        <!-- hardwareAccelerated=false: the window starts as a software window and LauncherActivity
+             opts into hardware rendering before its window is added unless home.renderer is
+             "window" (see Renderer in core and docs/performance.md). -->
+        <activity
+            android:name=".LauncherActivity"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection|colorMode|touchscreen|fontWeightAdjustment|grammaticalGender"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:hardwareAccelerated="false"
+            android:launchMode="singleTask"
+            android:resumeWhilePausing="true"
+            android:screenOrientation="portrait"
+            android:stateNotNeeded="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustNothing|stateUnchanged">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <!-- Also a normal launcher entry (benchmarks, trying it before making it HOME).
+                     The index hides io.github.akonan.tachyon via search.hidden in the default config. -->
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- adb control channel; DUMP is held by the adb shell only, never by third-party apps. -->
+        <receiver
+            android:name=".platform.CommandReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="io.github.akonan.tachyon.RELOAD_CONFIG" />
+                <action android:name="io.github.akonan.tachyon.SET_SECRET" />
+                <action android:name="io.github.akonan.tachyon.REMOVE_SECRET" />
+                <action android:name="io.github.akonan.tachyon.PUBLISH_LOCKSCREEN" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Lock-screen awake cadence: only the app's own non-wakeup alarm reaches it. -->
+        <receiver
+            android:name=".platform.LockScreenReceiver"
+            android:exported="false" />
+
+        <!-- Edit config: serves config.json to an editor app through a one-off URI grant. -->
+        <provider
+            android:name=".platform.ConfigFileProvider"
+            android:authorities="io.github.akonan.tachyon.config"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- ProfileInstaller: no androidx.startup ContentProvider at process start (cold-start cost).
+             Its ProfileInstallReceiver (DUMP-protected, shell only) stays, so Macrobenchmark and
+             `am broadcast -a androidx.profileinstaller.action.INSTALL_PROFILE` can install the
+             bundled Baseline Profile on a sideloaded APK. See docs/performance.md. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            tools:node="remove" />
+
+        <!-- Optional, user-chosen (Default apps > Digital assistant app): see platform/TachyonAssist.kt.
+             Inert until chosen. No microphone, no screen content. -->
+        <service
+            android:name=".platform.TachyonAssistService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <meta-data
+                android:name="android.voice_interaction"
+                android:resource="@xml/tachyon_voice" />
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".platform.TachyonAssistSessionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+        <service
+            android:name=".platform.TachyonRecognitionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+        </service>
+
+        <!-- Optional, user-enabled: global actions only (lock screen, shade, recents). -->
+        <service
+            android:name=".platform.TachyonAccessibilityService"
+            android:exported="false"
+            android:label="@string/a11y_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/tachyon_accessibility" />
+        </service>
+    </application>
+</manifest>
