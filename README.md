@@ -27,6 +27,16 @@ Tachyon needs Android 15 or later.
 Then set it as the home app (Settings > Apps > Default apps > Home app). The
 [guide](https://akonan.github.io/tachyon-launcher/guide.html) covers the rest.
 
+Releases from 0.2.0 on are signed with one permanent key. Its certificate's SHA-256 is
+
+```
+97:87:4C:C4:CC:43:41:4A:50:F8:64:29:8F:5C:2A:6B:9A:3E:27:02:64:8B:8E:5B:FB:72:CD:56:B5:F8:E1:71
+```
+
+To check a download: `apksigner verify --print-certs tachyon-research-preview.apk` (from the
+Android SDK build tools) must print this digest, in lowercase without the colons, as "certificate SHA-256
+digest". Obtainium and AppVerifier can pin it too.
+
 ## Configure
 
 A fresh install has an empty Home. Pin apps from search (hold a result, "Pin to home"), or type
