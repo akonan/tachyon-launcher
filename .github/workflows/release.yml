@@ -74,7 +74,7 @@ jobs:
             exit 0
           fi
           expected="$(printf '%s' "$TACHYON_CERT_SHA256" | normalize)"
-          digests="$(sed -nE 's/^Signer.* certificate SHA-256 digest: *//p' "$RUNNER_TEMP/certs.txt")"
+          digests="$(sed -nE 's/^(V[0-9.]+ )?Signer.*certificate SHA-256 digest: *//p' "$RUNNER_TEMP/certs.txt")"
           if [ -z "$digests" ]; then
             echo "apksigner printed no signer certificate SHA-256 digest" >&2
             exit 1
