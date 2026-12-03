@@ -1,0 +1,11 @@
+<p>Tachyon is a text-only home screen. It is fast because it only draws text, and hackable because it is one JSON file. Type two letters and the app is open.</p>
+
+<ul>
+<li><b>Fast, and measured.</b> It never animates and draws at most once per action. The repository includes the benchmark that compares it with 12 other launchers, and the site shows the wins, the ties and the losses.</li>
+<li><b>Search is the drawer.</b> Type part of a name or its initials. When only one app matches, it opens. The calculator, app shortcuts, settings and device commands are in the same search.</li>
+<li><b>Hackable.</b> Pins, gestures, hardware keys, keywords (<i>g cats</i>, <i>calc 2*3</i>) and your own actions live in one config.json that you keep like dotfiles. An action can open a URL or app link, an app shortcut, an Android intent or a webhook.</li>
+<li><b>Made for e-ink, fine on LCD.</b> Built for the Boox Palma. Black on white or white on black, nothing moves.</li>
+<li><b>Private.</b> No analytics, no accounts, no network use unless you configure an action that calls a URL.</li>
+</ul>
+
+<p>Tachyon is a research preview and needs Android 15 or later. Site and user guide: https://akonan.github.io/tachyon-launcher/</p>

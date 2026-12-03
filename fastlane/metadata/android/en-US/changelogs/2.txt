@@ -1,0 +1,5 @@
+First public release.
+- New permanent package id io.github.akonan.tachyon, signed with a permanent release key.
+- A fresh install starts with an empty Home and a short how-to.
+- Volume keys change the volume when there is nothing to select or while audio plays (home.volumeKeys).
+- Stricter http actions: secrets only in http actions, no redirects, plain http only for local and Tailscale hosts.

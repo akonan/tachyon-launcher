@@ -1,0 +1,1 @@
+Text-only launcher: type two letters and the app opens. Made for e-ink.
