@@ -28,7 +28,7 @@
       const me = r.id === (c.dataset.me || 'tachyon'), v = r.median / div;
       const b = el('div', 'brow' + (me ? ' me' : '') + (r.ok ? '' : ' na'));
       const w = r.ok ? clamp(v / max) * 100 : 0;
-      b.innerHTML = `<span class="nm">${r.name}</span><span class="t"><span class="b" style="width:${w}%"></span><span class="v" style="left:${w}%">${r.ok ? fmt(v) + ' ' + unit : (r.median ? 'not reportable, ' : 'no valid run, ') + r.n + ' of ' + r.attempts + ' valid'}</span></span>`;
+      b.innerHTML = `<span class="nm">${r.name}</span><span class="t"><span class="b" style="width:${w}%"></span><span class="v${w > 70 ? ' in' : ''}" style="left:${w}%">${r.ok ? fmt(v) + ' ' + unit : (r.median ? 'not reportable, ' : 'no valid run, ') + r.n + ' of ' + r.attempts + ' valid'}</span></span>`;
       c.appendChild(b);
     });
   });
@@ -273,16 +273,27 @@
       return -1;
     };
     const search = q => labels.map(l => [score(q, l), l]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1])).map(x => x[1]);
-    let keys = 0, launched = false, auto = !still, timer;
+    let keys = 0, launched = false, auto = !still, timer, best = null;
     const render = (q, focus) => {
       const res = q ? search(norm(q)) : [];
-      const show = res.slice(0, 4).reverse(), best = show.pop();
-      ph.innerHTML = S.search({ rows: show.map(l => [l, 'App']), best: best || null, count: q ? `${res.length} result${res.length === 1 ? '' : 's'} · best match last` : 'Type to search 158 apps', input: `<input id="demoIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search the demo app list" placeholder="Search apps and commands" value="${q.replace(/"/g, '')}">` });
-      const input = $('#demoIn', ph);
+      const show = res.slice(0, 4).reverse(); best = show.pop() || null;
+      const html = S.search({ rows: show.map(l => [l, 'App']), best, count: q ? `${res.length} result${res.length === 1 ? '' : 's'} · best match last` : 'Type to search 158 apps', input: `<input id="demoIn" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search the demo app list" placeholder="Search apps and commands" value="${q.replace(/"/g, '')}">` });
+      let input = $('#demoIn', ph);
+      if (input) {
+        /* typing: swap the count line and the result rows, keep the input (and the phone's keyboard) as it is */
+        const t = document.createElement('div'); t.innerHTML = html;
+        const fresh = [...$('.s-body', t).children], cur = [...$('.s-body', ph).children];
+        cur[0].replaceWith(fresh[0]); cur[2].replaceWith(fresh[2]);
+        if (input.value !== q) input.value = q;
+        return res;
+      }
+      ph.innerHTML = html;
+      input = $('#demoIn', ph);
       if (focus) { input.focus(); input.setSelectionRange(q.length, q.length); }
       input.oninput = () => { auto = false; clearTimeout(timer); keys++; step(input.value, true); };
-      input.onkeydown = e => { if (e.key === 'Enter' && best) { keys++; launch(best); } };
+      input.onkeydown = e => { if (e.key === 'Enter' && best && !e.isComposing) { e.preventDefault(); keys++; launch(best); } };
       input.onfocus = () => { auto = false; clearTimeout(timer); };
+      $('.s-bar', ph).onclick = e => { if (e.target !== input) input.focus(); };  /* the whole bar is the tap target */
       return res;
     };
     const status = (n, s, on) => { stepsEl.textContent = `${n} step${n === 1 ? '' : 's'}`; stateEl.textContent = s; stateEl.classList.toggle('on', !!on); };

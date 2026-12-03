@@ -9,8 +9,17 @@
 <meta property="og:title" content="Tachyon: a fast, hackable Android launcher made of text">
 <meta property="og:description" content="Cold start in 72 ms on our benchmark emulator. One JSON config file. Open source, with the benchmark and the cases where it loses.">
 <meta property="og:url" content="https://akonan.github.io/tachyon-launcher/">
-<meta property="og:image" content="https://akonan.github.io/tachyon-launcher/img/tachyon-poster.png">
+<meta property="og:site_name" content="Tachyon">
+<meta property="og:image" content="https://akonan.github.io/tachyon-launcher/img/tachyon-social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="TACHYON. Nothing we tested starts faster. We tested 13.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tachyon: a fast, hackable Android launcher made of text">
+<meta name="twitter:description" content="Cold start in 72 ms on our benchmark emulator. One JSON config file. Open source, with the benchmark and the cases where it loses.">
+<meta name="twitter:image" content="https://akonan.github.io/tachyon-launcher/img/tachyon-social.png">
+<meta name="twitter:image:alt" content="TACHYON. Nothing we tested starts faster. We tested 13.">
+<link rel="canonical" href="https://akonan.github.io/tachyon-launcher/">
 <link rel="stylesheet" href="site.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3'/%3E%3Cpath d='M4 4h8v2H9v6H7V6H4z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
@@ -171,21 +180,21 @@
     <p class="mono kicker">The scorecard</p>
     <h2 class="h2">Where it wins. Where it ties. Where it loses.</h2>
     <p class="lede">All of it, because a speed claim you can't check is just a mood.</p>
-    <div class="tscroll">
+    <div class="tscroll" tabindex="0" role="region" aria-label="Scorecard, scrolls sideways">
     <table class="score">
       <thead><tr><th scope="col">Metric</th><th scope="col">Tachyon</th><th scope="col">Best rival</th><th scope="col">Result</th><th scope="col">Measured how</th></tr></thead>
       <tbody>
-        <tr class="win reveal"><td>Cold start, whole field</td><td class="num">139 ms</td><td class="num">Kvaesitso 201.5 ms</td><td class="st">Win · 1.45×</td><td>full-2, 11 valid of 13, 0x, n=30<small>older build, busy host</small></td></tr>
-        <tr class="win reveal"><td>Cold start, clean host</td><td class="num">72 ms</td><td class="num">Olauncher 167 ms</td><td class="st">Win · 2.3×</td><td>goal-final, 3 launchers, 1x, n=30</td></tr>
-        <tr class="win reveal"><td>Keyboard ready, animations on</td><td class="num">83.5 ms</td><td class="num">KISS 276.3 ms</td><td class="st">Win · 3.3×</td><td>goal-final-kbd, 3 launchers, 1x, n=20</td></tr>
-        <tr class="win reveal"><td>Idle memory</td><td class="num">14.3 MB</td><td class="num">Pie 35.0 MB</td><td class="st">Win · 2.4×</td><td>full-2, 13 launchers, n=3</td></tr>
+        <tr class="win reveal"><td>Cold start, whole field</td><td class="num">139&nbsp;ms</td><td class="num">Kvaesitso 201.5&nbsp;ms</td><td class="st">Win · 1.45×</td><td>full-2, 11 valid of 13, 0x, n=30<small>older build, busy host</small></td></tr>
+        <tr class="win reveal"><td>Cold start, clean host</td><td class="num">72&nbsp;ms</td><td class="num">Olauncher 167&nbsp;ms</td><td class="st">Win · 2.3×</td><td>goal-final, 3 launchers, 1x, n=30</td></tr>
+        <tr class="win reveal"><td>Keyboard ready, animations on</td><td class="num">83.5&nbsp;ms</td><td class="num">KISS 276.3&nbsp;ms</td><td class="st">Win · 3.3×</td><td>goal-final-kbd, 3 launchers, 1x, n=20</td></tr>
+        <tr class="win reveal"><td>Idle memory</td><td class="num">14.3&nbsp;MB</td><td class="num">Pie 35.0&nbsp;MB</td><td class="st">Win · 2.4×</td><td>full-2, 13 launchers, n=3</td></tr>
         <tr class="win reveal"><td>Wrong apps launched from search</td><td class="num">0</td><td class="num">3 rivals: wrong app 20 of 20 times on a query</td><td class="st">Win</td><td>full-2 + changes-1, 6 queries</td></tr>
-        <tr class="reveal"><td>Keyboard ready, animations off</td><td class="num">79.3 ms</td><td class="num">KISS 77.2 ms</td><td class="st">Tie</td><td>goal-final-kbd, 0x, n=20</td></tr>
-        <tr class="reveal"><td>HOME button, first frame</td><td class="num">19.6 ms</td><td class="num">Olauncher 20.4 ms</td><td class="st">Tie</td><td>goal-final, 1x, n=30<small>n=200 run: not separable within about ±3 ms</small></td></tr>
-        <tr class="reveal"><td>HOME button, settled</td><td class="num">263.6 ms</td><td class="num">Olauncher 264.2 ms</td><td class="st">Tie</td><td>goal-final, 1x, n=30</td></tr>
-        <tr class="reveal"><td>Warm start</td><td class="num">24 ms</td><td class="num">MinimalSF 22 ms</td><td class="st">Tie</td><td>goal-final, 1x, n=30</td></tr>
-        <tr class="reveal"><td>Hot start</td><td class="num">17 ms</td><td class="num">Olauncher 15 ms</td><td class="st">Behind · 2 ms</td><td>goal-final, 1x, n=30<small>the 95 % interval of the difference excludes zero</small></td></tr>
-        <tr class="reveal"><td>APK size</td><td class="num">399 KB</td><td class="num">Pie 337 KB</td><td class="st">Behind</td><td>file size of the preview build</td></tr>
+        <tr class="reveal"><td>Keyboard ready, animations off</td><td class="num">79.3&nbsp;ms</td><td class="num">KISS 77.2&nbsp;ms</td><td class="st">Tie</td><td>goal-final-kbd, 0x, n=20</td></tr>
+        <tr class="reveal"><td>HOME button, first frame</td><td class="num">19.6&nbsp;ms</td><td class="num">Olauncher 20.4&nbsp;ms</td><td class="st">Tie</td><td>goal-final, 1x, n=30<small>n=200 run: not separable within about ±3 ms</small></td></tr>
+        <tr class="reveal"><td>HOME button, settled</td><td class="num">263.6&nbsp;ms</td><td class="num">Olauncher 264.2&nbsp;ms</td><td class="st">Tie</td><td>goal-final, 1x, n=30</td></tr>
+        <tr class="reveal"><td>Warm start</td><td class="num">24&nbsp;ms</td><td class="num">MinimalSF 22&nbsp;ms</td><td class="st">Tie</td><td>goal-final, 1x, n=30</td></tr>
+        <tr class="reveal"><td>Hot start</td><td class="num">17&nbsp;ms</td><td class="num">Olauncher 15&nbsp;ms</td><td class="st">Behind · 2 ms</td><td>goal-final, 1x, n=30<small>the 95 % interval of the difference excludes zero</small></td></tr>
+        <tr class="reveal"><td>APK size</td><td class="num">399&nbsp;KB</td><td class="num">Pie 337&nbsp;KB</td><td class="st">Behind</td><td>file size of the preview build</td></tr>
         <tr class="reveal"><td>One-typo query</td><td class="num">not found</td><td class="num">Pie finds it</td><td class="st">Behind</td><td>changes-1, 20 of 20<small>the preview build offers near misses; not measured again</small></td></tr>
         <tr class="reveal"><td>On a real phone</td><td class="num">measuring</td><td class="num">–</td><td class="st">Unknown</td><td>the launcher keeps a perf log on the device</td></tr>
       </tbody>
