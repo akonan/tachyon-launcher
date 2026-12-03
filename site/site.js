@@ -13,9 +13,14 @@
 
   /* theme */
   const inv = $('#invert');
-  const setInv = on => { document.documentElement.classList.toggle('inv', on); if (inv) inv.setAttribute('aria-pressed', on); try { localStorage.setItem('tachyon-inv', on ? 1 : 0); } catch (e) {} };
-  try { if (localStorage.getItem('tachyon-inv') === '1') setInv(true); } catch (e) {}
-  if (inv) inv.onclick = () => setInv(!document.documentElement.classList.contains('inv'));
+  // The page follows the phone's dark mode until Invert is pressed; then that choice is kept.
+  // An inline script in <head> applies the same rule before the first paint.
+  const showInv = on => { document.documentElement.classList.toggle('inv', on); if (inv) inv.setAttribute('aria-pressed', on); };
+  const saved = () => { try { return localStorage.getItem('tachyon-inv'); } catch (e) { return null; } };
+  const dark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  showInv(saved() === '1' || (saved() === null && !!dark && dark.matches));
+  if (dark && dark.addEventListener) dark.addEventListener('change', e => { if (saved() === null) showInv(e.matches); });
+  if (inv) inv.onclick = () => { const on = !document.documentElement.classList.contains('inv'); showInv(on); try { localStorage.setItem('tachyon-inv', on ? 1 : 0); } catch (e) {} };
 
   if (window.mountScreens) mountScreens();
 
