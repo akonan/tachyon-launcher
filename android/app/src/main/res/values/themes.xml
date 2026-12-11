@@ -20,6 +20,12 @@
         <item name="android:statusBarColor">@android:color/white</item>
         <item name="android:navigationBarColor">@android:color/white</item>
         <item name="android:enforceNavigationBarContrast">false</item>
+        <!-- No system starting window. On the Palma it cost 43-57 ms of every cold start: SystemUI
+             built and drew it while the launcher process was being started, and the process start
+             waited behind it (296 -> 233 ms with the preload, docs/performance.md). It was a blank
+             page anyway, and on e-ink one more panel update before Home. The splash items below
+             only matter to systems that ignore this. -->
+        <item name="android:windowDisablePreview">true</item>
         <item name="android:windowSplashScreenBackground">@android:color/white</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/transparent</item>
         <item name="android:colorAccent">@android:color/black</item>
