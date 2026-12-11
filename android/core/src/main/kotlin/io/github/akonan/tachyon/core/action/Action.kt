@@ -140,6 +140,8 @@ enum class BuiltinCommand(val id: String, val title: String, val needsSelection:
     OPEN_COMMANDS("openCommands", "Commands"),
     OPEN_MODES("openModes", "Modes"),
     OPEN_DASHBOARD("openDashboard", "Dashboard"),
+    /** Every app that is not hidden, A-Z, in the search list (a paged app drawer). */
+    ALL_APPS("allApps", "All apps"),
     GO_HOME("goHome", "Home"),
     RELOAD_CONFIG("reloadConfig", "Reload config"),
     SHOW_CONFIG_ERRORS("showConfigErrors", "Config errors"),

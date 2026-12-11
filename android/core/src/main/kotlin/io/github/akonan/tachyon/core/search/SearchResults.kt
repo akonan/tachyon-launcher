@@ -78,6 +78,9 @@ class SearchResults(capacity: Int = 32) {
     /** True when [items] are recents for an empty query. */
     var isRecents: Boolean = false
         internal set
+    /** True when [items] are every app A-Z (`builtin:allApps`), not a search for the query. */
+    var isAllApps: Boolean = false
+        internal set
 
     var items: Array<SearchItem?> = arrayOfNulls(capacity)
         internal set
@@ -106,6 +109,7 @@ class SearchResults(capacity: Int = 32) {
         count = 0
         totalMatches = 0
         isRecents = false
+        isAllApps = false
         learnedFirst = false
         typo = false
         listFrozen = false

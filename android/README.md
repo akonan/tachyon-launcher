@@ -33,6 +33,10 @@ them to the worse: stop and think before it goes to master.
   nothing, titles one typing mistake away are offered instead (`mqrlin` finds Marlin Ferry); such a
   near miss is never auto-launched. An empty query shows recent apps. Back clears the
   search and returns Home.
+- **All apps** (`> All apps`, `builtin:allApps`) lists every app that is not hidden, A-Z, in the
+  search list: drag or use the volume keys to page through it (no fling scrolling). Typing filters
+  it as a normal search; Back returns Home. It is never auto-launched or learned from; opening an
+  app from it counts for frecency as usual.
 - **HOME on Home opens search** with the keyboard (as Launcher3 toggles all-apps): from any app,
   HOME HOME is "search", and HOME again closes it (`home.homeOpensSearch`, default on). It only
   applies when Home itself has the focus: HOME with the notification shade, the Boox control
@@ -199,6 +203,10 @@ plays or a call is on; `select` always moves the selection when something can mo
 an audiobook or music plays (with nothing to move the keys still change the volume); `volume`
 never uses them for the selection, they always change the volume. D-pad up/down always move, and
 keys bound to other actions are not affected. Any other value is a config error and `auto` is used.
+
+Any gesture or key can run a builtin. `"swipeUp": "builtin:allApps"` gives a classic app drawer
+(every app A-Z, paged); the default stays `openSearch`. The builtins are listed in
+[docs/architecture.md](docs/architecture.md).
 
 **Keyword actions and aliases**
 

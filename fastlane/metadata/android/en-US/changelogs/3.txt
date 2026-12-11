@@ -1,0 +1,2 @@
+- New: > All apps lists every app A-Z. Typing filters it; bind builtin:allApps to a gesture for an app drawer.
+- New app icon: a bold T and a text cursor, with themed-icon support.

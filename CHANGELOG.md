@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 (2026-12-11)
+
+- An app icon: a bold T and a text cursor. It follows themed icons on Android 13 and later.
+- `> All apps` (`builtin:allApps`) lists every app that is not hidden, A-Z, in the search list,
+  paged like any long list. Typing filters it as a normal search. It never auto-launches. Bind it
+  to a gesture for a classic app drawer, for example `"swipeUp": "builtin:allApps"`.
+
 ## 0.2.0 (2026-11-30)
 
 First public release of the source.

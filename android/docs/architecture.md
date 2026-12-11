@@ -289,7 +289,7 @@ An action is one of:
 | `message` | `text` (template) |
 | `none` | |
 
-Builtins: `openSearch openCommands openModes openDashboard goHome reloadConfig showConfigErrors
+Builtins: `openSearch openCommands allApps openModes openDashboard goHome reloadConfig showConfigErrors
 fullRefresh lockScreen expandNotifications expandQuickSettings recentApps appInfo uninstall
 openActions pinToHome hideFromSearch selectNext selectPrevious runSelected clearHistory
 reindexApps keyTester perfStats exportPerfLog refreshMode frontLight wifi bluetooth timer editConfig

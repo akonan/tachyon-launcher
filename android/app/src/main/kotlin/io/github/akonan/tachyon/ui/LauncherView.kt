@@ -105,9 +105,13 @@ class LauncherView(context: Context) : View(context) {
     var doubleTapEnabled = false
 
     // ---------------------------------------------------------------- List state
-    val rowTitle = arrayOfNulls<String>(MAX_ROWS)
-    val rowType = arrayOfNulls<String>(MAX_ROWS)
-    val rowVerb = arrayOfNulls<String>(MAX_ROWS)
+    // Row arrays hold MAX_ROWS until a longer list (all apps) needs more: see [ensureRows].
+    var rowTitle = arrayOfNulls<String>(MAX_ROWS)
+        private set
+    var rowType = arrayOfNulls<String>(MAX_ROWS)
+        private set
+    var rowVerb = arrayOfNulls<String>(MAX_ROWS)
+        private set
     var rowCount = 0
     /** Selected row; setting it lets the list follow the selection again after a touch scroll. */
     var selected = 0
@@ -122,7 +126,24 @@ class LauncherView(context: Context) : View(context) {
     var maskFrom = -1
 
     /** Right-hand value of a row (`04-commands`: "Off", "40%"); drawn instead of the type label. */
-    val rowValue = arrayOfNulls<String>(MAX_ROWS)
+    var rowValue = arrayOfNulls<String>(MAX_ROWS)
+        private set
+
+    /** Row slots available now; [rowCount] must not exceed it. */
+    val rowSlots: Int get() = rowTitle.size
+
+    /**
+     * Grow the row arrays to [n] slots (the all-apps list). Only lists longer than any grown
+     * before allocate; drawing and layout still visit just the rows up to [rowCount].
+     */
+    fun ensureRows(n: Int) {
+        if (n <= rowTitle.size) return
+        rowTitle = rowTitle.copyOf(n); rowType = rowType.copyOf(n); rowVerb = rowVerb.copyOf(n); rowValue = rowValue.copyOf(n)
+        rowTop = rowTop.copyOf(n); rowBottom = rowBottom.copyOf(n)
+        drawnTitle = drawnTitle.copyOf(n); drawnType = drawnType.copyOf(n); drawnVerb = drawnVerb.copyOf(n); drawnValue = drawnValue.copyOf(n)
+        drawnFlags = drawnFlags.copyOf(n); drawnTop = drawnTop.copyOf(n); drawnBottom = drawnBottom.copyOf(n)
+        nextTop = nextTop.copyOf(n); nextBottom = nextBottom.copyOf(n)
+    }
     /** Draw the return glyph in the selected row (search only; 03/04 show just the tag). */
     var selectedGlyph = true
     /** First row drawn (rows below it are scrolled out of view); kept so [selected] is visible. */
@@ -214,8 +235,8 @@ class LauncherView(context: Context) : View(context) {
     private var headerBase = 0f
     private var listTop = 0f
     private var listBottom = 0f
-    private val rowTop = FloatArray(MAX_ROWS)
-    private val rowBottom = FloatArray(MAX_ROWS)
+    private var rowTop = FloatArray(MAX_ROWS)
+    private var rowBottom = FloatArray(MAX_ROWS)
     private var rowBase = 0f
     private var rowTypeBase = 0f
     private var selBase = 0f
@@ -513,15 +534,15 @@ class LauncherView(context: Context) : View(context) {
     private var drawnHeader: String? = null
     private var drawnHeader2: String? = null
     private var drawnRowCount = 0
-    private val drawnTitle = arrayOfNulls<String>(MAX_ROWS)
-    private val drawnType = arrayOfNulls<String>(MAX_ROWS)
-    private val drawnVerb = arrayOfNulls<String>(MAX_ROWS)
-    private val drawnValue = arrayOfNulls<String>(MAX_ROWS)
-    private val drawnFlags = IntArray(MAX_ROWS)
-    private val drawnTop = FloatArray(MAX_ROWS)
-    private val drawnBottom = FloatArray(MAX_ROWS)
-    private val nextTop = FloatArray(MAX_ROWS)
-    private val nextBottom = FloatArray(MAX_ROWS)
+    private var drawnTitle = arrayOfNulls<String>(MAX_ROWS)
+    private var drawnType = arrayOfNulls<String>(MAX_ROWS)
+    private var drawnVerb = arrayOfNulls<String>(MAX_ROWS)
+    private var drawnValue = arrayOfNulls<String>(MAX_ROWS)
+    private var drawnFlags = IntArray(MAX_ROWS)
+    private var drawnTop = FloatArray(MAX_ROWS)
+    private var drawnBottom = FloatArray(MAX_ROWS)
+    private var nextTop = FloatArray(MAX_ROWS)
+    private var nextBottom = FloatArray(MAX_ROWS)
     private var drawnQuery = ""
     private var drawnMask = -1
     private var drawnPlaceholder: String? = null
@@ -572,7 +593,7 @@ class LauncherView(context: Context) : View(context) {
             if (headerText() != drawnHeader || header2() != drawnHeader2) d.union(0f, 0f, w, listTop)
             // Rows: new layout vs drawn layout, slot by slot.
             layoutRows(ui, nextTop, nextBottom)
-            val n = maxOf(rowCount, drawnRowCount).coerceAtMost(MAX_ROWS)
+            val n = maxOf(rowCount, drawnRowCount).coerceAtMost(rowSlots)
             for (i in 0 until n) {
                 val now = i < rowCount && nextTop[i] >= 0f
                 val was = i < drawnRowCount && drawnTop[i] >= 0f
@@ -615,7 +636,7 @@ class LauncherView(context: Context) : View(context) {
         drawnLayoutGen = layoutGen
         drawnHeader = headerText()
         drawnHeader2 = header2()
-        val n = minOf(rowCount, MAX_ROWS)
+        val n = minOf(rowCount, rowSlots)
         drawnRowCount = n
         for (i in 0 until n) {
             drawnTitle[i] = rowTitle[i]; drawnType[i] = rowType[i]; drawnVerb[i] = rowVerb[i]; drawnValue[i] = rowValue[i]
@@ -886,7 +907,7 @@ class LauncherView(context: Context) : View(context) {
      */
     private fun layoutRows(ui: Ui, tops: FloatArray, bottoms: FloatArray): Int {
         clampScroll(ui)
-        val n = minOf(rowCount, MAX_ROWS)
+        val n = minOf(rowCount, rowSlots)
         var y = listBottom
         var drawn = 0
         for (k in 0 until minOf(scroll, n)) { tops[k] = -1f; bottoms[k] = -1f }
@@ -911,7 +932,7 @@ class LauncherView(context: Context) : View(context) {
         val left = ui.searchSide
         val right = w - ui.searchSide
         visibleRows = layoutRows(ui, rowTop, rowBottom)
-        for (i in scroll until minOf(rowCount, MAX_ROWS)) {
+        for (i in scroll until minOf(rowCount, rowSlots)) {
             val top = rowTop[i]
             if (top < 0f) break
             val y = rowBottom[i]
@@ -1258,7 +1279,7 @@ class LauncherView(context: Context) : View(context) {
     private fun hitRow(x: Float, y: Float): Int {
         val side = ui?.searchSide ?: 0f
         if (x < side || x > width - side) return -1
-        for (i in 0 until minOf(rowCount, MAX_ROWS)) {
+        for (i in 0 until minOf(rowCount, rowSlots)) {
             if (rowTop[i] >= 0f && y >= rowTop[i] && y < rowBottom[i]) return i
         }
         return -1
@@ -1292,13 +1313,13 @@ class LauncherView(context: Context) : View(context) {
                 line("bar", 0, barRect.centerX(), barRect.centerY(), placeholder)
             }
             Mode.LIST -> {
-                for (i in 0 until minOf(rowCount, MAX_ROWS)) {
+                for (i in 0 until minOf(rowCount, rowSlots)) {
                     if (rowTop[i] >= 0f) line("row", i, width / 2f, (rowTop[i] + rowBottom[i]) / 2f, rowTitle[i])
                 }
                 line("bar", 0, barRect.centerX(), barRect.centerY(), null)
             }
             else -> {
-                for (i in 0 until minOf(rowCount, MAX_ROWS)) {
+                for (i in 0 until minOf(rowCount, rowSlots)) {
                     if (rowTop[i] >= 0f) line("row", i, width / 2f, (rowTop[i] + rowBottom[i]) / 2f, rowTitle[i])
                 }
                 line("back", 0, backRect.centerX(), backRect.centerY(), null)

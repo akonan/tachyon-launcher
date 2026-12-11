@@ -326,14 +326,15 @@ class LauncherEngine(
     /**
      * The app to launch at once for [results] (`search.autoLaunch`), or null: a plain-text query
      * of at least `autoLaunchMinChars` letters/digits whose only match is one app. Never for
-     * keywords, calculator, jumps, recents, typo near misses or anything that is not an app.
+     * keywords, calculator, jumps, recents, the all-apps list, typo near misses or anything that
+     * is not an app.
      */
     fun autoLaunchItem(results: SearchResults): SearchItem? {
         val cfg = config.search
         if (!cfg.autoLaunch) return null
         val q = results.query
         if (q.type != ParsedQuery.Type.TEXT || results.screen != Screen.SEARCH) return null
-        if (results.special != null || results.pendingJump != null || results.isRecents) return null
+        if (results.special != null || results.pendingJump != null || results.isRecents || results.isAllApps) return null
         if (results.typo || results.count != 1 || results.totalMatches != 1) return null
         val item = results[0]
         if (item.kind != ItemKind.APP) return null
@@ -358,6 +359,46 @@ class LauncherEngine(
         into.count = c
         into.totalMatches = c
         into.isRecents = true
+    }
+
+    /**
+     * Every app in the index A-Z (`builtin:allApps`): hidden apps are never indexed, shortcuts and
+     * actions are left out. The list has no query: no frecency order, learning, typo or auto-launch.
+     * Typing afterwards is a normal [search]. Not on the keystroke path; the sorted list is built
+     * on first use and kept until the index changes.
+     */
+    fun allApps(into: SearchResults): SearchResults {
+        ensureIndex()
+        val idx = indexField
+        val sorted = allAppsSorted?.takeIf { allAppsVersion == idx.version } ?: sortApps(idx).also {
+            allAppsSorted = it
+            allAppsVersion = idx.version
+        }
+        into.reset()
+        into.query = ParsedQuery.EMPTY
+        into.screen = Screen.SEARCH
+        val n = sorted.size
+        into.ensureCapacity(n)
+        System.arraycopy(sorted, 0, into.items, 0, n)
+        java.util.Arrays.fill(into.scores, 0, n, 0)
+        into.count = n
+        into.totalMatches = n
+        into.isAllApps = true
+        return into
+    }
+
+    private var allAppsSorted: Array<SearchItem>? = null
+    private var allAppsVersion = -1
+
+    /** Apps by label in the device locale's collation (case and accents second), then id. */
+    private fun sortApps(idx: SearchIndex): Array<SearchItem> {
+        val collator = java.text.Collator.getInstance().apply { strength = java.text.Collator.TERTIARY }
+        val apps = ArrayList<SearchItem>()
+        for (i in 0 until idx.size) if (idx[i].kind == ItemKind.APP) apps += idx[i]
+        val keys = HashMap<SearchItem, java.text.CollationKey>(apps.size * 2)
+        for (a in apps) keys[a] = collator.getCollationKey(a.title)
+        apps.sortWith { a, b -> keys[a]!!.compareTo(keys[b]!!).takeIf { it != 0 } ?: a.id.compareTo(b.id) }
+        return apps.toTypedArray()
     }
 
     /** Searcher stats for tests/benchmarks. */

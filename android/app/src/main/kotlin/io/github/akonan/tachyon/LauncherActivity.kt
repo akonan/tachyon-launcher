@@ -158,8 +158,8 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
     private var lastQuery: String? = null
 
     // Row model for the list layout (search results, actions, info lines).
-    private val rowKind = IntArray(LauncherView.MAX_ROWS)
-    private val rowIndex = IntArray(LauncherView.MAX_ROWS)
+    private var rowKind = IntArray(LauncherView.MAX_ROWS)
+    private var rowIndex = IntArray(LauncherView.MAX_ROWS)
     private var listSelection: SelectionInfo? = null
     private var secretCommand: SecretCommand? = null
 
@@ -731,7 +731,7 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
         refreshPins()
         if (state == State.SEARCH) {
             val sel = view.selected
-            runSearch(view.editable.toString())
+            refreshSearch()
             view.selected = sel.coerceIn(0, maxOf(0, view.rowCount - 1))
             view.invalidate()
         }
@@ -872,7 +872,7 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
                 configLoads++
                 updateClock(force = true)
                 applySystemBars()
-                if (state == State.SEARCH) { runSearch(view.editable.toString()); view.selected = defaultSelection() }
+                if (state == State.SEARCH) { refreshSearch(); view.selected = defaultSelection() }
                 val msg = when {
                     r.issues.isEmpty() -> if (r.overrideApplied) "Config reloaded (with your config.json)" else "Config reloaded (defaults)"
                     else -> "Config reloaded with ${r.issues.size} problem(s): > Config errors"
@@ -1147,7 +1147,11 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
         Trace.endSection()
     }
 
-    private fun openSearch(initial: String, showKeyboard: Boolean = engine.config.search.autoShowKeyboard, confirmJump: Boolean = false) {
+    /**
+     * Open search with [initial] as the query. [allApps] (`builtin:allApps`) shows every app A-Z
+     * instead of the empty-query recents; the first keystroke replaces it with a normal search.
+     */
+    private fun openSearch(initial: String, showKeyboard: Boolean = engine.config.search.autoShowKeyboard, confirmJump: Boolean = false, allApps: Boolean = false) {
         Trace.beginSection(Perf.STATE_CHANGE)
         if (confirmJump) confirmedJump = initial
         autoLaunched = false
@@ -1160,7 +1164,7 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
         clock.visibleOnScreen = false
         lastQuery = null
         lastScreen = null
-        runSearch(initial)
+        if (allApps) showAllApps() else runSearch(initial)
         view.selected = defaultSelection()
         view.scroll = 0
         if (showKeyboard && wantsKeyboard()) showIme() else hideIme()
@@ -1169,6 +1173,9 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
         view.invalidate()
         Trace.endSection()
     }
+
+    /** A paged app drawer: the keyboard stays down so the list has the screen; a tap on the bar brings it up. */
+    private fun openAllApps() = openSearch("", showKeyboard = false, allApps = true)
 
     /** Modes and Dashboard are full-screen layouts: the keyboard would cover them. */
     private fun wantsKeyboard() = results.screen != Screen.MODES && results.screen != Screen.DASHBOARD
@@ -1194,8 +1201,12 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
 
     // ------------------------------------------------------------------ sheets (actions, pickers, info)
 
+    /** The open sheet (and the sheets it opened) came from the all-apps list: Back returns there. */
+    private var sheetReturnsAllApps = false
+
     private fun openSheet(s: Sheet) {
         Trace.beginSection(Perf.STATE_CHANGE)
+        if (state != State.SHEET) sheetReturnsAllApps = state == State.SEARCH && results.isAllApps && view.editable.isEmpty()
         state = State.SHEET
         sheet = s
         keys.testerOpen = s.kind == SheetKind.KEYS
@@ -1247,7 +1258,11 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
     private fun closeSheet() {
         val s = sheet ?: return goHome()
         val q = s.returnQuery
-        if (q == null) goHome() else openSearch(q, showKeyboard = false, confirmJump = q == confirmedJump)
+        when {
+            q == null -> goHome()
+            q.isEmpty() && sheetReturnsAllApps -> openAllApps()
+            else -> openSearch(q, showKeyboard = false, confirmJump = q == confirmedJump)
+        }
     }
 
     private fun returnQuery(): String? = when (state) {
@@ -1404,6 +1419,26 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
         lastQuery = q
     }
 
+    /**
+     * The all-apps list in place of the empty-query results (the query stays empty). Not on the
+     * keystroke path: typing runs [runSearch], which replaces it.
+     */
+    private fun showAllApps() {
+        Trace.beginSection(Perf.SEARCH)
+        engine.allApps(results)
+        buildSearchRows("")
+        applySearchView()
+        view.barWrap = false
+        view.updateBarLines()
+        Trace.endSection()
+        lastQuery = ""
+    }
+
+    /** Re-run what the search list shows now (catalog or config changed): the all-apps list stays one. */
+    private fun refreshSearch() {
+        if (results.isAllApps && view.editable.isEmpty()) showAllApps() else runSearch(view.editable.toString())
+    }
+
     /** Pick the layout for the search state from the screen the query jumped to. */
     private fun applySearchView() {
         val screen = results.screen
@@ -1482,7 +1517,8 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
 
     private fun buildSearchRows(q: String) {
         var n = 0
-        val max = LauncherView.MAX_ROWS
+        // The all-apps list is the one list longer than MAX_ROWS: every app gets a row (paged).
+        val max = if (results.isAllApps) results.count.also(::ensureListRows) else LauncherView.MAX_ROWS
         view.maskFrom = -1
         secretCommand = SecretCommand.parse(q)
         setPasswordInput((secretCommand?.maskFrom ?: -1) >= 0)
@@ -1553,12 +1589,22 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
         view.rowCount = n
         val extra = n - results.count
         view.header = when {
+            results.isAllApps -> if (results.count == 0) "NO APPS" else "ALL APPS · A-Z, A LAST"
             results.isRecents -> if (results.count == 0) "NO RECENT APPS YET · TYPE TO SEARCH" else "RECENT APPS · LATEST LAST"
             n == 0 -> "NO MATCHES"
             results.count == 0 && results.fallbackCount > 0 && results.special == null && extra == results.fallbackCount -> "NO MATCHES · ENTER RUNS THE FIRST FALLBACK"
             results.typo -> "NO EXACT MATCH · CLOSEST LAST"
             results.totalMatches > results.count -> "${results.count + extra} OF ${results.totalMatches + extra} RESULTS · BEST MATCH LAST"
             else -> "$n ${if (n == 1) "RESULT" else "RESULTS"} · BEST MATCH LAST"
+        }
+    }
+
+    /** Grow the row model and the view's row arrays to [n] rows (only the all-apps list needs it). */
+    private fun ensureListRows(n: Int) {
+        view.ensureRows(n)
+        if (rowKind.size < n) {
+            rowKind = rowKind.copyOf(n)
+            rowIndex = rowIndex.copyOf(n)
         }
     }
 
@@ -2224,6 +2270,7 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
     override fun uiBuiltin(command: BuiltinCommand, argument: String?, selection: SelectionInfo?): ActionResult? = when (command) {
         BuiltinCommand.OPEN_SEARCH -> { openSearch(argument ?: ""); ActionResult.Ok() }
         BuiltinCommand.OPEN_COMMANDS -> { openSearch(">"); ActionResult.Ok() }
+        BuiltinCommand.ALL_APPS -> { openAllApps(); ActionResult.Ok() }
         BuiltinCommand.OPEN_MODES -> { openScreen(Screen.MODES); ActionResult.Ok() }
         BuiltinCommand.OPEN_DASHBOARD -> { openScreen(Screen.DASHBOARD); ActionResult.Ok() }
         BuiltinCommand.GO_HOME -> { goHome(); ActionResult.Ok() }

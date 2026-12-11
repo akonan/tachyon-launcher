@@ -26,6 +26,7 @@ object CatalogBuilder {
         BuiltinCommand.RELOAD_CONFIG to listOf("config"),
         BuiltinCommand.EDIT_CONFIG to listOf("config", "json", "settings file"),
         BuiltinCommand.SHOW_CONFIG_ERRORS to listOf("errors"),
+        BuiltinCommand.ALL_APPS to listOf("app drawer", "app list", "apps"),
         BuiltinCommand.OPEN_MODES to listOf("modes"),
         BuiltinCommand.OPEN_DASHBOARD to listOf("dashboard", "stats"),
         BuiltinCommand.EXPAND_NOTIFICATIONS to listOf("notifications"),

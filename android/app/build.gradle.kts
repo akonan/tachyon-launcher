@@ -15,8 +15,8 @@ android {
         // minSdk 35 (Android 15 = the Palma): every API used is plain framework API, no compat libs.
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
         // Instrumented tests (androidTest): plain AndroidJUnitRunner, no Robolectric/Espresso.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
