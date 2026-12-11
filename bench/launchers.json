@@ -24,14 +24,14 @@
       "include": true,
       "source": "local build",
       "apkUrl": "file://../android/dist/tachyon-release.apk",
-      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "signerKind": "Tachyon release key (GitHub release v0.2.1 APK; signer check is self-attested)",
       "maintained": "active (ours)",
       "hasSearch": true,
       "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
       "notes": "minSdk 35 so API 36 only class of devices; ships a baseline profile, so force the same compiler filter (speed) for all launchers or record profile state. Rebuilds change sha256 — record per run.",
-      "version": "0.2.0",
-      "versionCode": 2,
-      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "version": "0.2.1",
+      "versionCode": 3,
+      "signerSha256": "97874cc4cc43414a50f864298f5c2a6b9a3e2702648b8e5bfb72cd56b5f8e171",
       "signatureSchemes": [
         "v2"
       ],
@@ -207,14 +207,14 @@
       "include": true,
       "source": "local build",
       "apkUrl": "file://../android/dist/tachyon-release.apk",
-      "signerKind": "Android Debug certificate (local build; signer check is self-attested)",
+      "signerKind": "Tachyon release key (GitHub release v0.2.1 APK; signer check is self-attested)",
       "maintained": "active (ours)",
       "hasSearch": true,
       "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
       "notes": "Same APK, package and compile state as tachyon; its adapter writes config.json {\"home\":{\"renderer\":\"gpu\"}} before every block (tachyon deletes it). Added after review: Tachyon's default software window skips RenderThread/EGL, which is unusually cheap next to swiftshader_indirect; this row shows how much of the start/memory gap is the rendering path.",
-      "version": "0.2.0",
-      "versionCode": 2,
-      "signerSha256": "1534ca81b4e85aa86f3195c131dbf5ff99d9588e15d3955eda1730bb3bb61427",
+      "version": "0.2.1",
+      "versionCode": 3,
+      "signerSha256": "97874cc4cc43414a50f864298f5c2a6b9a3e2702648b8e5bfb72cd56b5f8e171",
       "signatureSchemes": [
         "v2"
       ],
@@ -2700,6 +2700,190 @@
         "versionName": "0.1.0",
         "versionCode": 1
       }
+    },
+    {
+      "id": "tachyon-laba",
+      "name": "Tachyon lab build (control: 0.2.1 source, lab package)",
+      "pkg": "io.github.akonan.tachyon.laba",
+      "category": "lab build: side-by-side copy of Tachyon for A/B runs on a real device (android/docs/performance.md)",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/dist/lab/tachyon-laba.apk",
+      "signerKind": "Android Debug certificate (local lab build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "assembleLab -PlabSuffix=.laba: release settings (R8, Baseline Profile), debug key, own application id, so it installs next to the owner's Tachyon. Bundled default config, no config.json.",
+      "version": "0.2.1",
+      "versionCode": 3,
+      "signerSha256": "c976409cc151973c15c2859995b684b7a079d083db74630043c7d4fdc325b3cf",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/dist/lab/tachyon-laba.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-laba.json",
+      "controlOf": "tachyon"
+    },
+    {
+      "id": "tachyon-labb",
+      "name": "Tachyon lab build (startup preload)",
+      "pkg": "io.github.akonan.tachyon.labb",
+      "category": "lab build: side-by-side copy of Tachyon for A/B runs on a real device (android/docs/performance.md)",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/dist/lab/tachyon-labb.apk",
+      "signerKind": "Android Debug certificate (local lab build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "assembleLab -PlabSuffix=.labb: release settings (R8, Baseline Profile), debug key, own application id, so it installs next to the owner's Tachyon. Bundled default config, no config.json.",
+      "version": "0.2.1",
+      "versionCode": 3,
+      "signerSha256": "c976409cc151973c15c2859995b684b7a079d083db74630043c7d4fdc325b3cf",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/dist/lab/tachyon-labb.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-labb.json",
+      "controlOf": "tachyon"
+    },
+    {
+      "id": "tachyon-labc",
+      "name": "Tachyon lab build (startup preload, no starting window)",
+      "pkg": "io.github.akonan.tachyon.labc",
+      "category": "lab build: side-by-side copy of Tachyon for A/B runs on a real device (android/docs/performance.md)",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/dist/lab/tachyon-labc.apk",
+      "signerKind": "Android Debug certificate (local lab build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "assembleLab -PlabSuffix=.labc: release settings (R8, Baseline Profile), debug key, own application id, so it installs next to the owner's Tachyon. Bundled default config, no config.json.",
+      "version": "0.2.1",
+      "versionCode": 3,
+      "signerSha256": "c976409cc151973c15c2859995b684b7a079d083db74630043c7d4fdc325b3cf",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/dist/lab/tachyon-labc.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-labc.json",
+      "controlOf": "tachyon"
+    },
+    {
+      "id": "tachyon-labd",
+      "name": "Tachyon lab build (candidate: startup preload, no starting window, regenerated Baseline Profile)",
+      "pkg": "io.github.akonan.tachyon.labd",
+      "category": "lab build: side-by-side copy of Tachyon for A/B runs on a real device (android/docs/performance.md)",
+      "include": false,
+      "source": "local build",
+      "apkUrl": "file://../android/dist/lab/tachyon-labd.apk",
+      "signerKind": "Android Debug certificate (local lab build; signer check is self-attested)",
+      "maintained": "active (ours)",
+      "hasSearch": true,
+      "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
+      "notes": "assembleLab -PlabSuffix=.labd: release settings (R8, Baseline Profile), debug key, own application id, so it installs next to the owner's Tachyon. Bundled default config, no config.json.",
+      "version": "0.2.1",
+      "versionCode": 3,
+      "signerSha256": "c976409cc151973c15c2859995b684b7a079d083db74630043c7d4fdc325b3cf",
+      "signatureSchemes": [
+        "v2"
+      ],
+      "minSdk": 35,
+      "targetSdk": 36,
+      "homeActivityCandidates": [
+        "io.github.akonan.tachyon.LauncherActivity"
+      ],
+      "permissions": [
+        "android.permission.ACCESS_NOTIFICATION_POLICY",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.WRITE_SETTINGS",
+        "com.android.alarm.permission.SET_ALARM"
+      ],
+      "services": [
+        "io.github.akonan.tachyon.platform.TachyonAccessibilityService"
+      ],
+      "receivers": [
+        "io.github.akonan.tachyon.platform.CommandReceiver",
+        "androidx.profileinstaller.ProfileInstallReceiver"
+      ],
+      "cachedApk": "../android/dist/lab/tachyon-labd.apk",
+      "homeActivity": "io.github.akonan.tachyon.LauncherActivity",
+      "api36Compatible": true,
+      "adapter": "adapters/tachyon-labd.json",
+      "controlOf": "tachyon"
     }
   ]
 }

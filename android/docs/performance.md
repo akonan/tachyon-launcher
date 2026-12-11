@@ -300,7 +300,8 @@ writes all kept days to `Download/tachyon-perf-<date>.csv` (MediaStore, no stora
 
 ## Trace sections (stable names)
 
-`tachyon.onCreate`, `tachyon.init`, `tachyon.fonts`, `tachyon.configLoad`, `tachyon.snapshotLoad`,
+`tachyon.onCreate`, `tachyon.preload` (process start: config, snapshot and status off the main thread),
+`tachyon.init`, `tachyon.fonts`, `tachyon.configLoad`, `tachyon.snapshotLoad`,
 `tachyon.indexBuild`, `tachyon.firstDraw`, `tachyon.draw`, `tachyon.clockDraw`, `tachyon.search`,
 `tachyon.stateChange`, `tachyon.homeReset`, `tachyon.activate`, `tachyon.launch`, `tachyon.appsQuery`,
 `tachyon.indexRebuild`, `tachyon.frame` (a launcher-window traversal that drew),
@@ -615,6 +616,97 @@ No metric slower beyond noise. `scripts/perf.sh`: 0 budget violations, 0 failed 
 (63 instrumented tests incl. the two new `PerfOverheadTest` cases, 28 JMH). **Kept**;
 `dist/tachyon-release.apk` is this build.
 
+### Cold start on the Palma (2026-12-11, launcher-bench sessions `coldfix-*`)
+
+The first real-device benchmark (`boox-2`) had Tachyon's cold start at 272 ms on the Boox Palma 2
+Pro against 139 ms on the emulator. Traces of the 0.2.1 release build on the phone (`atrace`,
+`am start -S -W` from Settings, animations 0) show where a cold start goes there, ms from the
+launch intent:
+
+| phase | who | 0.2.1 | this build |
+| --- | --- | --- | --- |
+| intent to `bindApplication` (start the activity, fork, attach; with 0.2.1 also the starting window) | system | 135-158 | 104 |
+| `bindApplication` (fonts map, resources, class loader, Boox hooks) | system | 35-38 | 42 |
+| activity start, of it `tachyon.onCreate` | Tachyon | 37-41, 28-33 | 28, 16 |
+| resume, window added | system | 9-10 | 9 |
+| first frame: relayout 13-16, buffer 6-8, `tachyon.firstDraw` 5.5, clock 1.7 | system, Tachyon | 38-40 | 38 |
+| report drawn | system | 5 | 5 |
+| **`am start -W` TotalTime, the traced run** | | **272-291** | **230** |
+
+Two things were Tachyon's to fix.
+
+1. **The system starting window.** For every cold start SystemUI added and drew a starting window
+   for the launcher (`addStartingWindow` 22 ms on its splash-screen thread, then a frame, a task
+   snapshot and a surface placement in system_server), while the launcher's process was being
+   started. The process start, `attachApplication` and `bindApplication` waited behind that work
+   on the window-manager lock. The window was a blank page in the theme's background colour. The
+   theme now sets `android:windowDisablePreview`, so there is none: the previous app stays on
+   screen until Home's first frame, and on e-ink one panel update (blank page, then Home) is gone.
+2. **`onCreate` waited about 20 ms for the io thread** (fonts 9 ms, config 6 ms, snapshot, date
+   formatter, battery and Wi-Fi), because that init could only be submitted from `onCreate`.
+   `platform/Preload.kt` now starts it from `ConfigFileProvider.onCreate()`, the first own code of
+   the process (inside `bindApplication`, about 16 ms earlier), with the fonts on a second thread.
+   The activity's init runs on the same io thread and takes the finished result (`tachyon.init`
+   0.9 ms). The result is used once and only when it is under 3 s old; a recreated activity, a
+   process started for a broadcast, and instrumented tests (`TestHooks`) load as before. New
+   trace section: `tachyon.preload`.
+
+Measured with launcher-bench on the Palma (`--metrics cold --runs 15 --anim 0`, 5 interleaved
+rounds, 158 stub apps, `speed-profile`; median [95 % CI], ms). The candidates are **lab builds**
+(below): the same source as a side-by-side package, because the installed 0.2.1 is signed with
+the release key.
+
+| build | `coldfix-ab-1` | `coldfix-ab-3` |
+| --- | --- | --- |
+| Tachyon 0.2.1, the installed release (owner's Boox per-app settings) | 291 [274-295] | 296 [291-326] |
+| lab control: 0.2.1 source (Boox default settings) | 292 [287-301] | 296 [292-301] |
+| lab: preload only | 269 [264-279] | 290 [285-294] |
+| lab: preload, no starting window | 226 [222-232] | 233 [225-236] |
+| lab: the same with the regenerated Baseline Profile (this build) | not run | **233 [230-241]** |
+
+So: **296 → 233 ms (−63 ms, −21 %)** in the same session. The starting window is most of it
+(−43 and −57 ms); the preload alone gave −6 ms in one session and −23 ms in the other. In
+`coldfix-ab-1` a focus logger polled `dumpsys` during the rounds, so use its differences, not its
+absolute values. The phone was also slower in the afternoon than in `boox-2` at noon (0.2.1:
+272 → 278 → 291 → 296 ms across the day), so compare within a session.
+
+What it was not:
+
+- **Boox per-app optimisation.** The lab control runs on Boox defaults and matches the installed
+  Tachyon with the owner's custom settings within 1 ms in both sessions.
+- **The owner's config.** The harness's `block_prep` deletes `config.json` before every Tachyon
+  block, so `boox-2` already measured the default config.
+- **The software window.** Session `coldfix-base-1`: `home.renderer=window` 278 [270-289] against
+  `gpu` 319 [316-338]. The software window stays the default on the Palma too, by 41 ms.
+- **The Baseline Profile or the compile state**: `speed-profile` on every row.
+
+The rest is the phone: about 105 ms pass before `bindApplication` and about 40 ms in it for any
+app (fork and specialise on the little cores, `attachApplication`, Boox's per-process hooks), and
+the first frame's 38 ms are mostly the system's relayout and buffer allocation. Tachyon's own
+code is now about 25 ms of the 233.
+
+**Pie in `boox-2` (248 ms) was most likely not Pie's home screen.** Pie's adapter dismisses its
+welcome page with a scripted, optional tap on "Skip". On the Palma that step did not take effect:
+after a harness install every cold start of Pie ended on `PreferencesActivity` (the welcome page)
+instead of `HomeActivity` (`wm_activity_launch_time` in the event log, 21 of 21 Pie starts of
+`coldfix-ab-3` still in the buffer; 379 [362-391] ms). With
+the welcome page dismissed by hand, Pie's home screen cold-started in 337 [332-347] ms
+(`coldfix-base-1`, Tachyon 0.2.1 in the same session: 278). The harness does not record which
+activity a cold row displayed, so the state of the `boox-2` rows is not known; the Pie adapter
+needs fixing and Pie re-measuring before its device number is quoted. This build is below 248
+either way.
+
+#### Lab build
+
+`./gradlew :app:assembleLab [-PlabSuffix=.labb]` builds the release configuration (R8, Baseline
+Profile, not debuggable) signed with the debug key under its own application id
+(`io.github.akonan.tachyon.lab`, or the given suffix). It installs next to a release-signed
+Tachyon without touching its data, so two builds can be measured in one launcher-bench session
+on a real device: copy the APKs to `android/dist/lab/` and use the `tachyon-lab*` entries in
+`bench/launchers.json` (`include: false`, adapters without `block_prep`). A lab build starts on
+the bundled default config and on the device's default per-app settings. The config provider's
+authority follows the application id for this (`${applicationId}.config`).
+
 ## Remaining hotspots
 
 - **HOT start, second repaint (fixed candidate, not reproduced).** One run (2026-11-13) had one
@@ -646,8 +738,10 @@ No metric slower beyond noise. `scripts/perf.sh`: 0 budget violations, 0 failed 
   at once, then the frame waits for Choreographer. Small next to the e-ink waveform (120-300 ms).
 - **Launch cost is the system's**: `tachyon.activate` ≈ 3 ms is nearly all the `startActivity`
   binder call; the target app's own start dominates what the user waits for.
-- **Main thread before the first frame**: `bindApplication` ≈ 13 ms and `tachyon.onCreate`
-  ≈ 15 ms, most of it waiting for the io thread (fonts ≈ 4 ms, config ≈ 3 ms).
-- **No device numbers yet.** All of this is the workstation CPU through a software GPU; the
-  renderer default in particular must be confirmed on the Palma with
-  `PERF_TARGET=device ANDROID_SERIAL=<palma serial> scripts/perf.sh` (owner-run).
+- **Main thread before the first frame** (emulator, before 2026-12-11): `bindApplication` ≈ 13 ms
+  and `tachyon.onCreate` ≈ 15 ms, most of it waiting for the io thread (fonts ≈ 4 ms, config
+  ≈ 3 ms). The wait is gone with the preload; see "Cold start on the Palma" for the device numbers.
+- **Device numbers exist for cold start and the renderer only** (2026-12-11, launcher-bench on
+  the Palma). The Macrobenchmarks have not run there
+  (`PERF_TARGET=device ANDROID_SERIAL=<palma serial> scripts/perf.sh`, owner-run), and the
+  emulator numbers of this file were not re-measured after the preload and the theme change.

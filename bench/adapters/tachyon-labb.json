@@ -1,0 +1,39 @@
+{
+  "id": "tachyon-labb",
+  "package": "io.github.akonan.tachyon.labb",
+  "notes": "Tachyon has no onboarding. Swipe up (or tap the bar) opens search with the keyboard; typing on Home also opens search. Auto-launch fires when >= 2 letters match exactly one app, otherwise Enter runs the selected row; the trailing Enter is harmless when auto-launch already fired (it lands in the target app) and is only counted as a step when it happened before the launch. Ships a Baseline Profile (legitimate advantage, recorded). Renders Home in a software window by default (home.renderer=window), so gfxinfo sees no frames: frame metrics are system-side only.",
+  "onboarding": [],
+  "grant": [],
+  "search": {
+    "supported": true,
+    "open": [
+      {
+        "op": "swipe",
+        "from": [
+          0.5,
+          0.8
+        ],
+        "to": [
+          0.5,
+          0.3
+        ],
+        "ms": 150
+      }
+    ],
+    "open_steps": 1,
+    "open_settle_ms": 1000,
+    "submit": [
+      {
+        "op": "key",
+        "code": "KEYCODE_ENTER"
+      }
+    ]
+  },
+  "app_list": {
+    "supported": false,
+    "na_reason": "no scrollable app drawer: search with an empty query lists recent apps and lists page instead of fling-scrolling; the software-rendered window is also invisible to gfxinfo"
+  },
+  "block_prep": [],
+  "block_prep_notes": "Lab package: never has a config.json, so nothing to reset (and the owner's assistant setting and Tachyon files are not touched).",
+  "restore": []
+}

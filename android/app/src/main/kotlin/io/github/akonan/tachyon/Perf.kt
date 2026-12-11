@@ -17,6 +17,7 @@ import android.os.Trace
 object Perf {
     const val ON_CREATE = "tachyon.onCreate"
     const val INIT = "tachyon.init"
+    const val PRELOAD = "tachyon.preload"
     const val FONTS = "tachyon.fonts"
     const val CONFIG_LOAD = "tachyon.configLoad"
     const val SNAPSHOT_LOAD = "tachyon.snapshotLoad"

@@ -50,12 +50,22 @@ android {
             matchingFallbacks += listOf("release")
             isDebuggable = false
         }
+        // Side-by-side copy for A/B runs on a real device (docs/performance.md, "Lab build"):
+        // release settings and the Baseline Profile, the debug key, and its own application id
+        // (-PlabSuffix=.labb for a second copy), so it installs next to the release build.
+        create("lab") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+            applicationIdSuffix = (project.findProperty("labSuffix") as String?) ?: ".lab"
+        }
     }
 
     sourceSets {
         // The profile plugin wires src/main/generated/baselineProfiles into release only; the
         // macrobenchmark target must ship the same profile (CompilationMode.Partial needs it).
         getByName("benchmark").baselineProfiles.srcDir("src/main/generated/baselineProfiles")
+        getByName("lab").baselineProfiles.srcDir("src/main/generated/baselineProfiles")
         // Benchmarks, the Baseline Profile build and instrumented tests run on the example config
         // (fixtures/assets/default-config.json: pins, gestures, modes, an HTTP action), not on the
         // neutral first-run config that ships. A build type's asset replaces the one in main.

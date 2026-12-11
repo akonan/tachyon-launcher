@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launcher Bench Results</title>
+<style>
+:root { color-scheme: light; --bg:#fcfcfb; --card:#ffffff; --ink:#0b0b0b; --ink2:#52514e; --muted:#8a8984; --grid:#e6e5e0;
+  --s0:#2a78d6; --s1:#eb6834; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg:#141413; --card:#1a1a19;
+  --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f8e86; --grid:#2c2b29; --s0:#3987e5; --s1:#d95926; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#141413; --card:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f8e86;
+  --grid:#2c2b29; --s0:#3987e5; --s1:#d95926; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
+main { max-width:820px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:0 0 2px; }
+.sub, .meta { color:var(--ink2); font-size:13px; margin:0 0 8px; }
+.card { background:var(--card); border:1px solid var(--grid); border-radius:10px; padding:14px 14px 6px; margin:14px 0; }
+svg { width:100%; height:auto; display:block; overflow:visible; }
+.grid { stroke:var(--grid); stroke-width:1; } .tick { fill:var(--muted); font-size:11px; }
+.lab { fill:var(--ink2); font-size:12px; } .strong { fill:var(--ink); font-weight:700; }
+.val { fill:var(--ink2); font-size:11px; }
+.ci { stroke-width:2; stroke-linecap:round; opacity:.55; } .iqr { stroke-width:6; stroke-linecap:round; opacity:.35; }
+.s0 { stroke:var(--s0); fill:var(--s0); } .s1 { stroke:var(--s1); fill:var(--s1); }
+.dot { stroke:var(--card); stroke-width:2; } .hit { fill:transparent; cursor:default; }
+.key { margin-right:16px; font-size:13px; color:var(--ink2); } .sw { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; background:var(--s0); }
+.sw.s1 { background:var(--s1); }
+#tip { position:fixed; pointer-events:none; background:var(--card); color:var(--ink); border:1px solid var(--grid); border-radius:6px;
+  padding:6px 8px; font-size:12px; max-width:320px; display:none; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+details pre { white-space:pre-wrap; font-size:12px; color:var(--ink2); }
+.tw { overflow-x:auto; margin:6px 0 14px; } table { border-collapse:collapse; font-size:12px; }
+th, td { border-bottom:1px solid var(--grid); padding:3px 6px; text-align:left; white-space:nowrap; }
+th { color:var(--ink2); font-weight:600; } p.li { margin:4px 0 4px 12px; font-size:13px; }
+</style></head><body><main>
+<h1>Launcher benchmark</h1>
+<p class="meta">Session coldfix-base-1 · Palma2_Pro_C API 35 ·
+harness 90341da3862e</p>
+<section class="card"><h2>Headline</h2>
+<p>Search is ranked by <b>user steps</b> and <b>decisive input to target first frame</b> (the last key or tap before the launch to the target&#x27;s first frame: the launcher&#x27;s latency plus the stub&#x27;s own start). <code>first key to frame</code> is derived and mostly the harness&#x27;s ~160 ms per key; it is shown last. Outcome counts every attempt: <code>no launch</code> = the target was never launched; <b>WRONG APP</b> = the launcher itself launched another app while the query was typed (auto-launch), which costs the user an app start, a HOME press and a retry (about 3 panel updates on e-ink), so it is worse than no launch; <code>wrong on Enter</code> = the target was not offered and the harness&#x27;s scripted Enter / IME action ran the selected row (often a web search): ranked like no launch, because a tap adapter in the same situation records no launch. Sorted by: has ok runs, steps, WRONG APP rate &gt;= 10 %, decisive input to frame. Soft variant: <code>open: finger-down to keyboard ready</code> is the open metric (single-input opens; multi-input opens are n/a); <code>from end of gesture</code> is signed and shown only to make the mid-swipe trigger visible. Cells: median [95% CI].</p></section>
+<div><span class="key"><i class="sw s0"></i>animations 0x</span></div>
+<section class="card"><h2>Cold start (am start -W TotalTime)</h2><p class="sub"><code>cold_start_total_ms</code> · ms · <b>lower is better</b> · dot = median, thick bar = IQR, thin bar = bootstrap 95% CI of the median</p><svg viewBox="0 0 760 118" role="img" aria-label="Cold start (am start -W TotalTime)"><line x1="120.0" x2="120.0" y1="4" y2="94" class="grid"/><text x="120.0" y="110" class="tick" text-anchor="middle">0</text><line x1="274.0" x2="274.0" y1="4" y2="94" class="grid"/><text x="274.0" y="110" class="tick" text-anchor="middle">102.6</text><line x1="428.0" x2="428.0" y1="4" y2="94" class="grid"/><text x="428.0" y="110" class="tick" text-anchor="middle">205.2</text><line x1="582.0" x2="582.0" y1="4" y2="94" class="grid"/><text x="582.0" y="110" class="tick" text-anchor="middle">307.8</text><line x1="736.0" x2="736.0" y1="4" y2="94" class="grid"/><text x="736.0" y="110" class="tick" text-anchor="middle">410.4</text><text x="112" y="20.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon</text><line x1="525.3" x2="553.8" y1="18" y2="18" class="ci s0"/><line x1="527.5" x2="550.8" y1="18" y2="18" class="iqr s0"/><circle cx="537.3" cy="18" r="4.5" class="dot s0"/><rect x="120" y="10" width="616" height="16" class="hit" data-tip="tachyon anim 0x: median 278 ms, 95% CI 270-289, IQR 271.5-287, p90 290.6, n=15"/><text x="561.8" y="18" class="val" dominant-baseline="middle">278</text><text x="112" y="48.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon-gpu</text><line x1="594.3" x2="627.3" y1="46" y2="46" class="ci s0"/><line x1="594.3" x2="625.1" y1="46" y2="46" class="iqr s0"/><circle cx="598.8" cy="46" r="4.5" class="dot s0"/><rect x="120" y="38" width="616" height="16" class="hit" data-tip="tachyon-gpu anim 0x: median 319 ms, 95% CI 316-338, IQR 316-336.5, p90 350, n=15"/><text x="635.3" y="46" class="val" dominant-baseline="middle">319</text><text x="112" y="76.0" class="lab" text-anchor="end" dominant-baseline="middle">pie</text><line x1="618.3" x2="640.8" y1="74" y2="74" class="ci s0"/><line x1="621.3" x2="639.3" y1="74" y2="74" class="iqr s0"/><circle cx="625.8" cy="74" r="4.5" class="dot s0"/><rect x="120" y="66" width="616" height="16" class="hit" data-tip="pie anim 0x: median 337 ms, 95% CI 332-347, IQR 334-346, p90 355.6, n=15"/><text x="648.8" y="74" class="val" dominant-baseline="middle">337</text></svg></section><section class="card"><h2>Cold start (am start -W WaitTime)</h2><p class="sub"><code>cold_start_wait_ms</code> · ms · <b>lower is better</b> · dot = median, thick bar = IQR, thin bar = bootstrap 95% CI of the median</p><svg viewBox="0 0 760 118" role="img" aria-label="Cold start (am start -W WaitTime)"><line x1="120.0" x2="120.0" y1="4" y2="94" class="grid"/><text x="120.0" y="110" class="tick" text-anchor="middle">0</text><line x1="274.0" x2="274.0" y1="4" y2="94" class="grid"/><text x="274.0" y="110" class="tick" text-anchor="middle">110.7</text><line x1="428.0" x2="428.0" y1="4" y2="94" class="grid"/><text x="428.0" y="110" class="tick" text-anchor="middle">221.4</text><line x1="582.0" x2="582.0" y1="4" y2="94" class="grid"/><text x="582.0" y="110" class="tick" text-anchor="middle">332.1</text><line x1="736.0" x2="736.0" y1="4" y2="94" class="grid"/><text x="736.0" y="110" class="tick" text-anchor="middle">442.8</text><text x="112" y="20.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon</text><line x1="502.6" x2="526.2" y1="18" y2="18" class="ci s0"/><line x1="502.6" x2="524.1" y1="18" y2="18" class="iqr s0"/><circle cx="513.7" cy="18" r="4.5" class="dot s0"/><rect x="120" y="10" width="616" height="16" class="hit" data-tip="tachyon anim 0x: median 283 ms, 95% CI 275-292, IQR 275-290.5, p90 296, n=15"/><text x="534.2" y="18" class="val" dominant-baseline="middle">283</text><text x="112" y="48.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon-gpu</text><line x1="565.2" x2="593.0" y1="46" y2="46" class="ci s0"/><line x1="565.9" x2="590.9" y1="46" y2="46" class="iqr s0"/><circle cx="579.1" cy="46" r="4.5" class="dot s0"/><rect x="120" y="38" width="616" height="16" class="hit" data-tip="tachyon-gpu anim 0x: median 330 ms, 95% CI 320-340, IQR 320.5-338.5, p90 354.4, n=15"/><text x="601.0" y="46" class="val" dominant-baseline="middle">330</text><text x="112" y="76.0" class="lab" text-anchor="end" dominant-baseline="middle">pie</text><line x1="626.4" x2="648.6" y1="74" y2="74" class="ci s0"/><line x1="624.3" x2="648.6" y1="74" y2="74" class="iqr s0"/><circle cx="637.5" cy="74" r="4.5" class="dot s0"/><rect x="120" y="66" width="616" height="16" class="hit" data-tip="pie anim 0x: median 372 ms, 95% CI 364-380, IQR 362.5-380, p90 395, n=15"/><text x="656.6" y="74" class="val" dominant-baseline="middle">372</text></svg></section>
+<details><summary>Full summary (tables, provenance, failures)</summary><pre># Launcher benchmark: session coldfix-base-1
+
+- Device: Palma2_Pro_C API 35 `ONYX/TabBoox/TabBoox:13/TKQ1.230615.001/GV2.027.SQ83A:user/release-keys`
+- Real device (boox-palma2pro, e-ink (EPD)): 8 CPUs, SoC SM6350, battery 86%, uptime at start 263.4 min; e-ink note: refresh=Balanced (Control Center); Tachyon per-app optimisation: custom (owner-set, details not recorded); other launchers: Boox defaults; host load gates disabled (real device); cold-start investigation baseline. Timings end at the Android frame, not the EPD panel update.
+- Host: AMD Ryzen 9 9900X 12-Core Processor (24 threads), load at start 2.25, at end 3.02
+- Harness revision `90341da3862e53c5`, app set v5 (158 apps), plan {&quot;anims&quot;: [0], &quot;metrics&quot;: [&quot;cold&quot;], &quot;n&quot;: {&quot;cold&quot;: 15}, &quot;per_block&quot;: {&quot;cold&quot;: 3}, &quot;rounds&quot;: 5}
+- All 90 result rows from session `coldfix-base-1` (one boot `c5b9396b`, one harness revision)
+- Host load1 on result rows: median 3.5, p90 4.0, max 4.2; 0 of 90 rows above 10 (see the sensitivity table)
+- Search: query `zeni` -&gt; Zenith Journal, 150 ms between keys; heavy app: com.android.settings (am start -a android.settings.SETTINGS)
+- Search variants: q1, q2, q3; default IME `com.onyx.latinime/.latin.LatinIME`
+
+## Headline
+
+Search is ranked by **user steps** and **decisive input to target first frame** (the last key or tap before the launch to the target&#x27;s first frame: the launcher&#x27;s latency plus the stub&#x27;s own start). `first key to frame` is derived and mostly the harness&#x27;s ~160 ms per key; it is shown last. Outcome counts every attempt: `no launch` = the target was never launched; **WRONG APP** = the launcher itself launched another app while the query was typed (auto-launch), which costs the user an app start, a HOME press and a retry (about 3 panel updates on e-ink), so it is worse than no launch; `wrong on Enter` = the target was not offered and the harness&#x27;s scripted Enter / IME action ran the selected row (often a web search): ranked like no launch, because a tap adapter in the same situation records no launch. Sorted by: has ok runs, steps, WRONG APP rate &gt;= 10 %, decisive input to frame. Soft variant: `open: finger-down to keyboard ready` is the open metric (single-input opens; multi-input opens are n/a); `from end of gesture` is signed and shown only to make the mid-swipe trigger visible. Cells: median [95% CI].
+
+## Launchers
+
+| id | package | version | APK sha256 | signer check | baseline.prof (B) | compiler filter after setup |
+| --- | --- | --- | --- | --- | --- | --- |
+| tachyon | `io.github.akonan.tachyon` | 0.2.1 | `02596b5c7d3e30ce` | self-attested (CN=Tachyon Launcher) | 699 | speed-profile |
+| tachyon-gpu | `io.github.akonan.tachyon` | 0.2.1 | `02596b5c7d3e30ce` | self-attested (CN=Tachyon Launcher) | 699 | speed-profile |
+| pie | `de.markusfisch.android.pielauncher` | 1.28.0 | `3acf1417b4cfa73b` | matches published | None | speed-profile |
+
+Values: median [bootstrap 95% CI] (IQR, p90, n). Lower is better except where noted. `n/a` = not applicable to that launcher; failures and invalid runs are counted, never dropped. A cell marked **NOT REPORTABLE** had fewer than 80% successful attempts: its median describes only the runs that worked and must not be quoted. Declared warm-up repetitions are recorded with status `warmup` and are not in the statistics.
+
+## Cold start (am start -W TotalTime) (`cold_start_total_ms`, ms)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon | **278** [270-289] (IQR 15.5, p90 290.6, n=15) |
+| tachyon-gpu | **319** [316-338] (IQR 20.5, p90 350, n=15) |
+| pie | **337** [332-347] (IQR 12, p90 355.6, n=15) |
+
+## Cold start (am start -W WaitTime) (`cold_start_wait_ms`, ms)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon | **283** [275-292] (IQR 15.5, p90 296, n=15) |
+| tachyon-gpu | **330** [320-340] (IQR 18, p90 354.4, n=15) |
+| pie | **372** [364-380] (IQR 17.5, p90 395, n=15) |
+
+## Difference to tachyon (median of launcher minus median of tachyon, bootstrap 95% CI)
+
+Negative = faster/smaller than tachyon. `same` = the CI includes 0 (not distinguishable at this n). Cells with too few runs are left out.
+
+**Cold start (am start -W TotalTime)** (`cold_start_total_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon-gpu | +41.0 [+32.0, +61.0] worse |
+| pie | +59.0 [+51.0, +71.0] worse |
+
+
+## Within-round paired differences to tachyon (session drift control)
+
+Per round, the median of the launcher&#x27;s block minus the median of tachyon&#x27;s block at the same animation scale; then the median, range and sign count of those per-round differences. Drift between rounds or sessions (full-1 and full-2 differ by about 40 ms on one cell) moves both blocks of a round together and cancels here. `consistent` = every round has the same sign.
+
+**Cold start (am start -W TotalTime)** (`cold_start_total_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon-gpu | +45.0 (+36.0..+64.0; slower in 5/5) consistent slower |
+| pie | +66.0 (+48.0..+72.0; slower in 5/5) consistent slower |
+
+
+## Host-load sensitivity (median of all ok rows vs rows with host load1 &lt;= 10)
+
+| metric | anim | launcher | median all (n) | median low-load (n) | shift |
+| --- | --- | --- | --- | --- | --- |
+| (no headline cell had rows above load 10) | | | | | |
+
+## Failed, invalid and outlier runs (kept in the raw data)
+
+- pie `cold_start_total_ms` anim 0: outliers (Tukey) 372
+- pie `cold_start_wait_ms` anim 0: outliers (Tukey) 410
+- tachyon-gpu `cold_start_total_ms` anim 0: outliers (Tukey) 380
+- tachyon-gpu `cold_start_wait_ms` anim 0: outliers (Tukey) 386</pre></details>
+</main><div id="tip"></div>
+<script>
+const tip = document.getElementById('tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.textContent = t.getAttribute('data-tip'); tip.style.display = 'block';
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - 330) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+});
+</script></body></html>

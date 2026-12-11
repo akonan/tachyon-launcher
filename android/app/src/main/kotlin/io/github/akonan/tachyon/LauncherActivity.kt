@@ -65,6 +65,7 @@ import io.github.akonan.tachyon.platform.DeviceControls
 import io.github.akonan.tachyon.platform.FileStorage
 import io.github.akonan.tachyon.platform.LockScreen
 import io.github.akonan.tachyon.platform.OverrideSnapshot
+import io.github.akonan.tachyon.platform.Preload
 import io.github.akonan.tachyon.platform.PanelKind
 import io.github.akonan.tachyon.platform.PerfLog
 import io.github.akonan.tachyon.platform.ProfileWriter
@@ -313,6 +314,8 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
         Trace.beginSection(Perf.INIT)
         val t0 = SystemClock.uptimeMillis()
         try {
+            // Process start already loaded most of this (Preload); null when it did not, or is stale.
+            val pre = Preload.take()
             Fonts.load(resources)
             // Secrets load lazily on first use (SecretFile.get): only HTTP actions need them.
             val secrets = AppGraph.secrets
@@ -322,29 +325,34 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
             val engine = LauncherEngine(AppGraph.storage, Clock.SYSTEM, secrets, exec)
             Trace.beginSection(Perf.CONFIG_LOAD)
             try {
-                val def = readDefaultConfig()
-                if (TestHooks.defaultConfig == null) defaultConfigText = def
                 // No index yet: Home needs only the resolver (pins); the index is built right after
                 // the engine reaches the main thread (or on the first search, whichever is first).
                 // The override comes from the internal snapshot (external storage can be slow or
                 // not yet mounted right after boot); the external file is compared after the first frame.
-                val over = OverrideSnapshot.read(this)
-                loadedOverride = over
-                engine.loadConfig(def, over, buildIndex = false)
+                if (pre != null) {
+                    defaultConfigText = pre.defaultText
+                    loadedOverride = pre.overrideText
+                    engine.applyConfig(pre.load, buildIndex = false)
+                } else {
+                    val def = readDefaultConfig()
+                    if (TestHooks.defaultConfig == null) defaultConfigText = def
+                    val over = OverrideSnapshot.read(this)
+                    loadedOverride = over
+                    engine.loadConfig(def, over, buildIndex = false)
+                }
                 engine.loadState()
             } finally {
                 Trace.endSection()
             }
-            val snap = catalog.readSnapshot()
+            val snap = if (pre != null) pre.snapshot.also { catalog.current = it } else catalog.readSnapshot()
             if (snap != null) engine.setAppsDeferred(snap.appEntries, snap.shortcuts)
-            val imeGuess = AppGraph.storage.read(IME_FILE)?.trim()?.toIntOrNull() ?: 0
+            val imeGuess = pre?.imeGuess ?: (AppGraph.storage.read(IME_FILE)?.trim()?.toIntOrNull() ?: 0)
             // Warm java.time and the formatter off the main thread. The pattern was validated by
             // the config parser against a ZonedDateTime; DateFormats never throws.
-            val df = DateFormats.formatter(engine.config.home.dateFormat, Locale.getDefault())
-            df.format(ZonedDateTime.now())
+            val df = pre?.dateFormatter ?: DateFormats.formatter(engine.config.home.dateFormat, Locale.getDefault()).also { it.format(ZonedDateTime.now()) }
             // Battery + Wi-Fi for the first frame: binder calls, so here and not on main.
-            val battery = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
-            val wifi = readWifiEnabled()
+            val battery = if (pre != null) pre.battery else registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+            val wifi = if (pre != null) pre.wifiEnabled else readWifiEnabled()
             // LCD panels only: the HOME transition follows the system animation scale (one settings read).
             val scale = if (Exp.WALLPAPER_TRANSITION && !PanelKind.isEink(engine.config.eink.panel)) readTransitionScale() else 1f
             return Boot(engine, imeGuess, df, SystemClock.uptimeMillis() - t0, batteryLine(battery, wifi), wifi, scale)
@@ -2016,7 +2024,7 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
                     listOf("application/json", "text/plain").any { type ->
                         try {
                             startActivity(
-                                Intent(act).setDataAndType(ConfigFileProvider.URI, type)
+                                Intent(act).setDataAndType(ConfigFileProvider.uri(this), type)
                                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION),
                             )
                             true
@@ -2509,7 +2517,7 @@ class LauncherActivity : Activity(), LauncherView.Listener, UiHost, CommandRecei
         private const val LOCK_STOPPED_DELAY_MS = 3_000L
         /** Alarm window (60 s) plus margin: a later minute tick means the alarm was dropped. */
         private const val LOCK_CATCH_UP_GRACE_MS = 90_000L
-        private const val IME_FILE = "ime-height.txt"
+        private const val IME_FILE = Preload.IME_FILE
         private const val ACTIONS = "Actions"
         private const val SEARCH_PLACEHOLDER = "Search apps and commands"
 

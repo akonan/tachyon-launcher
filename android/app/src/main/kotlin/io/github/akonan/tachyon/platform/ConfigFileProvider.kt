@@ -17,7 +17,14 @@ import java.io.FileNotFoundException
  */
 class ConfigFileProvider : ContentProvider() {
 
-    override fun onCreate() = true
+    /**
+     * Runs at process start, before any activity exists: the earliest point for [Preload] (there
+     * is deliberately no Application subclass). Two thread starts; the provider itself needs nothing.
+     */
+    override fun onCreate(): Boolean {
+        context?.let { Preload.start(it) }
+        return true
+    }
 
     private fun file(uri: Uri): File {
         if (uri.lastPathSegment != NAME) throw FileNotFoundException(uri.toString())
@@ -44,7 +51,7 @@ class ConfigFileProvider : ContentProvider() {
 
     companion object {
         const val NAME = "config.json"
-        const val AUTHORITY = "io.github.akonan.tachyon.config"
-        val URI: Uri = Uri.parse("content://$AUTHORITY/$NAME")
+        /** The authority follows the application id, so a side-by-side `lab` build has its own. */
+        fun uri(context: android.content.Context): Uri = Uri.parse("content://${context.packageName}.config/$NAME")
     }
 }

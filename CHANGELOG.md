@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- A cold start on the Boox Palma 2 Pro is about a fifth faster: 296 ms to 233 ms (median of 15,
+  same session, measured on a side-by-side build of this source; `android/docs/performance.md`).
+  - Tachyon no longer has a system starting window. It was a blank page that the system drew
+    while the launcher was still starting, and the launcher's start waited behind it. The
+    previous app now stays on screen until Home is drawn, which on e-ink is one panel update
+    less.
+  - Fonts, config and the app list start loading at process start instead of in the activity.
+- For developers: `./gradlew :app:assembleLab` builds a side-by-side copy (own package id, debug
+  key) for A/B measurements on a phone that has a release-signed Tachyon.
+
 ## 0.2.1 (2026-12-11)
 
 - An app icon: a bold T and a text cursor. It follows themed icons on Android 13 and later.

@@ -86,7 +86,7 @@
         <!-- Edit config: serves config.json to an editor app through a one-off URI grant. -->
         <provider
             android:name=".platform.ConfigFileProvider"
-            android:authorities="io.github.akonan.tachyon.config"
+            android:authorities="${applicationId}.config"
             android:exported="false"
             android:grantUriPermissions="true" />
 

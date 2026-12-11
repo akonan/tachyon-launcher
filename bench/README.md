@@ -75,6 +75,7 @@ original animation scales and the network, and force-stops the other launchers. 
 | `bench.sh` | entry point (`python3 -I lib/bench.py`, or `summarize`) |
 | `launchers.json` | launchers as data: package, HOME activity, APK source URL, expected signer, include flag |
 | `adapters/<id>.json` | per-launcher steps: `onboarding`, `grant`, `calibration`, `search.open/submit`, `app_list.open`, plus N/A reasons |
+| `tachyon-lab*` in `launchers.json` | side-by-side lab builds of Tachyon (`assembleLab`, APKs in `../android/dist/lab/`, `include: false`) for A/B sessions on a real device whose Tachyon is release-signed; see `../android/docs/performance.md`, "Lab build" |
 | `devices/<profile>.sh` | device hooks `preflight`/`info`/`prep`/`post_install`/`restore` (`emulator.sh`; `boox-palma2pro.sh` for the phone, config in gitignored `boox-palma2pro.conf`; `boox-palma.sh` is retired) |
 | `stubs/generate.py` | deterministic set of 150 filler stub apps plus 6 search targets and 2 decoys (app set v5; built into `stubs/build/`, gitignored) |
 | `devices/<profile>.ime.json` | soft-keyboard key positions for the `soft` search variant (`emulator.ime.json`: Gboard at 824x1648) |
