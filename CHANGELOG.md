@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 (2026-12-12)
 
 - A cold start on the Boox Palma 2 Pro is about a fifth faster: 296 ms to 233 ms (median of 15,
   same session, measured on a side-by-side build of this source; `android/docs/performance.md`).

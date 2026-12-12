@@ -1,0 +1,2 @@
+- Faster cold start: about a fifth quicker on the Boox Palma 2 Pro. Fonts, config and the app list load at process start.
+- No blank starting window: the previous app stays on screen until Home is drawn, one e-ink update less.
