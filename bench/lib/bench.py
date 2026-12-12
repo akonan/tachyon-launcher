@@ -715,7 +715,19 @@ def main(argv):
                     gate = load_gate(a)
                     reinstalled = ensure_apk(dev, L, cfg, a, live)
                     dev.set_anim(s)  # a re-run setup leaves the scale as it was, but keep it explicit
-                    dev.set_home(L["component"])
+                    try:
+                        dev.set_home(L["component"])
+                    except RuntimeError as e:
+                        # Skip the block instead of ending the session (Boox Palma: KISS could not be made HOME
+                        # after ~20 min installed, sessions boox-smoke-1 and boox-1). The diagnostics say why.
+                        diag = dev.adb.q(f"dumpsys package {L['package']} | grep -E 'enabled=|lastDisabledCaller' | head -3; "
+                                     f"cmd package query-activities --brief -a android.intent.action.MAIN "
+                                     f"-c android.intent.category.HOME | grep -c {L['package']}")
+                        log(f"round {r}/{rounds} anim={s} {L['id']}: block SKIPPED ({e}); package state: {diag.strip()}")
+                        S.write({"type": "block_skipped", "session": S.name, "round": r, "anim_scale": s,
+                                 "launcher": L["id"], "reason": str(e), "diag": diag.strip(),
+                                 "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+                        continue
                     block_prep(dev, L, cfg)
                     cf = dev.compiler_filter(L["package"]) if not a.dry_run else None
                     cfg.home_window.pop(L["id"], None)  # re-read by the HOME warm-up of this block

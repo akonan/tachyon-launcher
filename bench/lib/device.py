@@ -111,17 +111,22 @@ class Dev:
         out = self.adb.q(f"cmd package resolve-activity --brief {HOME_Q}").strip().splitlines()
         return out[-1].strip() if out else ""
 
-    def set_home(self, component):
-        self.adb.sh(f"cmd package set-home-activity {component}")
-        if self.adb.dry_run:
-            return True
-        got = self.resolved_home()
+    def set_home(self, component, tries=3):
+        # Retries: on the Boox Palma (session boox-smoke-1) one switch right after another
+        # launcher's block left the previous HOME in place, and the same command worked by hand.
         pkg, act = component.split("/", 1)
         full = component if not act.startswith(".") else f"{pkg}/{pkg}{act}"
-        ok = got in (component, full)
-        if not ok:
-            raise RuntimeError(f"HOME is {got!r} after set-home-activity {component}")
-        return True
+        got = ""
+        for i in range(tries):
+            self.adb.sh(f"cmd package set-home-activity {component}")
+            if self.adb.dry_run:
+                return True
+            got = self.resolved_home()
+            if got in (component, full):
+                return True
+            log(f"set-home-activity {component}: HOME is {got!r} (try {i + 1}/{tries})")
+            time.sleep(3)
+        raise RuntimeError(f"HOME is {got!r} after set-home-activity {component} ({tries} tries)")
 
     def compiler_filter(self, pkg):
         out = self.adb.q(f"dumpsys package {pkg} | sed -n '/Dexopt state/,/^$/p'")
