@@ -1,0 +1,254 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launcher Bench Results</title>
+<style>
+:root { color-scheme: light; --bg:#fcfcfb; --card:#ffffff; --ink:#0b0b0b; --ink2:#52514e; --muted:#8a8984; --grid:#e6e5e0;
+  --s0:#2a78d6; --s1:#eb6834; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg:#141413; --card:#1a1a19;
+  --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f8e86; --grid:#2c2b29; --s0:#3987e5; --s1:#d95926; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#141413; --card:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#8f8e86;
+  --grid:#2c2b29; --s0:#3987e5; --s1:#d95926; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
+main { max-width:820px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:0 0 2px; }
+.sub, .meta { color:var(--ink2); font-size:13px; margin:0 0 8px; }
+.card { background:var(--card); border:1px solid var(--grid); border-radius:10px; padding:14px 14px 6px; margin:14px 0; }
+svg { width:100%; height:auto; display:block; overflow:visible; }
+.grid { stroke:var(--grid); stroke-width:1; } .tick { fill:var(--muted); font-size:11px; }
+.lab { fill:var(--ink2); font-size:12px; } .strong { fill:var(--ink); font-weight:700; }
+.val { fill:var(--ink2); font-size:11px; }
+.ci { stroke-width:2; stroke-linecap:round; opacity:.55; } .iqr { stroke-width:6; stroke-linecap:round; opacity:.35; }
+.s0 { stroke:var(--s0); fill:var(--s0); } .s1 { stroke:var(--s1); fill:var(--s1); }
+.dot { stroke:var(--card); stroke-width:2; } .hit { fill:transparent; cursor:default; }
+.key { margin-right:16px; font-size:13px; color:var(--ink2); } .sw { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:middle; background:var(--s0); }
+.sw.s1 { background:var(--s1); }
+#tip { position:fixed; pointer-events:none; background:var(--card); color:var(--ink); border:1px solid var(--grid); border-radius:6px;
+  padding:6px 8px; font-size:12px; max-width:320px; display:none; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+details pre { white-space:pre-wrap; font-size:12px; color:var(--ink2); }
+.tw { overflow-x:auto; margin:6px 0 14px; } table { border-collapse:collapse; font-size:12px; }
+th, td { border-bottom:1px solid var(--grid); padding:3px 6px; text-align:left; white-space:nowrap; }
+th { color:var(--ink2); font-weight:600; } p.li { margin:4px 0 4px 12px; font-size:13px; }
+</style></head><body><main>
+<h1>Launcher benchmark</h1>
+<p class="meta">Session pie-boox-1 · Palma2_Pro_C API 35 ·
+harness ff8d5fac5247</p>
+<section class="card"><h2>Headline</h2>
+<p>Search is ranked by <b>user steps</b> and <b>decisive input to target first frame</b> (the last key or tap before the launch to the target&#x27;s first frame: the launcher&#x27;s latency plus the stub&#x27;s own start). <code>first key to frame</code> is derived and mostly the harness&#x27;s ~160 ms per key; it is shown last. Outcome counts every attempt: <code>no launch</code> = the target was never launched; <b>WRONG APP</b> = the launcher itself launched another app while the query was typed (auto-launch), which costs the user an app start, a HOME press and a retry (about 3 panel updates on e-ink), so it is worse than no launch; <code>wrong on Enter</code> = the target was not offered and the harness&#x27;s scripted Enter / IME action ran the selected row (often a web search): ranked like no launch, because a tap adapter in the same situation records no launch. Sorted by: has ok runs, steps, WRONG APP rate &gt;= 10 %, decisive input to frame. Soft variant: <code>open: finger-down to keyboard ready</code> is the open metric (single-input opens; multi-input opens are n/a); <code>from end of gesture</code> is signed and shown only to make the mid-swipe trigger visible. Cells: median [95% CI].</p>
+<p><b>HOME first frame (hot returns only): tie groups</b></p>
+<p class="li">anim 0x: <b>A</b>: pie 70.7 (p90 87.2), tachyon 72.9 (p90 82.2)</p><h2>HOME report: medians with 95% CIs, tie groups, p90 (hot returns only)</h2>
+<p>Launchers are grouped, not ranked: group A holds the fastest launcher and every launcher whose round-clustered bootstrap 95% CI of the median difference to it includes 0 (whole rounds are resampled, so block-to-block drift counts); group B starts at the fastest launcher left, and so on. A group means *not separable at this resolution*: <code>resolution</code> is the CI half-width, and a true difference of about 1.4x that is what this design would detect 80 % of the time. Only rows with system launch kind <code>hot</code> count (a warm or cold return is <code>invalid</code>). Rows recorded with host load1 above the HOME load gate (1000) are flagged; <code>median &lt;= gate</code> repeats the median without them.</p>
+<p><b><code>home_first_frame_ms</code>, anim 0x</b></p>
+<div class="tw"><table><thead><tr><th>group</th><th>launcher</th><th>median [95% CI]</th><th>diff to group leader [CI]</th><th>resolution (+/-)</th><th>p90</th><th>n</th><th>not hot (invalid)</th><th>rows above gate</th><th>median &lt;= gate (n)</th></tr></thead><tbody><tr><td>A</td><td>pie</td><td><b>70.7</b> [63.2-75.6]</td><td>leader</td><td>-</td><td>87.2</td><td>15</td><td>0</td><td>0</td><td>70.7 (15)</td></tr><tr><td></td><td>tachyon</td><td><b>72.9</b> [64.5-73.7]</td><td>+2.2 [-4.8, +10.1]</td><td>7.4</td><td>82.2</td><td>15</td><td>0</td><td>0</td><td>72.9 (15)</td></tr></tbody></table></div>
+<p><b><code>home_settled_ms</code>, anim 0x</b></p>
+<div class="tw"><table><thead><tr><th>group</th><th>launcher</th><th>median [95% CI]</th><th>diff to group leader [CI]</th><th>resolution (+/-)</th><th>p90</th><th>n</th><th>not hot (invalid)</th><th>rows above gate</th><th>median &lt;= gate (n)</th></tr></thead><tbody><tr><td>A</td><td>pie</td><td><b>105.8</b> [101.1-116.5]</td><td>leader</td><td>-</td><td>130.9</td><td>15</td><td>0</td><td>0</td><td>105.8 (15)</td></tr><tr><td></td><td>tachyon</td><td><b>110.9</b> [104.8-119.6]</td><td>+5.1 [-7.9, +20.7]</td><td>14.3</td><td>127.5</td><td>15</td><td>0</td><td>0</td><td>110.9 (15)</td></tr></tbody></table></div><h2>Host memory per HOME return (emulator process faults, host PSI; home-tail plan)</h2>
+<p>Per return: the emulator process&#x27;s major page faults and the host&#x27;s PSI stall time (memory, io: <code>some</code>) between just before the HOME key and the end of the trace window (about 1.5 s). Per block: emulator VmSwap and VmRSS, host MemAvailable. <code>slow</code> = first frame &gt; 40 ms. Window format from <code>dumpsys window</code>.</p>
+<div class="tw"><table><thead><tr><th>anim</th><th>launcher</th><th>n</th><th>majflt median / p90 / max</th><th>majflt slow vs fast (n slow)</th><th>PSI mem some ms median (slow vs fast)</th><th>PSI io some ms median / max</th><th>VmSwap MB median / max</th><th>VmRSS MB</th><th>MemAvailable MB min</th><th>regime violations</th><th>window fmt</th><th>SF launcher buffers</th></tr></thead><tbody><tr><td>0</td><td>tachyon</td><td>0</td><td>- / - / -</td><td>- vs - (-)</td><td>- (- vs -)</td><td>- / -</td><td>- / -</td><td>-</td><td>-</td><td>-</td><td>OPAQUE</td><td>-</td></tr><tr><td>0</td><td>pie</td><td>0</td><td>- / - / -</td><td>- vs - (-)</td><td>- (- vs -)</td><td>- / -</td><td>- / -</td><td>-</td><td>-</td><td>-</td><td>TRANSPARENT</td><td>-</td></tr></tbody></table></div></section>
+<div><span class="key"><i class="sw s0"></i>animations 0x</span></div>
+<section class="card"><h2>HOME from app: key to launcher first frame</h2><p class="sub"><code>home_first_frame_ms</code> · ms · <b>lower is better</b> · dot = median, thick bar = IQR, thin bar = bootstrap 95% CI of the median</p><svg viewBox="0 0 760 90" role="img" aria-label="HOME from app: key to launcher first frame"><line x1="120.0" x2="120.0" y1="4" y2="66" class="grid"/><text x="120.0" y="82" class="tick" text-anchor="middle">0</text><line x1="274.0" x2="274.0" y1="4" y2="66" class="grid"/><text x="274.0" y="82" class="tick" text-anchor="middle">26.6</text><line x1="428.0" x2="428.0" y1="4" y2="66" class="grid"/><text x="428.0" y="82" class="tick" text-anchor="middle">53.1</text><line x1="582.0" x2="582.0" y1="4" y2="66" class="grid"/><text x="582.0" y="82" class="tick" text-anchor="middle">79.7</text><line x1="736.0" x2="736.0" y1="4" y2="66" class="grid"/><text x="736.0" y="82" class="tick" text-anchor="middle">106.2</text><text x="112" y="20.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon</text><line x1="493.8" x2="547.4" y1="18" y2="18" class="ci s0"/><line x1="503.2" x2="556.2" y1="18" y2="18" class="iqr s0"/><circle cx="542.7" cy="18" r="4.5" class="dot s0"/><rect x="120" y="10" width="616" height="16" class="hit" data-tip="tachyon anim 0x: median 72.9 ms, 95% CI 64.5-73.7, IQR 66.1-75.2, p90 82.2, n=15"/><text x="555.4" y="18" class="val" dominant-baseline="middle">72.9</text><text x="112" y="48.0" class="lab" text-anchor="end" dominant-baseline="middle">pie</text><line x1="486.6" x2="558.4" y1="46" y2="46" class="ci s0"/><line x1="486.0" x2="556.1" y1="46" y2="46" class="iqr s0"/><circle cx="529.8" cy="46" r="4.5" class="dot s0"/><rect x="120" y="38" width="616" height="16" class="hit" data-tip="pie anim 0x: median 70.7 ms, 95% CI 63.2-75.6, IQR 63.1-75.2, p90 87.2, n=15"/><text x="566.4" y="46" class="val" dominant-baseline="middle">70.7</text></svg></section><section class="card"><h2>HOME from app: key to transition finished</h2><p class="sub"><code>home_settled_ms</code> · ms · <b>lower is better</b> · dot = median, thick bar = IQR, thin bar = bootstrap 95% CI of the median</p><svg viewBox="0 0 760 90" role="img" aria-label="HOME from app: key to transition finished"><line x1="120.0" x2="120.0" y1="4" y2="66" class="grid"/><text x="120.0" y="82" class="tick" text-anchor="middle">0</text><line x1="274.0" x2="274.0" y1="4" y2="66" class="grid"/><text x="274.0" y="82" class="tick" text-anchor="middle">36.2</text><line x1="428.0" x2="428.0" y1="4" y2="66" class="grid"/><text x="428.0" y="82" class="tick" text-anchor="middle">72.4</text><line x1="582.0" x2="582.0" y1="4" y2="66" class="grid"/><text x="582.0" y="82" class="tick" text-anchor="middle">108.6</text><line x1="736.0" x2="736.0" y1="4" y2="66" class="grid"/><text x="736.0" y="82" class="tick" text-anchor="middle">144.8</text><text x="112" y="20.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon</text><line x1="565.7" x2="629.0" y1="18" y2="18" class="ci s0"/><line x1="563.9" x2="632.9" y1="18" y2="18" class="iqr s0"/><circle cx="592.0" cy="18" r="4.5" class="dot s0"/><rect x="120" y="10" width="616" height="16" class="hit" data-tip="tachyon anim 0x: median 110.9 ms, 95% CI 104.8-119.6, IQR 104.3-120.6, p90 127.5, n=15"/><text x="637.0" y="18" class="val" dominant-baseline="middle">110.9</text><text x="112" y="48.0" class="lab" text-anchor="end" dominant-baseline="middle">pie</text><line x1="550.0" x2="615.7" y1="46" y2="46" class="ci s0"/><line x1="545.4" x2="613.0" y1="46" y2="46" class="iqr s0"/><circle cx="570.1" cy="46" r="4.5" class="dot s0"/><rect x="120" y="38" width="616" height="16" class="hit" data-tip="pie anim 0x: median 105.8 ms, 95% CI 101.1-116.5, IQR 100.0-115.9, p90 130.9, n=15"/><text x="623.7" y="46" class="val" dominant-baseline="middle">105.8</text></svg></section><section class="card"><h2>Cold start (am start -W TotalTime)</h2><p class="sub"><code>cold_start_total_ms</code> · ms · <b>lower is better</b> · dot = median, thick bar = IQR, thin bar = bootstrap 95% CI of the median</p><svg viewBox="0 0 760 90" role="img" aria-label="Cold start (am start -W TotalTime)"><line x1="120.0" x2="120.0" y1="4" y2="66" class="grid"/><text x="120.0" y="82" class="tick" text-anchor="middle">0</text><line x1="274.0" x2="274.0" y1="4" y2="66" class="grid"/><text x="274.0" y="82" class="tick" text-anchor="middle">87.2</text><line x1="428.0" x2="428.0" y1="4" y2="66" class="grid"/><text x="428.0" y="82" class="tick" text-anchor="middle">174.4</text><line x1="582.0" x2="582.0" y1="4" y2="66" class="grid"/><text x="582.0" y="82" class="tick" text-anchor="middle">261.6</text><line x1="736.0" x2="736.0" y1="4" y2="66" class="grid"/><text x="736.0" y="82" class="tick" text-anchor="middle">348.8</text><text x="112" y="20.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon</text><line x1="519.1" x2="540.3" y1="18" y2="18" class="ci s0"/><line x1="520.0" x2="542.9" y1="18" y2="18" class="iqr s0"/><circle cx="524.4" cy="18" r="4.5" class="dot s0"/><rect x="120" y="10" width="616" height="16" class="hit" data-tip="tachyon anim 0x: median 229 ms, 95% CI 226-238, IQR 226.5-239.5, p90 243, n=15"/><text x="548.3" y="18" class="val" dominant-baseline="middle">229</text><text x="112" y="48.0" class="lab" text-anchor="end" dominant-baseline="middle">pie</text><line x1="621.5" x2="656.8" y1="46" y2="46" class="ci s0"/><line x1="625.9" x2="650.6" y1="46" y2="46" class="iqr s0"/><circle cx="637.4" cy="46" r="4.5" class="dot s0"/><rect x="120" y="38" width="616" height="16" class="hit" data-tip="pie anim 0x: median 293 ms, 95% CI 284-304, IQR 286.5-300.5, p90 314.6, n=15"/><text x="664.8" y="46" class="val" dominant-baseline="middle">293</text></svg></section><section class="card"><h2>Cold start (am start -W WaitTime)</h2><p class="sub"><code>cold_start_wait_ms</code> · ms · <b>lower is better</b> · dot = median, thick bar = IQR, thin bar = bootstrap 95% CI of the median</p><svg viewBox="0 0 760 90" role="img" aria-label="Cold start (am start -W WaitTime)"><line x1="120.0" x2="120.0" y1="4" y2="66" class="grid"/><text x="120.0" y="82" class="tick" text-anchor="middle">0</text><line x1="274.0" x2="274.0" y1="4" y2="66" class="grid"/><text x="274.0" y="82" class="tick" text-anchor="middle">97.5</text><line x1="428.0" x2="428.0" y1="4" y2="66" class="grid"/><text x="428.0" y="82" class="tick" text-anchor="middle">194.9</text><line x1="582.0" x2="582.0" y1="4" y2="66" class="grid"/><text x="582.0" y="82" class="tick" text-anchor="middle">292.4</text><line x1="736.0" x2="736.0" y1="4" y2="66" class="grid"/><text x="736.0" y="82" class="tick" text-anchor="middle">389.9</text><text x="112" y="20.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon</text><line x1="524.5" x2="552.9" y1="18" y2="18" class="ci s0"/><line x1="526.8" x2="552.9" y1="18" y2="18" class="iqr s0"/><circle cx="543.4" cy="18" r="4.5" class="dot s0"/><rect x="120" y="10" width="616" height="16" class="hit" data-tip="tachyon anim 0x: median 268 ms, 95% CI 256-274, IQR 257.5-274, p90 284.8, n=15"/><text x="560.9" y="18" class="val" dominant-baseline="middle">268</text><text x="112" y="48.0" class="lab" text-anchor="end" dominant-baseline="middle">pie</text><line x1="625.6" x2="663.5" y1="46" y2="46" class="ci s0"/><line x1="626.4" x2="672.2" y1="46" y2="46" class="iqr s0"/><circle cx="652.5" cy="46" r="4.5" class="dot s0"/><rect x="120" y="38" width="616" height="16" class="hit" data-tip="pie anim 0x: median 337 ms, 95% CI 320-344, IQR 320.5-349.5, p90 358.6, n=15"/><text x="671.5" y="46" class="val" dominant-baseline="middle">337</text></svg></section><section class="card"><h2>Warm start, activity re-created (TotalTime)</h2><p class="sub"><code>warm_start_total_ms</code> · ms · <b>lower is better</b> · dot = median, thick bar = IQR, thin bar = bootstrap 95% CI of the median</p><svg viewBox="0 0 760 90" role="img" aria-label="Warm start, activity re-created (TotalTime)"><line x1="120.0" x2="120.0" y1="4" y2="66" class="grid"/><text x="120.0" y="82" class="tick" text-anchor="middle">0</text><line x1="274.0" x2="274.0" y1="4" y2="66" class="grid"/><text x="274.0" y="82" class="tick" text-anchor="middle">27.8</text><line x1="428.0" x2="428.0" y1="4" y2="66" class="grid"/><text x="428.0" y="82" class="tick" text-anchor="middle">55.6</text><line x1="582.0" x2="582.0" y1="4" y2="66" class="grid"/><text x="582.0" y="82" class="tick" text-anchor="middle">83.4</text><line x1="736.0" x2="736.0" y1="4" y2="66" class="grid"/><text x="736.0" y="82" class="tick" text-anchor="middle">111.2</text><text x="112" y="20.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon</text><line x1="563.0" x2="612.8" y1="18" y2="18" class="ci s0"/><line x1="557.5" x2="612.8" y1="18" y2="18" class="iqr s0"/><circle cx="590.7" cy="18" r="4.5" class="dot s0"/><rect x="120" y="10" width="616" height="16" class="hit" data-tip="tachyon anim 0x: median 85 ms, 95% CI 80-89, IQR 79-89, p90 92.4, n=15"/><text x="620.8" y="18" class="val" dominant-baseline="middle">85</text><text x="112" y="48.0" class="lab" text-anchor="end" dominant-baseline="middle">pie</text><line x1="546.4" x2="585.2" y1="46" y2="46" class="ci s0"/><line x1="540.9" x2="582.4" y1="46" y2="46" class="iqr s0"/><circle cx="574.1" cy="46" r="4.5" class="dot s0"/><rect x="120" y="38" width="616" height="16" class="hit" data-tip="pie anim 0x: median 82 ms, 95% CI 77-84, IQR 76-83.5, p90 87.6, n=15"/><text x="593.2" y="46" class="val" dominant-baseline="middle">82</text></svg></section><section class="card"><h2>Warm start, activity re-created (WaitTime)</h2><p class="sub"><code>warm_start_wait_ms</code> · ms · <b>lower is better</b> · dot = median, thick bar = IQR, thin bar = bootstrap 95% CI of the median</p><svg viewBox="0 0 760 90" role="img" aria-label="Warm start, activity re-created (WaitTime)"><line x1="120.0" x2="120.0" y1="4" y2="66" class="grid"/><text x="120.0" y="82" class="tick" text-anchor="middle">0</text><line x1="274.0" x2="274.0" y1="4" y2="66" class="grid"/><text x="274.0" y="82" class="tick" text-anchor="middle">37.3</text><line x1="428.0" x2="428.0" y1="4" y2="66" class="grid"/><text x="428.0" y="82" class="tick" text-anchor="middle">74.5</text><line x1="582.0" x2="582.0" y1="4" y2="66" class="grid"/><text x="582.0" y="82" class="tick" text-anchor="middle">111.8</text><line x1="736.0" x2="736.0" y1="4" y2="66" class="grid"/><text x="736.0" y="82" class="tick" text-anchor="middle">149.0</text><text x="112" y="20.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon</text><line x1="537.4" x2="603.6" y1="18" y2="18" class="ci s0"/><line x1="539.5" x2="601.5" y1="18" y2="18" class="iqr s0"/><circle cx="574.6" cy="18" r="4.5" class="dot s0"/><rect x="120" y="10" width="616" height="16" class="hit" data-tip="tachyon anim 0x: median 110 ms, 95% CI 101-117, IQR 101.5-116.5, p90 127, n=15"/><text x="611.6" y="18" class="val" dominant-baseline="middle">110</text><text x="112" y="48.0" class="lab" text-anchor="end" dominant-baseline="middle">pie</text><line x1="512.6" x2="574.6" y1="46" y2="46" class="ci s0"/><line x1="516.8" x2="568.4" y1="46" y2="46" class="iqr s0"/><circle cx="545.7" cy="46" r="4.5" class="dot s0"/><rect x="120" y="38" width="616" height="16" class="hit" data-tip="pie anim 0x: median 103 ms, 95% CI 95-110, IQR 96-108.5, p90 112.6, n=15"/><text x="582.6" y="46" class="val" dominant-baseline="middle">103</text></svg></section><section class="card"><h2>Hot start, HOME intent (TotalTime)</h2><p class="sub"><code>hot_start_total_ms</code> · ms · <b>lower is better</b> · dot = median, thick bar = IQR, thin bar = bootstrap 95% CI of the median</p><svg viewBox="0 0 760 90" role="img" aria-label="Hot start, HOME intent (TotalTime)"><line x1="120.0" x2="120.0" y1="4" y2="66" class="grid"/><text x="120.0" y="82" class="tick" text-anchor="middle">0</text><line x1="274.0" x2="274.0" y1="4" y2="66" class="grid"/><text x="274.0" y="82" class="tick" text-anchor="middle">19.7</text><line x1="428.0" x2="428.0" y1="4" y2="66" class="grid"/><text x="428.0" y="82" class="tick" text-anchor="middle">39.4</text><line x1="582.0" x2="582.0" y1="4" y2="66" class="grid"/><text x="582.0" y="82" class="tick" text-anchor="middle">59.1</text><line x1="736.0" x2="736.0" y1="4" y2="66" class="grid"/><text x="736.0" y="82" class="tick" text-anchor="middle">78.8</text><text x="112" y="20.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon</text><line x1="424.7" x2="541.9" y1="18" y2="18" class="ci s0"/><line x1="424.7" x2="549.7" y1="18" y2="18" class="iqr s0"/><circle cx="479.4" cy="18" r="4.5" class="dot s0"/><rect x="120" y="10" width="616" height="16" class="hit" data-tip="tachyon anim 0x: median 46 ms, 95% CI 39-54, IQR 39-55, p90 58, n=15"/><text x="549.9" y="18" class="val" dominant-baseline="middle">46</text><text x="112" y="48.0" class="lab" text-anchor="end" dominant-baseline="middle">pie</text><line x1="456.0" x2="541.9" y1="46" y2="46" class="ci s0"/><line x1="456.0" x2="534.1" y1="46" y2="46" class="iqr s0"/><circle cx="510.7" cy="46" r="4.5" class="dot s0"/><rect x="120" y="38" width="616" height="16" class="hit" data-tip="pie anim 0x: median 50 ms, 95% CI 43-54, IQR 43-53, p90 66, n=15"/><text x="549.9" y="46" class="val" dominant-baseline="middle">50</text></svg></section><section class="card"><h2>Hot start, HOME intent (WaitTime)</h2><p class="sub"><code>hot_start_wait_ms</code> · ms · <b>lower is better</b> · dot = median, thick bar = IQR, thin bar = bootstrap 95% CI of the median</p><svg viewBox="0 0 760 90" role="img" aria-label="Hot start, HOME intent (WaitTime)"><line x1="120.0" x2="120.0" y1="4" y2="66" class="grid"/><text x="120.0" y="82" class="tick" text-anchor="middle">0</text><line x1="274.0" x2="274.0" y1="4" y2="66" class="grid"/><text x="274.0" y="82" class="tick" text-anchor="middle">27.5</text><line x1="428.0" x2="428.0" y1="4" y2="66" class="grid"/><text x="428.0" y="82" class="tick" text-anchor="middle">55.1</text><line x1="582.0" x2="582.0" y1="4" y2="66" class="grid"/><text x="582.0" y="82" class="tick" text-anchor="middle">82.6</text><line x1="736.0" x2="736.0" y1="4" y2="66" class="grid"/><text x="736.0" y="82" class="tick" text-anchor="middle">110.2</text><text x="112" y="20.0" class="lab" text-anchor="end" dominant-baseline="middle">tachyon</text><line x1="489.1" x2="584.1" y1="18" y2="18" class="ci s0"/><line x1="477.9" x2="581.3" y1="18" y2="18" class="iqr s0"/><circle cx="550.6" cy="18" r="4.5" class="dot s0"/><rect x="120" y="10" width="616" height="16" class="hit" data-tip="tachyon anim 0x: median 77 ms, 95% CI 66-83, IQR 64-82.5, p90 86.8, n=15"/><text x="592.1" y="18" class="val" dominant-baseline="middle">77</text><text x="112" y="48.0" class="lab" text-anchor="end" dominant-baseline="middle">pie</text><line x1="494.7" x2="567.3" y1="46" y2="46" class="ci s0"/><line x1="494.7" x2="572.9" y1="46" y2="46" class="iqr s0"/><circle cx="528.2" cy="46" r="4.5" class="dot s0"/><rect x="120" y="38" width="616" height="16" class="hit" data-tip="pie anim 0x: median 73 ms, 95% CI 67-80, IQR 67-81, p90 89, n=15"/><text x="575.3" y="46" class="val" dominant-baseline="middle">73</text></svg></section>
+<details><summary>Full summary (tables, provenance, failures)</summary><pre># Launcher benchmark: session pie-boox-1
+
+- Device: Palma2_Pro_C API 35 `ONYX/TabBoox/TabBoox:13/TKQ1.230615.001/GV2.027.SQ83A:user/release-keys`
+- Real device (boox-palma2pro, e-ink (EPD)): 8 CPUs, SoC SM6350, battery 100%, uptime at start 1417.7 min; e-ink note: refresh mode Balanced (Control Center); Tachyon per-app optimisation: custom (owner-set, details not recorded); other launchers: Boox defaults; host load gates disabled (real device); Tachyon 0.2.2 release APK; Pie re-measure after the onboarding fix (uiautomator dump checked, home activity verified after onboarding, every start row records the shown activity); stub apps pre-installed before the session. Timings end at the Android frame, not the EPD panel update.
+- Host: AMD Ryzen 9 9900X 12-Core Processor (24 threads), load at start 2.19, at end 2.35
+- Harness revision `ff8d5fac52475156`, app set v5 (158 apps), plan {&quot;anims&quot;: [0], &quot;metrics&quot;: [&quot;cold&quot;, &quot;warm&quot;, &quot;hot&quot;, &quot;home&quot;], &quot;n&quot;: {&quot;cold&quot;: 15, &quot;home&quot;: 15, &quot;hot&quot;: 15, &quot;warm&quot;: 15}, &quot;per_block&quot;: {&quot;cold&quot;: 3, &quot;home&quot;: 3, &quot;hot&quot;: 3, &quot;warm&quot;: 3}, &quot;rounds&quot;: 5}
+- All 260 result rows from session `pie-boox-1` (one boot `c5b9396b`, one harness revision)
+- Host load1 on result rows: median 2.7, p90 3.2, max 3.6; 0 of 260 rows above 10 (see the sensitivity table)
+- Search: query `zeni` -&gt; Zenith Journal, 150 ms between keys; heavy app: com.android.settings (am start -a android.settings.SETTINGS)
+- Search variants: q1, q2, q3; default IME `com.onyx.latinime/.latin.LatinIME`
+
+## Headline
+
+Search is ranked by **user steps** and **decisive input to target first frame** (the last key or tap before the launch to the target&#x27;s first frame: the launcher&#x27;s latency plus the stub&#x27;s own start). `first key to frame` is derived and mostly the harness&#x27;s ~160 ms per key; it is shown last. Outcome counts every attempt: `no launch` = the target was never launched; **WRONG APP** = the launcher itself launched another app while the query was typed (auto-launch), which costs the user an app start, a HOME press and a retry (about 3 panel updates on e-ink), so it is worse than no launch; `wrong on Enter` = the target was not offered and the harness&#x27;s scripted Enter / IME action ran the selected row (often a web search): ranked like no launch, because a tap adapter in the same situation records no launch. Sorted by: has ok runs, steps, WRONG APP rate &gt;= 10 %, decisive input to frame. Soft variant: `open: finger-down to keyboard ready` is the open metric (single-input opens; multi-input opens are n/a); `from end of gesture` is signed and shown only to make the mid-swipe trigger visible. Cells: median [95% CI].
+
+**HOME first frame (hot returns only): tie groups**
+
+- anim 0x: **A**: pie 70.7 (p90 87.2), tachyon 72.9 (p90 82.2)
+
+
+## HOME report: medians with 95% CIs, tie groups, p90 (hot returns only)
+
+Launchers are grouped, not ranked: group A holds the fastest launcher and every launcher whose round-clustered bootstrap 95% CI of the median difference to it includes 0 (whole rounds are resampled, so block-to-block drift counts); group B starts at the fastest launcher left, and so on. A group means *not separable at this resolution*: `resolution` is the CI half-width, and a true difference of about 1.4x that is what this design would detect 80 % of the time. Only rows with system launch kind `hot` count (a warm or cold return is `invalid`). Rows recorded with host load1 above the HOME load gate (1000) are flagged; `median &lt;= gate` repeats the median without them.
+
+**`home_first_frame_ms`, anim 0x**
+
+| group | launcher | median [95% CI] | diff to group leader [CI] | resolution (+/-) | p90 | n | not hot (invalid) | rows above gate | median &lt;= gate (n) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | pie | **70.7** [63.2-75.6] | leader | - | 87.2 | 15 | 0 | 0 | 70.7 (15) |
+|  | tachyon | **72.9** [64.5-73.7] | +2.2 [-4.8, +10.1] | 7.4 | 82.2 | 15 | 0 | 0 | 72.9 (15) |
+
+**`home_settled_ms`, anim 0x**
+
+| group | launcher | median [95% CI] | diff to group leader [CI] | resolution (+/-) | p90 | n | not hot (invalid) | rows above gate | median &lt;= gate (n) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | pie | **105.8** [101.1-116.5] | leader | - | 130.9 | 15 | 0 | 0 | 105.8 (15) |
+|  | tachyon | **110.9** [104.8-119.6] | +5.1 [-7.9, +20.7] | 14.3 | 127.5 | 15 | 0 | 0 | 110.9 (15) |
+
+
+## Host memory per HOME return (emulator process faults, host PSI; home-tail plan)
+
+Per return: the emulator process&#x27;s major page faults and the host&#x27;s PSI stall time (memory, io: `some`) between just before the HOME key and the end of the trace window (about 1.5 s). Per block: emulator VmSwap and VmRSS, host MemAvailable. `slow` = first frame &gt; 40 ms. Window format from `dumpsys window`.
+
+
+| anim | launcher | n | majflt median / p90 / max | majflt slow vs fast (n slow) | PSI mem some ms median (slow vs fast) | PSI io some ms median / max | VmSwap MB median / max | VmRSS MB | MemAvailable MB min | regime violations | window fmt | SF launcher buffers |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | tachyon | 0 | - / - / - | - vs - (-) | - (- vs -) | - / - | - / - | - | - | - | OPAQUE | - |
+| 0 | pie | 0 | - / - / - | - vs - (-) | - (- vs -) | - / - | - / - | - | - | - | TRANSPARENT | - |
+
+## Launchers
+
+| id | package | version | APK sha256 | signer check | baseline.prof (B) | compiler filter after setup |
+| --- | --- | --- | --- | --- | --- | --- |
+| tachyon | `io.github.akonan.tachyon` | 0.2.2 | `bbbf1048cd4df013` | self-attested (CN=Tachyon Launcher) | 676 | speed-profile |
+| pie | `de.markusfisch.android.pielauncher` | 1.28.0 | `3acf1417b4cfa73b` | matches published | None | speed-profile |
+
+Values: median [bootstrap 95% CI] (IQR, p90, n). Lower is better except where noted. `n/a` = not applicable to that launcher; failures and invalid runs are counted, never dropped. A cell marked **NOT REPORTABLE** had fewer than 80% successful attempts: its median describes only the runs that worked and must not be quoted. Declared warm-up repetitions are recorded with status `warmup` and are not in the statistics.
+
+## HOME from app: key to launcher first frame (`home_first_frame_ms`, ms)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon | **72.9** [64.5-73.7] (IQR 9.1, p90 82.2, n=15) |
+| pie | **70.7** [63.2-75.6] (IQR 12.1, p90 87.2, n=15) |
+
+## HOME from app: key to transition finished (`home_settled_ms`, ms)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon | **110.9** [104.8-119.6] (IQR 16.2, p90 127.5, n=15) |
+| pie | **105.8** [101.1-116.5] (IQR 15.9, p90 130.9, n=15) |
+
+## Cold start (am start -W TotalTime) (`cold_start_total_ms`, ms)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon | **229** [226-238] (IQR 13, p90 243, n=15) |
+| pie | **293** [284-304] (IQR 14, p90 314.6, n=15) |
+
+## Cold start (am start -W WaitTime) (`cold_start_wait_ms`, ms)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon | **268** [256-274] (IQR 16.5, p90 284.8, n=15) |
+| pie | **337** [320-344] (IQR 29, p90 358.6, n=15) |
+
+## Warm start, activity re-created (TotalTime) (`warm_start_total_ms`, ms)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon | **85** [80-89] (IQR 10, p90 92.4, n=15) |
+| pie | **82** [77-84] (IQR 7.5, p90 87.6, n=15) |
+
+## Warm start, activity re-created (WaitTime) (`warm_start_wait_ms`, ms)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon | **110** [101-117] (IQR 15, p90 127, n=15) |
+| pie | **103** [95-110] (IQR 12.5, p90 112.6, n=15) |
+
+## Hot start, HOME intent (TotalTime) (`hot_start_total_ms`, ms)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon | **46** [39-54] (IQR 16, p90 58, n=15) |
+| pie | **50** [43-54] (IQR 10, p90 66, n=15) |
+
+## Hot start, HOME intent (WaitTime) (`hot_start_wait_ms`, ms)
+
+| launcher | anim 0x |
+| --- | --- |
+| tachyon | **77** [66-83] (IQR 18.5, p90 86.8, n=15) |
+| pie | **73** [67-80] (IQR 14, p90 89, n=15) |
+
+## Difference to tachyon (median of launcher minus median of tachyon, bootstrap 95% CI)
+
+Negative = faster/smaller than tachyon. `same` = the CI includes 0 (not distinguishable at this n). Cells with too few runs are left out.
+
+**HOME from app: key to launcher first frame** (`home_first_frame_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| pie | -2.2 [-9.9, +6.7] same |
+
+**HOME from app: key to transition finished** (`home_settled_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| pie | -5.1 [-18.1, +9.6] same |
+
+**Cold start (am start -W TotalTime)** (`cold_start_total_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| pie | +64.0 [+52.0, +70.0] worse |
+
+**Warm start, activity re-created (TotalTime)** (`warm_start_total_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| pie | -3.0 [-9.0, +3.0] same |
+
+**Hot start, HOME intent (TotalTime)** (`hot_start_total_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| pie | +4.0 [-7.0, +12.0] same |
+
+
+## Within-round paired differences to tachyon (session drift control)
+
+Per round, the median of the launcher&#x27;s block minus the median of tachyon&#x27;s block at the same animation scale; then the median, range and sign count of those per-round differences. Drift between rounds or sessions (full-1 and full-2 differ by about 40 ms on one cell) moves both blocks of a round together and cancels here. `consistent` = every round has the same sign.
+
+**HOME from app: key to launcher first frame** (`home_first_frame_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| pie | +3.2 (-13.2..+5.2; slower in 3/5) mixed |
+
+**HOME from app: key to transition finished** (`home_settled_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| pie | -7.1 (-22.3..+7.9; slower in 2/5) mixed |
+
+**Cold start (am start -W TotalTime)** (`cold_start_total_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| pie | +57.0 (+52.0..+70.0; slower in 5/5) consistent slower |
+
+**Warm start, activity re-created (TotalTime)** (`warm_start_total_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| pie | -3.0 (-9.0..+3.0; slower in 1/5) mixed |
+
+**Hot start, HOME intent (TotalTime)** (`hot_start_total_ms`)
+
+| launcher | anim 0x |
+| --- | --- |
+| pie | +2.0 (-2.0..+13.0; slower in 3/5) mixed |
+
+
+## Host-load sensitivity (median of all ok rows vs rows with host load1 &lt;= 10)
+
+| metric | anim | launcher | median all (n) | median low-load (n) | shift |
+| --- | --- | --- | --- | --- | --- |
+| (no headline cell had rows above load 10) | | | | | |
+
+## Failed, invalid and outlier runs (kept in the raw data)
+
+- pie `cold_start_total_ms` anim 0: outliers (Tukey) 323
+- pie `home_first_frame_ms` anim 0: outliers (Tukey) 95.2
+- pie `hot_start_total_ms` anim 0: outliers (Tukey) 73, 70
+- pie `warm_start_wait_ms` anim 0: outliers (Tukey) 138
+- tachyon `home_first_frame_ms` anim 0: outliers (Tukey) 98.3</pre></details>
+</main><div id="tip"></div>
+<script>
+const tip = document.getElementById('tip');
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.textContent = t.getAttribute('data-tip'); tip.style.display = 'block';
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - 330) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+});
+</script></body></html>

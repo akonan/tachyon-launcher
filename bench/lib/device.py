@@ -68,6 +68,13 @@ class Dev:
         x, y = xy
         return int(x * self.w) if x <= 1 else int(x), int(y * self.h) if y <= 1 else int(y)
 
+    def top_is(self, component):
+        """True when the top resumed activity is `component` (pkg/.Act or pkg/full.Act)."""
+        pkg, act = self.top()
+        want_pkg, want_act = component.split("/", 1)
+        full = lambda p, a: f"{p}{a}" if a and a.startswith(".") else a
+        return pkg == want_pkg and full(pkg, act) == full(want_pkg, want_act)
+
     def top(self):
         out = self.adb.q("dumpsys activity activities | grep -m1 topResumedActivity")
         m = re.search(r"u0 ([^ ]+)/([^ ]+)", out)
@@ -215,7 +222,15 @@ class Dev:
         return "; ".join(parts)
 
     def ui_nodes(self):
-        xml = self.adb.q("uiautomator dump /sdcard/bench-ui.xml >/dev/null 2>&1; cat /sdcard/bench-ui.xml", timeout=60)
+        # The old file is removed first and a failed dump is an error, not an empty or stale screen:
+        # on the Boox Palma the dump was killed (exit 137) while another UiAutomation client (an
+        # agent-device session) held the device, and the optional "Skip" tap of Pie's welcome page
+        # then quietly did nothing (boox-2, coldfix-ab-3 timed PreferencesActivity, not Pie's home).
+        xml = self.adb.q("rm -f /sdcard/bench-ui.xml; uiautomator dump /sdcard/bench-ui.xml >/dev/null 2>&1 "
+                         "&& cat /sdcard/bench-ui.xml || echo BENCH_DUMP_FAILED", timeout=60)
+        if "BENCH_DUMP_FAILED" in xml or "<hierarchy" not in xml:
+            raise RuntimeError("uiautomator dump failed (is another UiAutomation client, e.g. an agent-device "
+                               "or Appium session, attached to the device?)")
         nodes = []
         for m in re.finditer(r"<node [^>]*>", xml):
             n = m.group(0)

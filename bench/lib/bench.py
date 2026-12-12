@@ -262,6 +262,11 @@ def setup_launcher(dev, L, cfg, a):
     ctx = dict(cfg.ctx, launcher=L["id"], package=L["package"])
     dev.run_steps(L["adapter"].get("onboarding", []), ctx)
     notes["steps"].append(f"onboarding: {len(L['adapter'].get('onboarding', []))} scripted steps")
+    if not a.dry_run:
+        dev.key("KEYCODE_HOME"); time.sleep(2.0)
+        if not dev.top_is(L["component"]):
+            raise RuntimeError(f"{L['id']}: after onboarding the top activity is {'/'.join(map(str, dev.top()))}, "
+                               f"not {L['component']} (a first-run page was not dismissed?)")
     # Warm-up session: the journeys the benchmark exercises, a few times (simulates daily use).
     for i in range(a.warmup_cycles):
         dev.heavy(0.8)

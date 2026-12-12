@@ -20,20 +20,33 @@ def _amw(out):
     return g("TotalTime"), g("WaitTime"), g("LaunchState")
 
 
+def _same_component(got, want):
+    """am start -W 'Activity:' (pkg/.Act or pkg/full.Act) against the launcher's component."""
+    if not got or not want:
+        return None
+    full = lambda c: (lambda p, a: f"{p}/{p}{a}" if a.startswith(".") else c)(*c.split("/", 1))
+    return full(got) == full(want)
+
+
 def failed_rows(metrics, reason, status="failed", **extra):
     """One failed row for EVERY metric a measurement would have produced, so a derived metric
     never shows fewer attempts than its parent (review finding: failures vanished from them)."""
     return [row(m, None, unit=u, status=status, reason=reason, **extra) for m, u in metrics]
 
 
-def _am_rows(prefix, out, want_state):
+def _am_rows(prefix, out, want_state, component=None):
     total, wait, state = _amw(out)
+    # The activity that reported drawn: a launcher that shows a welcome or settings page instead of
+    # its home screen (Pie's PreferencesActivity on the Palma) would otherwise be timed as "home".
+    shown = (re.search(r"^Activity: (\S+)", out, re.M) or [None, None])[1]
     if total is None:
         return failed_rows([(f"{prefix}_total_ms", "ms"), (f"{prefix}_wait_ms", "ms")],
-                           "no TotalTime: " + out.strip()[-200:], launch_state=state)
+                           "no TotalTime: " + out.strip()[-200:], launch_state=state, activity=shown)
     st, rs = ("ok", None) if state == want_state else ("invalid", f"LaunchState={state}, expected {want_state}")
-    return [row(f"{prefix}_total_ms", int(total), status=st, reason=rs, launch_state=state),
-            row(f"{prefix}_wait_ms", int(wait) if wait else None, status=st, reason=rs, launch_state=state)]
+    if st == "ok" and _same_component(shown, component) is False:
+        st, rs = "invalid", f"showed {shown}, expected {component}"
+    return [row(f"{prefix}_total_ms", int(total), status=st, reason=rs, launch_state=state, activity=shown),
+            row(f"{prefix}_wait_ms", int(wait) if wait else None, status=st, reason=rs, launch_state=state, activity=shown)]
 
 
 # ---------------------------------------------------------------------------- 1-2. start times
@@ -53,7 +66,7 @@ def cold_start(dev, L, cfg):
     dev.heavy(1.0)
     out = dev.adb.sh(f"am start -S -W {HOME_Q} -n {L['component']}")
     time.sleep(cfg.settle)
-    return _am_rows("cold_start", out, "COLD")
+    return _am_rows("cold_start", out, "COLD", L["component"])
 
 
 def warm_start(dev, L, cfg):
@@ -65,7 +78,7 @@ def warm_start(dev, L, cfg):
         dev.heavy(1.0)
     out = dev.adb.sh(f"am start -W -f 0x10008000 {HOME_Q} -n {L['component']}")
     time.sleep(cfg.settle)
-    return _am_rows("warm_start", out, "WARM")
+    return _am_rows("warm_start", out, "WARM", L["component"])
 
 
 def hot_start(dev, L, cfg):
@@ -74,7 +87,7 @@ def hot_start(dev, L, cfg):
     dev.heavy(1.0)
     out = dev.adb.sh(f"am start -W {HOME_Q} -n {L['component']}")
     time.sleep(cfg.settle)
-    return _am_rows("hot_start", out, "HOT")
+    return _am_rows("hot_start", out, "HOT", L["component"])
 
 
 # ---------------------------------------------------------------------------- renderer probe (Tachyon)

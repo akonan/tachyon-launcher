@@ -702,6 +702,23 @@ activity a cold row displayed, so the state of the `boox-2` rows is not known; t
 needs fixing and Pie re-measuring before its device number is quoted. This build is below 248
 either way.
 
+**Re-measured (session `pie-boox-1`, 2026-12-12, Tachyon 0.2.2 release APK, n=15, anim 0x).** The
+cause was in the harness: `uiautomator dump` was killed (exit 137) while another UiAutomation client
+(an agent-device session, used to answer Play Protect during the stub installs) was attached, the
+harness then read an old or missing dump, and the optional "Skip" tap found nothing. The harness now
+fails on a failed dump, checks after onboarding that the launcher's home activity is on top, and
+records the activity every `am start -W` row displayed (a different one makes the row invalid). In
+`pie-boox-1` all 90 start rows showed the launchers' home activities.
+
+| Palma, anim 0x | Tachyon 0.2.2 | Pie 1.28.0 | Pie minus Tachyon [95% CI] |
+|---|---|---|---|
+| Cold start (TotalTime) | 229 [226-238] | 293 [284-304] | +64 [+52, +70], slower in 5/5 rounds |
+| Warm start | 85 [80-89] | 82 [77-84] | -3 [-9, +3], same |
+| Hot start | 46 [39-54] | 50 [43-54] | +4 [-7, +12], same |
+| HOME first frame | 72.9 [64.5-73.7] | 70.7 [63.2-75.6] | -2.2 [-9.9, +6.7], same |
+
+Pie's home screen cold-starts 64 ms slower than Tachyon on the Palma; warm, hot and HOME are ties.
+
 #### Lab build
 
 `./gradlew :app:assembleLab [-PlabSuffix=.labb]` builds the release configuration (R8, Baseline
