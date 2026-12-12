@@ -670,6 +670,12 @@ So: **296 → 233 ms (−63 ms, −21 %)** in the same session. The starting win
 absolute values. The phone was also slower in the afternoon than in `boox-2` at noon (0.2.1:
 272 → 278 → 291 → 296 ms across the day), so compare within a session.
 
+The release confirms it. On 2026-12-12 the installed 0.2.1 was measured once more, then the
+0.2.2 release APK (GitHub, release key) was installed over it and measured the same way, n=15
+each, ten minutes apart: **0.2.1 293 [290-303] ms, 0.2.2 237 [229-240] ms (−56 ms, −19 %)**
+(sessions `rel022-before-3` and `rel022-after-1`; these are two sessions, not interleaved
+rounds).
+
 What it was not:
 
 - **Boox per-app optimisation.** The lab control runs on Boox defaults and matches the installed

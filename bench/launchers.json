@@ -24,13 +24,13 @@
       "include": true,
       "source": "local build",
       "apkUrl": "file://../android/dist/tachyon-release.apk",
-      "signerKind": "Tachyon release key (GitHub release v0.2.1 APK; signer check is self-attested)",
+      "signerKind": "Tachyon release key (GitHub release v0.2.2 APK; signer check is self-attested)",
       "maintained": "active (ours)",
       "hasSearch": true,
       "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
       "notes": "minSdk 35 so API 36 only class of devices; ships a baseline profile, so force the same compiler filter (speed) for all launchers or record profile state. Rebuilds change sha256 — record per run.",
-      "version": "0.2.1",
-      "versionCode": 3,
+      "version": "0.2.2",
+      "versionCode": 4,
       "signerSha256": "97874cc4cc43414a50f864298f5c2a6b9a3e2702648b8e5bfb72cd56b5f8e171",
       "signatureSchemes": [
         "v2"
@@ -207,13 +207,13 @@
       "include": true,
       "source": "local build",
       "apkUrl": "file://../android/dist/tachyon-release.apk",
-      "signerKind": "Tachyon release key (GitHub release v0.2.1 APK; signer check is self-attested)",
+      "signerKind": "Tachyon release key (GitHub release v0.2.2 APK; signer check is self-attested)",
       "maintained": "active (ours)",
       "hasSearch": true,
       "background": "Accessibility service (opt-in), exported CommandReceiver (RELOAD_CONFIG/SET_SECRET), androidx ProfileInstallReceiver (baseline profile). INTERNET + ACCESS_WIFI_STATE declared. No job/WorkManager, no boot receiver.",
       "notes": "Same APK, package and compile state as tachyon; its adapter writes config.json {\"home\":{\"renderer\":\"gpu\"}} before every block (tachyon deletes it). Added after review: Tachyon's default software window skips RenderThread/EGL, which is unusually cheap next to swiftshader_indirect; this row shows how much of the start/memory gap is the rendering path.",
-      "version": "0.2.1",
-      "versionCode": 3,
+      "version": "0.2.2",
+      "versionCode": 4,
       "signerSha256": "97874cc4cc43414a50f864298f5c2a6b9a3e2702648b8e5bfb72cd56b5f8e171",
       "signatureSchemes": [
         "v2"

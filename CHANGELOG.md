@@ -2,8 +2,8 @@
 
 ## 0.2.2 (2026-12-12)
 
-- A cold start on the Boox Palma 2 Pro is about a fifth faster: 296 ms to 233 ms (median of 15,
-  same session, measured on a side-by-side build of this source; `android/docs/performance.md`).
+- A cold start on the Boox Palma 2 Pro is about a fifth faster: 293 ms with 0.2.1, 237 ms with
+  this release (median of 15 each, measured one after the other; `android/docs/performance.md`).
   - Tachyon no longer has a system starting window. It was a blank page that the system drew
     while the launcher was still starting, and the launcher's start waited behind it. The
     previous app now stays on screen until Home is drawn, which on e-ink is one panel update
