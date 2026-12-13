@@ -132,6 +132,13 @@ class Dev:
             if got in (component, full):
                 return True
             log(f"set-home-activity {component}: HOME is {got!r} (try {i + 1}/{tries})")
+            # boox-3: during the session the system disabled the whole KISS package (enabled=3,
+            # lastDisabledCaller android; not reproduced by hand), which removes its HOME activity.
+            # Same policy as the device hook's post_install: re-enable what the device disabled.
+            st = re.search(r"\benabled=(\d)", self.adb.q(f"dumpsys package {pkg} | grep -m1 ' enabled='"))
+            if st and st.group(1) in ("2", "3", "4"):
+                log(f"{pkg} is disabled (enabled={st.group(1)}): pm enable --user 0 {pkg}")
+                self.adb.sh(f"pm enable --user 0 {pkg}")
             time.sleep(3)
         raise RuntimeError(f"HOME is {got!r} after set-home-activity {component} ({tries} tries)")
 

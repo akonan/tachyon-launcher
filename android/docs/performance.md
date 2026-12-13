@@ -719,6 +719,26 @@ records the activity every `am start -W` row displayed (a different one makes th
 
 Pie's home screen cold-starts 64 ms slower than Tachyon on the Palma; warm, hot and HOME are ties.
 
+**Five launchers on the Palma (session `boox-3`, 2026-12-13, Tachyon 0.2.2, n=15, anim 0x, all
+1415 measured rows valid).** Medians in ms (memory: PSS after 5 min idle on Home, n=1).
+
+| | Tachyon | Pie | Kvaesitso | Fossify | Lawnchair |
+|---|---|---|---|---|---|
+| Cold start | **235** | 304 | 331 | 402 | 848 |
+| Warm start | 90 | **83** | 129 | 173 | 639 |
+| Hot start | **43** | 52 | 94 | 85 | 54 |
+| HOME first frame | 76.4 | **73.3** | 104.4 | 108.2 | 73.7 |
+| Search to app (q1) | **918** | 1173 | 1386 | 1649 | 1583 |
+| Idle PSS (MB) | **14.1** | 61.6 | 127.9 | 154.2 | 113.0 |
+
+Against Tachyon (bootstrap 95% CI): cold start every rival slower (Pie +69 [+49, +75]); warm and
+HOME tie with Pie (and HOME with Lawnchair); hot start Pie +9 [+1, +12]. Not measured: µLauncher
+(its adapter missed the capitalised 'DON’T ALLOW' button on Boox and stayed on the tutorial; the
+new setup check caught it, so its `boox-2` rows were most likely the tutorial too; adapter fixed)
+and KISS (during the session the system disabled the package, `enabled=3`, `lastDisabledCaller
+android`, so it could not be made HOME; not reproduced by hand; `set_home` now re-enables a
+disabled launcher).
+
 #### Lab build
 
 `./gradlew :app:assembleLab [-PlabSuffix=.labb]` builds the release configuration (R8, Baseline
