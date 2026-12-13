@@ -197,11 +197,11 @@
         <tr class="reveal"><td>Hot start</td><td class="num">17&nbsp;ms</td><td class="num">Olauncher 15&nbsp;ms</td><td class="st">Behind · 2 ms</td><td>goal-final, 1x, n=30<small>the 95 % interval of the difference excludes zero</small></td></tr>
         <tr class="reveal"><td>APK size</td><td class="num">399&nbsp;KB</td><td class="num">Pie 337&nbsp;KB</td><td class="st">Behind</td><td>file size of the preview build</td></tr>
         <tr class="reveal"><td>One-typo query</td><td class="num">not found</td><td class="num">Pie finds it</td><td class="st">Behind</td><td>changes-1, 20 of 20<small>the preview build offers near misses; not measured again</small></td></tr>
-        <tr class="reveal"><td>On a real phone</td><td class="num">measuring</td><td class="num">–</td><td class="st">Unknown</td><td>the launcher keeps a perf log on the device</td></tr>
+        <tr class="win reveal"><td>Cold start on a Boox Palma 2 Pro</td><td class="num">229&nbsp;ms</td><td class="num">Pie 293&nbsp;ms</td><td class="st">Win · 64 ms</td><td>pie-boox-1, real phone, 2 launchers, 0x, n=15<small>warm, hot and HOME on the phone: ties</small></td></tr>
       </tbody>
     </table>
     </div>
-    <p class="mono meta">0x / 1x = system animation scale off / on. Cold = the app was not in memory. Warm = its process was alive but the screen was rebuilt. Hot = it was already running. Medians. All on one Android 16 emulator (x86_64, 4 vCPU, software GPU). Tachyon was measured under its working name, Palma Launcher 0.1.0.</p>
+    <p class="mono meta">0x / 1x = system animation scale off / on. Cold = the app was not in memory. Warm = its process was alive but the screen was rebuilt. Hot = it was already running. Medians. All on one Android 16 emulator (x86_64, 4 vCPU, software GPU), except the Boox Palma 2 Pro row (Android 15, e-ink, Tachyon 0.2.2). Tachyon was measured under its working name, Palma Launcher 0.1.0.</p>
   </div>
 </section>
 
@@ -240,6 +240,7 @@
       <h3 class="h3" style="margin-top:6px">Measuring.</h3>
       <p class="body">Tachyon was built on and for a Boox Palma 2 Pro, an e-ink phone, and that is the only place it runs every day. Emulator milliseconds are not phone milliseconds: on e-ink the panel's own refresh, 120–450 ms, comes on top of everything. It now keeps a performance log on the device. When there are enough rows, the numbers land here: Tachyon only, daily use, never mixed into an emulator chart.</p>
       <p class="body">The first rows, from one day on the phone (17 November, animations off): a search query takes 0.5 ms (n = 15), a keystroke to its redraw 27.5 ms (n = 12), HOME to the next frame 49.5 ms (n = 5), process start to first draw 157 ms (n = 3). These are the launcher's own timings, before the panel refreshes. Far too few to call anything.</p>
+      <p class="body">The benchmark harness has now run on the phone too (12 December, Tachyon 0.2.2, animations off, n = 15): cold start 229 ms against Pie Launcher's 293 ms. Warm start, hot start and the HOME button are ties. The other launchers are next.</p>
     </div>
   </div>
 </section>
@@ -303,7 +304,7 @@
     <p class="mono pageperf" id="pagePerf"></p>
 
     <ol class="fn">
-      <li id="fn1">Cold start, first in every session we ran: against 10 rivals with a valid cold start in <code>full-2</code>, and against Olauncher and MinimalSF in <code>renderer-starts</code> and <code>goal-final</code>. 13 launchers were tested; Pixel Launcher could not be cold-started on the image and KISS's cell was not reportable (19 of 30 valid). <a href="#r1">Back</a></li>
+      <li id="fn1">Cold start, first in every session we ran: against 10 rivals with a valid cold start in <code>full-2</code>, and against Olauncher and MinimalSF in <code>renderer-starts</code> and <code>goal-final</code>. 13 launchers were tested; Pixel Launcher could not be cold-started on the image and KISS's cell was not reportable (19 of 30 valid). On a real Boox Palma 2 Pro, Tachyon 0.2.2 cold-started in 229 ms [95 % CI 226–238] against Pie Launcher's 293 [284–304] (session <code>pie-boox-1</code>, n = 15, animations off); the other launchers have not been measured on the phone yet. <a href="#r1">Back</a></li>
       <li id="fn2">Session <code>goal-final</code>, animations on (1x), median of n = 30, cold-booted emulator on an idle host: Tachyon 72.0 ms [95 % CI 71.0–74.5], Olauncher 167.0 [164.5–173.5], MinimalSF 254.0 [246.5–267.0]. With animations off: 77.5 / 161.5 / 255.5. Only these three launchers were in that session.</li>
       <li id="fn3">Session <code>full-2</code>, animations off (0x), n = 30: Tachyon 139.0 ms [133.0–145.5], Kvaesitso 201.5 [195.0–227.0], Pie Launcher 230.5, Olauncher 242.5. An older Tachyon build; host load average had a median of 7.2.</li>
       <li id="fn4">Session <code>goal-final-kbd</code>, n = 20. Animations on: Tachyon 83.5 ms [78.6–86.7], KISS 276.3 [273.0–280.4], Pie Launcher 325.4. Animations off: Tachyon 79.3 [76.0–81.0], KISS 77.2 [75.1–80.2], a tie. Gboard on the emulator. The instant keyboard is an LCD feature; on e-ink the launcher leaves the keyboard alone.</li>
