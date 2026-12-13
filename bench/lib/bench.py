@@ -810,7 +810,13 @@ def main(argv):
                             if o["package"] != L["package"]:
                                 adb.sh(f"am force-stop {o['package']}")
                     gate = load_gate(a) if m == "memory" else None
-                    dev.set_home(L["component"])
+                    try:
+                        dev.set_home(L["component"])
+                    except RuntimeError as e:  # as in the timing rounds: skip this launcher, keep the session
+                        log(f"{m} {L['id']}: SKIPPED ({e})")
+                        S.write({"type": "block_skipped", "session": S.name, "metric": m, "launcher": L["id"],
+                                 "reason": str(e)})
+                        continue
                     block_prep(dev, L, cfg)
                     log(f"{m} {L['id']} ({i + 1}/{n[m]})" + (f" load1 {gate['load1_before']}" if gate else ""))
                     try:
