@@ -760,6 +760,24 @@ Tachyon needs the 4th key; per key it is slower (decisive input to frame). It fi
 match (`orre`). Tachyon's idle PSS was 27.3 MB here against 14.1 in `boox-3`: one sample each, so
 treat the memory column as rough.
 
+**Search on a clean query (session `boox-5`, 2026-12-14, search only, 7 launchers, n=15 on q4
+`jasm` -> Jasmine Ledger, n=5 on q1 `zeni`, anim 0x).** q1 collides with Tachyon's `zen` command,
+so from here on the Palma search headline is q4, which was built (app set v5) to collide with no
+launcher's built-in items. First key to target first frame (derived, includes the ~160 ms per key
+typing cadence), decisive input to frame, and user steps:
+
+| q4 `jasm` | Tachyon | µLauncher | KISS | Pie | Kvaesitso | Lawnchair | Fossify |
+|---|---|---|---|---|---|---|---|
+| First key to frame | **889** | 1021 | 1121 | 1173 | 1326 | 1618 | 1656* |
+| Decisive input to frame | **312** | 351 | 319 | 334 | 356 | 357 | 336* |
+| Steps | **5** | **5** | 6 | 6 | 6 | 6 | 7* |
+| Outcome | 15/15 | 15/15 | 15/15 | 15/15 | 13/15 | 15/15 | 10/15* |
+
+\* Fossify not reportable (5 of 15 no launch). Decisive input to frame against Tachyon (round
+bootstrap 95% CI): µLauncher +38.6 [+1.2, +53.7], Kvaesitso +43.6, Lawnchair +44.5 slower; KISS
++7.0 [-27.3, +25.4] and Pie +22.0 [-18.8, +40.6] the same. q1 `zeni` (n=5) repeats `boox-4`:
+µLauncher 787 (4 steps), Tachyon 897 (5 steps).
+
 #### Lab build
 
 `./gradlew :app:assembleLab [-PlabSuffix=.labb]` builds the release configuration (R8, Baseline
