@@ -739,6 +739,27 @@ and KISS (during the session the system disabled the package, `enabled=3`, `last
 android`, so it could not be made HOME; not reproduced by hand; `set_home` now re-enables a
 disabled launcher).
 
+**µLauncher and KISS on the Palma (session `boox-4`, 2026-12-14, Tachyon 0.2.2, n=15, anim 0x, all
+882 measured rows valid).** Both set up with the fixes above; KISS was again disabled by the system
+before its memory block (`enabled=3`), and `set_home` re-enabled it. Medians [95% CI] in ms.
+
+| | Tachyon | µLauncher | KISS |
+|---|---|---|---|
+| Cold start | **223** [215-227] | 312 [306-324] | 359 [352-383] |
+| Warm start | **76** [66-79] | 87 [82-91] | 119 [108-125] |
+| Hot start | **44** [42-52] | 56 [51-63] | 57 [51-61] |
+| HOME first frame | **68.3** [61.2-75.1] | 81.1 [76.8-85.5] | 78.6 [74.3-84.8] |
+| Search to app (q1, derived) | 874.8 | **779.1** | 1109.3 |
+| Search steps q1 / q2 / q3 | 5 / 6 / 6 | **4 / 5** / no launch | 6 / 6 / 6 |
+| Decisive input to frame (q1) | **312.8** | 340.2 | 317.4 |
+| Idle PSS (MB, n=1) | **27.3** | 64.2 | 45.9 |
+
+HOME: Tachyon alone in tie group A. µLauncher wins search to app on q1 and q2 by one key: it
+launches the only match as soon as the query is unique, and `zen` is also a Tachyon command, so
+Tachyon needs the 4th key; per key it is slower (decisive input to frame). It finds no second-word
+match (`orre`). Tachyon's idle PSS was 27.3 MB here against 14.1 in `boox-3`: one sample each, so
+treat the memory column as rough.
+
 #### Lab build
 
 `./gradlew :app:assembleLab [-PlabSuffix=.labb]` builds the release configuration (R8, Baseline
