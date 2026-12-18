@@ -20,12 +20,17 @@ Tachyon is a research preview. Site and user guide: https://akonan.github.io/tac
 
 Tachyon needs Android 15 or later.
 
+Tachyon is in no app store; releases are published here on GitHub.
+
+- **Obtainium (recommended, gets updates):** in [Obtainium](https://github.com/ImranR98/Obtainium),
+  tap Add, paste `https://github.com/akonan/tachyon-launcher`, Add, then Install.
 - **APK:** download `tachyon-research-preview.apk` from the
-  [latest release](https://github.com/akonan/tachyon-launcher/releases/latest).
-- **Obtainium:** add `https://github.com/akonan/tachyon-launcher` to follow new releases.
+  [latest release](https://github.com/akonan/tachyon-launcher/releases/latest) and open it. A newer
+  APK installs over the old one and keeps your config.
 
 Then set it as the home app (Settings > Apps > Default apps > Home app). The
-[guide](https://akonan.github.io/tachyon-launcher/guide.html) covers the rest.
+[install guide](https://akonan.github.io/tachyon-launcher/guide.html#install) walks through each
+step, the Android warnings you will see, Boox settings, and what to do if it does not install.
 
 Releases from 0.2.0 on are signed with one permanent key. Its certificate's SHA-256 is
 

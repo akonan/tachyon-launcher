@@ -61,15 +61,45 @@
   </ul>
 
   <h2 id="install">Install</h2>
+  <p>Tachyon is in no app store. Every release is an APK on <a href="https://github.com/akonan/tachyon-launcher/releases">GitHub</a>, signed with one permanent key. You need Android 15 or later. There are two ways in; both install the same file.</p>
+
+  <h3 id="obtainium">With Obtainium (recommended: you get updates)</h3>
+  <p><a href="https://github.com/ImranR98/Obtainium">Obtainium</a> installs apps straight from their GitHub releases and tells you when a new one is out. Get it from its GitHub releases or from F-Droid.</p>
   <ol>
-    <li><b>Download</b> the <a href="https://github.com/akonan/tachyon-launcher/releases/latest/download/tachyon-research-preview.apk" download>research preview APK</a> (395 KB) on the phone. It needs Android 15 or later.</li>
+    <li>In Obtainium, tap <b>Add</b>.</li>
+    <li>Paste <code>https://github.com/akonan/tachyon-launcher</code> into <b>App source URL</b> and tap <b>Add</b>. Leave the options as they are. Obtainium finds the latest release and lists it as "tachyon-launcher" until it is installed.</li>
+    <li>Tap <b>Install</b>. The first time, Android asks you to allow Obtainium to install apps: switch on <b>Allow from this source</b> and go back.</li>
+    <li>Confirm <b>Install</b>. Obtainium now shows Tachyon with its version, and checks for new releases on its own.</li>
+  </ol>
+
+  <h3 id="apk">With the APK</h3>
+  <ol>
+    <li><b>Download</b> the <a href="https://github.com/akonan/tachyon-launcher/releases/latest/download/tachyon-research-preview.apk" download>research preview APK</a> (395 KB) on the phone.</li>
     <li><b>Open the file.</b> Android asks you to allow your browser or file manager to install apps, and warns that the app is from an unknown source. It is in no store, so both warnings are expected.</li>
+    <li><b>Play Protect</b> may offer to scan the app first. Let it: on our phone it said "This app looks safe". If it asks whether to send the app for a security check, either answer works.</li>
+  </ol>
+  <p>To update, download the new APK and open it the same way. It installs over the old one and keeps your config, because every release since 0.2.0 has the same signature.</p>
+
+  <h3 id="home-app">Then</h3>
+  <ol>
     <li><b>Try it first.</b> Open "Tachyon" from your app list. Nothing changes on the phone until the next step.</li>
     <li><b>Make it the home app.</b> Settings → Apps → Default apps → Home app → Tachyon. App shortcuts ("Firefox: New tab") appear in search only while Tachyon is the home app; Android allows only the home app to read them.</li>
   </ol>
-  <p><b>With Obtainium</b>, add <code>https://github.com/akonan/tachyon-launcher</code> as an app source instead of downloading the file. It installs the same APK and tells you when a new release is out.</p>
   <p><b>To go back</b>, choose your old launcher in the same Home app setting. Uninstalling Tachyon also deletes its config and secrets.</p>
   <p><b>On a Boox</b>, switch off "Freeze new apps" before installing, or Boox disables the app on arrival. Then exclude Tachyon from app freezing so it is not killed in the background.</p>
+
+  <h3 id="verify">Check that it is the real thing (optional)</h3>
+  <p>The signing certificate's SHA-256 is</p>
+  <p><code>97:87:4C:C4:CC:43:41:4A:50:F8:64:29:8F:5C:2A:6B:9A:3E:27:02:64:8B:8E:5B:FB:72:CD:56:B5:F8:E1:71</code></p>
+  <p>On the phone, <a href="https://github.com/soupslurpr/AppVerifier">AppVerifier</a> shows it for an installed app. On a computer, <code>apksigner verify --print-certs tachyon-research-preview.apk</code> from the Android SDK build tools prints it in lowercase without the colons.</p>
+
+  <h3 id="install-problems">If it does not install</h3>
+  <ul>
+    <li><b>"App not installed" or "not compatible"</b>: the phone runs Android 14 or older. Tachyon needs 15.</li>
+    <li><b>Nothing happens when you open the file</b>: the browser or file manager is not allowed to install apps yet. Settings → Apps → Special app access → Install unknown apps → allow it.</li>
+    <li><b>It disappears or stops working on a Boox</b>: Boox froze it. See above.</li>
+    <li>Something else: <a href="https://github.com/akonan/tachyon-launcher/issues">open an issue</a> with the phone model and Android version.</li>
+  </ul>
 
   <h3>Optional permissions</h3>
   <p>Tachyon works without any of these. Each one switches on a single feature.</p>
